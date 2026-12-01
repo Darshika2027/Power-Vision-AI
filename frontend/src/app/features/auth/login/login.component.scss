@@ -13,7 +13,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 56px 7%;
+  padding: 48px clamp(28px, 6vw, 100px);
   overflow: hidden;
   background:
     radial-gradient(ellipse at 12% 48%, rgba(64, 51, 150, 0.19), transparent 42%),
@@ -24,7 +24,7 @@
 
 .container {
   width: 100%;
-  max-width: 1280px;
+  max-width: 1600px;
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
@@ -384,3 +384,4 @@
     padding: 8px 9px;
   }
 }
+
