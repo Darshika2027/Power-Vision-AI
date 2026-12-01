@@ -1,0 +1,156 @@
+<div class="login-wrapper">
+  <div class="container">
+
+    <section class="brand-section">
+      <p class="eyebrow">
+        INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
+      </p>
+
+      <h1 class="hero-title">
+        One platform.<br />
+        <span class="gradient-text">Infinite clarity.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Smarter sales, inventory visibility, predictive insights and an AI assistant
+        built for Power Vision Engineering.
+      </p>
+
+      <div class="badges">
+        <span class="badge badge-purple">Secure Staff Access</span>
+        <span class="badge badge-blue">Local Shop Network</span>
+        <span class="badge badge-green">AI-assisted Operations</span>
+      </div>
+    </section>
+
+    <section class="card-section">
+      <div class="login-card">
+
+        <div class="card-header">
+          <div class="staff-badge">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span>STAFF SIGN IN</span>
+          </div>
+
+          <h2>Welcome back</h2>
+          <p class="card-subtitle">
+            Access your shop's intelligent command centre.
+          </p>
+        </div>
+
+        <form
+          [formGroup]="loginForm"
+          (ngSubmit)="onSubmit()"
+          class="login-form"
+          novalidate
+        >
+
+          @if (statusMessage()) {
+            <div class="status-banner" role="status">
+              {{ statusMessage() }}
+            </div>
+          }
+
+          <div class="form-group">
+            <label for="username">Work Email / Username</label>
+
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="manager@powervision.local"
+              autocomplete="username"
+              [class.invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched"
+              [attr.aria-invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched"
+            />
+
+            @if (loginForm.controls.username.invalid && loginForm.controls.username.touched) {
+              <small class="error-text">
+                Work email or username is required.
+              </small>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+
+            <div class="password-wrapper">
+              <input
+                id="password"
+                [type]="showPassword() ? 'text' : 'password'"
+                formControlName="password"
+                placeholder="••••••••••"
+                autocomplete="current-password"
+                [class.invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+                [attr.aria-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+              />
+
+              <button
+                type="button"
+                class="password-toggle"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+              >
+                @if (showPassword()) {
+                  Hide
+                } @else {
+                  Show
+                }
+              </button>
+            </div>
+
+            @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
+              <small class="error-text">
+                Password must be at least 6 characters.
+              </small>
+            }
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-container">
+              <input type="checkbox" formControlName="rememberMe" />
+              <span class="checkmark"></span>
+              Remember device
+            </label>
+
+            <a routerLink="/forgot-password" class="forgot-link">
+              Forgot password?
+            </a>
+          </div>
+
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="isLoading()"
+          >
+            @if (isLoading()) {
+              <span>Signing in...</span>
+            } @else {
+              <span>Enter Demo Workspace →</span>
+            }
+          </button>
+
+          <div class="security-notice">
+            Your connection is protected by secure server-side authentication.
+          </div>
+
+        </form>
+      </div>
+    </section>
+
+  </div>
+</div>
