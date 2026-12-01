@@ -12,6 +12,8 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -20,6 +22,19 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 @AutoConfigureMockMvc
 class AuthControllerIntegrationTests {
+
+    private static final String TEST_USERNAME = "login_test_user";
+    private static final String TEST_EMAIL = "login-test@example.com";
+    private static final String TEST_PASSWORD = "TestPass123!";
+
+    @DynamicPropertySource
+    static void jwtProperties(DynamicPropertyRegistry registry) {
+        registry.add(
+            "app.jwt.secret",
+            () -> "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE="
+        );
+        registry.add("app.jwt.expiration-ms", () -> "900000");
+    }
 
     @Autowired
     private MockMvc mockMvc;
@@ -30,13 +45,11 @@ class AuthControllerIntegrationTests {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    private static final String TEST_USERNAME = "login_test_user";
-    private static final String TEST_EMAIL = "login-test@example.com";
-    private static final String TEST_PASSWORD = "TestPass123!";
-
     @BeforeEach
     void createTestUser() {
-        userRepository.deleteAll();
+
+        userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+            .ifPresent(userRepository::delete);
 
         User user = new User(
             "Login Test User",
@@ -50,11 +63,12 @@ class AuthControllerIntegrationTests {
 
     @AfterEach
     void removeTestUser() {
-        userRepository.deleteAll();
+        userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+            .ifPresent(userRepository::delete);
     }
 
     @Test
-    void shouldLoginWithUsername() throws Exception {
+    void shouldLoginWithUsernameAndReturnJwt() throws Exception {
         mockMvc.perform(post("/api/auth/login")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content("""
@@ -67,6 +81,9 @@ class AuthControllerIntegrationTests {
             .andExpect(jsonPath("$.username").value(TEST_USERNAME))
             .andExpect(jsonPath("$.email").value(TEST_EMAIL))
             .andExpect(jsonPath("$.fullName").value("Login Test User"))
+            .andExpect(jsonPath("$.accessToken").isNotEmpty())
+            .andExpect(jsonPath("$.tokenType").value("Bearer"))
+            .andExpect(jsonPath("$.expiresInSeconds").value(900))
             .andExpect(jsonPath("$.passwordHash").doesNotExist());
     }
 
@@ -81,7 +98,8 @@ class AuthControllerIntegrationTests {
                     }
                     """))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$.email").value(TEST_EMAIL));
+            .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+            .andExpect(jsonPath("$.accessToken").isNotEmpty());
     }
 
     @Test

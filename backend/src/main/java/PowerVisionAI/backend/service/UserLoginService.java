@@ -14,13 +14,16 @@ public class UserLoginService {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
     public UserLoginService(
         UserRepository userRepository,
-        PasswordEncoder passwordEncoder
+        PasswordEncoder passwordEncoder,
+        JwtService jwtService
     ) {
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
     }
 
     @Transactional(readOnly = true)
@@ -50,11 +53,16 @@ public class UserLoginService {
             );
         }
 
+        String accessToken = jwtService.generateToken(user);
+
         return new LoginResponse(
             user.getId(),
             user.getFullName(),
             user.getUsername(),
-            user.getEmail()
+            user.getEmail(),
+            accessToken,
+            "Bearer",
+            jwtService.getExpirationSeconds()
         );
     }
 }

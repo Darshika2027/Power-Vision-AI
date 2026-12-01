@@ -4,6 +4,9 @@ public record LoginResponse(
     Long id,
     String fullName,
     String username,
-    String email
+    String email,
+    String accessToken,
+    String tokenType,
+    long expiresInSeconds
 ) {
 }
