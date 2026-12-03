@@ -375,3 +375,9 @@
     flex-wrap: wrap;
   }
 }
+/* Desktop login form horizontal positioning */
+@media (min-width: 1025px) {
+  .login-card {
+    transform: translateX(-2in);
+  }
+}
