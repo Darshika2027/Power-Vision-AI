@@ -2,7 +2,10 @@ package PowerVisionAI.backend.controller;
 
 import PowerVisionAI.backend.dto.auth.LoginRequest;
 import PowerVisionAI.backend.dto.auth.LoginResponse;
+import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+import PowerVisionAI.backend.dto.auth.RegistrationResponse;
 import PowerVisionAI.backend.service.UserLoginService;
+import PowerVisionAI.backend.service.UserRegistrationService;
 
 import jakarta.validation.Valid;
 
@@ -18,9 +21,33 @@ import java.util.Map;
 public class AuthController {
 
     private final UserLoginService userLoginService;
+    private final UserRegistrationService userRegistrationService;
 
-    public AuthController(UserLoginService userLoginService) {
+    public AuthController(
+        UserLoginService userLoginService,
+        UserRegistrationService userRegistrationService
+    ) {
         this.userLoginService = userLoginService;
+        this.userRegistrationService = userRegistrationService;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(
+        @Valid @RequestBody RegistrationRequest request
+    ) {
+        try {
+            RegistrationResponse response =
+                userRegistrationService.register(request);
+
+            return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(Map.of("message", exception.getMessage()));
+        }
     }
 
     @PostMapping("/login")
@@ -36,7 +63,6 @@ public class AuthController {
             return ResponseEntity.ok(response);
 
         } catch (BadCredentialsException exception) {
-
             return ResponseEntity
                 .status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of(
