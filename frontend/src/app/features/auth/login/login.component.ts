@@ -1,110 +1,137 @@
-﻿import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+﻿import { Component, inject } from '@angular/core';
 import {
+  AbstractControl,
   FormBuilder,
   ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
   Validators
 } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
 import { AuthService } from '../services/auth.service';
+import { ToolSceneComponent } from './tool-scene/tool-scene.component';
+
+const emailOrUsernameValidator: ValidatorFn = (
+  control: AbstractControl
+): ValidationErrors | null => {
+  const value = String(control.value ?? '').trim();
+
+  if (!value) {
+    return null;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const usernamePattern = /^[a-zA-Z0-9._-]{3,50}$/;
+
+  return emailPattern.test(value) || usernamePattern.test(value)
+    ? null
+    : { emailOrUsername: true };
+};
 
 @Component({
   selector: 'app-login',
   standalone: true,
   imports: [
-    CommonModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    ToolSceneComponent
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
 })
 export class LoginComponent {
-
-  private readonly fb = inject(FormBuilder);
+  private readonly formBuilder = inject(FormBuilder);
   private readonly authService = inject(AuthService);
 
-  readonly isLoading = signal(false);
-  readonly showPassword = signal(false);
-  readonly statusMessage = signal<string | null>(null);
-  readonly statusType = signal<'success' | 'error' | null>(null);
-
-  readonly loginForm = this.fb.nonNullable.group({
-    username: ['', Validators.required],
-    password: ['', [
-      Validators.required,
-      Validators.minLength(6)
-    ]],
+  readonly loginForm = this.formBuilder.group({
+    username: [
+      '',
+      [
+        Validators.required,
+        emailOrUsernameValidator
+      ]
+    ],
+    password: [
+      '',
+      Validators.required
+    ],
     rememberMe: [true]
   });
 
-  togglePasswordVisibility(): void {
-    this.showPassword.update(value => !value);
+  showPassword = false;
+  isLoading = false;
+
+  statusMessage = '';
+  statusType: 'success' | 'error' | '' = '';
+
+  get usernameControl(): AbstractControl {
+    return this.loginForm.controls.username;
+  }
+
+  get passwordControl(): AbstractControl {
+    return this.loginForm.controls.password;
+  }
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
   }
 
   onSubmit(): void {
-
-    this.statusMessage.set(null);
-    this.statusType.set(null);
+    this.statusMessage = '';
+    this.statusType = '';
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
 
-    if (this.isLoading()) {
+    if (this.isLoading) {
       return;
     }
 
-    const formValue = this.loginForm.getRawValue();
+    const credentials = {
+      username: this.usernameControl.value.trim(),
+      password: this.passwordControl.value
+    };
 
-    this.isLoading.set(true);
+    const rememberMe = Boolean(
+      this.loginForm.controls.rememberMe.value
+    );
 
-    this.authService.login(
-      {
-        username: formValue.username.trim(),
-        password: formValue.password
-      },
-      formValue.rememberMe
-    ).pipe(
-      finalize(() => this.isLoading.set(false))
-    ).subscribe({
+    this.isLoading = true;
 
-      next: response => {
-        this.statusType.set('success');
-        this.statusMessage.set(
-          `Welcome, ${response.fullName}. Authentication successful.`
-        );
-      },
+    this.authService.login(credentials, rememberMe)
+      .pipe(
+        finalize(() => {
+          this.isLoading = false;
+        })
+      )
+      .subscribe({
+        next: response => {
+          this.statusType = 'success';
+          this.statusMessage =
+            `Welcome, ${response.fullName}. Authentication successful.`;
+        },
+        error: (error: HttpErrorResponse) => {
+          this.statusType = 'error';
 
-      error: (error: HttpErrorResponse) => {
-        this.statusType.set('error');
-        this.statusMessage.set(
-          this.getErrorMessage(error)
-        );
-      }
-    });
+          if (error.status === 401 || error.status === 403) {
+            this.statusMessage =
+              'Invalid username or password.';
+          } else if (error.status === 0) {
+            this.statusMessage =
+              'Unable to connect to the authentication server.';
+          } else {
+            this.statusMessage =
+              error.error?.message ||
+              'Login failed. Please try again.';
+          }
+        }
+      });
   }
 
-  private getErrorMessage(error: HttpErrorResponse): string {
-
-    if (error.status === 0) {
-      return 'Unable to connect to the server. Please check that the backend is running.';
-    }
-
-    if (error.status === 401) {
-      return 'Invalid username/email or password. Please try again.';
-    }
-
-    if (error.status === 400) {
-      return 'Please check your login details and try again.';
-    }
-
-    if (error.status >= 500) {
-      return 'A server error occurred. Please try again later.';
-    }
-
-    return 'Login failed. Please try again.';
+  onForgotPassword(event: Event): void {
+    event.preventDefault();
   }
 }

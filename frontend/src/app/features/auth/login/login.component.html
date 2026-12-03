@@ -1,24 +1,21 @@
-﻿<div class="login-page">
+﻿<main class="login-page">
   <div class="ambient ambient-purple" aria-hidden="true"></div>
   <div class="ambient ambient-blue" aria-hidden="true"></div>
   <div class="grid-overlay" aria-hidden="true"></div>
 
-  <main class="page-layout">
+  <div class="page-layout">
 
-    <section class="brand-section" aria-labelledby="hero-heading">
+    <!-- LEFT HERO COLUMN -->
+    <section class="brand-section" aria-labelledby="hero-title">
 
       <div class="brand-content">
-        <div class="brand-mark">
-          <span class="brand-mark-icon" aria-hidden="true">PV</span>
-          <span class="brand-mark-name">POWER VISION <span>AI</span></span>
-        </div>
 
         <p class="eyebrow">
           INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
         </p>
 
-        <h1 id="hero-heading" class="hero-title">
-          One platform.
+        <h1 id="hero-title" class="hero-title">
+          <span>One platform.</span>
           <span class="gradient-text">Infinite clarity.</span>
         </h1>
 
@@ -28,297 +25,109 @@
         </p>
 
         <div class="badges" aria-label="Platform features">
+
           <span class="feature-badge badge-purple">
             <span class="badge-dot"></span>
             Secure Staff Access
           </span>
+
           <span class="feature-badge badge-blue">
             <span class="badge-dot"></span>
             Local Shop Network
           </span>
+
           <span class="feature-badge badge-green">
             <span class="badge-dot"></span>
             AI-assisted Operations
           </span>
+
         </div>
       </div>
 
-      <div class="industrial-art" aria-hidden="true">
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-glow"></div>
+      <!-- THREE.JS INDUSTRIAL ILLUSTRATION -->
+      <app-tool-scene class="industrial-art"></app-tool-scene>
 
-        <svg class="industrial-svg"
-             viewBox="0 0 760 570"
-             xmlns="http://www.w3.org/2000/svg"
-             role="presentation">
-
-          <defs>
-            <linearGradient id="drillBody" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#a9b8d6"/>
-              <stop offset=".28" stop-color="#536783"/>
-              <stop offset=".58" stop-color="#202f4b"/>
-              <stop offset="1" stop-color="#10192e"/>
-            </linearGradient>
-
-            <linearGradient id="drillGrip" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#273b5c"/>
-              <stop offset="1" stop-color="#090f20"/>
-            </linearGradient>
-
-            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#e0e9fa"/>
-              <stop offset=".35" stop-color="#8295b4"/>
-              <stop offset=".7" stop-color="#354761"/>
-              <stop offset="1" stop-color="#17243c"/>
-            </linearGradient>
-
-            <linearGradient id="purpleMetal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#d0baff"/>
-              <stop offset=".45" stop-color="#8968ef"/>
-              <stop offset="1" stop-color="#34216e"/>
-            </linearGradient>
-
-            <linearGradient id="blueMetal" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#b3edff"/>
-              <stop offset=".5" stop-color="#38a9e8"/>
-              <stop offset="1" stop-color="#174b87"/>
-            </linearGradient>
-
-            <filter id="neonGlow" x="-80%" y="-80%" width="260%" height="260%">
-              <feGaussianBlur stdDeviation="8" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
-
-            <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="13"/>
-            </filter>
-          </defs>
-
-          <!-- Background technical rings -->
-          <circle cx="400" cy="280" r="205"
-                  fill="none" stroke="#6e64d9" stroke-opacity=".17"
-                  stroke-width="1" stroke-dasharray="4 12"/>
-          <circle cx="400" cy="280" r="160"
-                  fill="none" stroke="#38bdf8" stroke-opacity=".12"
-                  stroke-width="1"/>
-
-          <!-- Large metallic gear -->
-          <g transform="translate(490 215)" opacity=".94">
-            <circle r="99" fill="none" stroke="#9d7bff"
-                    stroke-width="9" stroke-opacity=".2" filter="url(#neonGlow)"/>
-            <path d="
-              M-17 -119 L17 -119 L23 -99
-              L45 -91 L62 -104 L86 -80 L74 -61
-              L83 -40 L105 -34 L105 0 L83 7
-              L74 29 L87 47 L63 71 L44 60
-              L22 69 L17 91 L-17 91 L-23 69
-              L-45 60 L-63 72 L-87 48 L-74 29
-              L-83 7 L-105 0 L-105 -34 L-83 -40
-              L-74 -61 L-87 -80 L-63 -104 L-45 -91
-              L-23 -99 Z"
-              fill="url(#purpleMetal)" stroke="#c3adff" stroke-width="2"/>
-            <circle r="64" fill="#10182d" stroke="#c2aaff" stroke-width="3"/>
-            <circle r="43" fill="none" stroke="#9a7aff"
-                    stroke-width="10" stroke-opacity=".8"/>
-            <circle r="19" fill="#293455" stroke="#d2c3ff" stroke-width="3"/>
-            <circle r="8" fill="#c3b5ff"/>
-          </g>
-
-          <!-- Smaller blue gear -->
-          <g transform="translate(620 340)" opacity=".92">
-            <circle r="64" fill="none" stroke="#38bdf8"
-                    stroke-width="8" stroke-opacity=".3" filter="url(#neonGlow)"/>
-            <path d="
-              M-12 -77 L12 -77 L17 -61
-              L34 -55 L48 -65 L65 -48 L55 -33
-              L62 -15 L78 -10 L78 12 L62 17
-              L55 34 L65 48 L48 65 L34 55
-              L17 61 L12 77 L-12 77 L-17 61
-              L-34 55 L-48 65 L-65 48 L-55 34
-              L-62 17 L-78 12 L-78 -10 L-62 -15
-              L-55 -33 L-65 -48 L-48 -65 L-34 -55
-              L-17 -61 Z"
-              fill="url(#blueMetal)" stroke="#a5e9ff" stroke-width="2"/>
-            <circle r="43" fill="#111c32" stroke="#8bdfff" stroke-width="3"/>
-            <circle r="26" fill="none" stroke="#39b8ef" stroke-width="8"/>
-            <circle r="10" fill="#b2ecff"/>
-          </g>
-
-          <!-- Floating hex nuts -->
-          <g fill="url(#metal)" stroke="#a9c0df" stroke-width="2">
-            <path d="M155 145 L175 134 L195 145 L195 168 L175 179 L155 168 Z"/>
-            <path d="M655 105 L672 95 L689 105 L689 125 L672 135 L655 125 Z"/>
-            <path d="M112 355 L128 346 L144 355 L144 374 L128 383 L112 374 Z"/>
-          </g>
-          <g fill="#10192c">
-            <circle cx="175" cy="156" r="7"/>
-            <circle cx="672" cy="115" r="6"/>
-            <circle cx="128" cy="364" r="6"/>
-          </g>
-
-          <!-- Main cordless drill -->
-          <g transform="translate(100 155) rotate(-12 260 180)">
-            <ellipse cx="300" cy="390" rx="180" ry="27"
-                     fill="#000" opacity=".35" filter="url(#softShadow)"/>
-
-            <!-- Drill bit -->
-            <path d="M470 174 L610 174 L620 178 L610 182 L470 182 Z"
-                  fill="url(#metal)" stroke="#b8c9e1" stroke-width="2"/>
-            <path d="M610 174 L640 178 L610 182 Z" fill="#dce9ff"/>
-
-            <!-- Chuck -->
-            <path d="M430 146 L481 151 L481 205 L430 211 Z"
-                  fill="url(#metal)" stroke="#d0d9e9" stroke-width="2"/>
-            <path d="M449 150 L449 207 M464 151 L464 205"
-                  stroke="#263a59" stroke-width="4"/>
-
-            <!-- Drill upper body -->
-            <path d="
-              M175 125
-              Q175 95 205 95
-              L375 95
-              Q410 95 425 126
-              L445 154
-              L430 212
-              L393 234
-              L205 234
-              Q174 225 174 197 Z"
-              fill="url(#drillBody)" stroke="#a6b9d5" stroke-width="3"/>
-
-            <!-- Top highlight -->
-            <path d="M204 106 L367 106 Q392 106 407 128"
-                  fill="none" stroke="#e0eaff" stroke-opacity=".6" stroke-width="4"/>
-
-            <!-- Purple side panel -->
-            <path d="M205 130 L365 130 L389 151 L378 194
-                     L209 194 L193 177 Z"
-                  fill="#26355a" stroke="#8d7cff" stroke-width="2"/>
-            <path d="M225 143 L352 143"
-                  stroke="#9b89ff" stroke-width="4" stroke-linecap="round"/>
-
-            <!-- Brand-like detail -->
-            <path d="M243 166 L338 166"
-                  stroke="#62c9f5" stroke-width="3" stroke-linecap="round"/>
-
-            <!-- Grip -->
-            <path d="
-              M238 218
-              L365 218
-              L350 310
-              Q345 331 324 337
-              L273 337
-              Q251 334 247 311 Z"
-              fill="url(#drillGrip)" stroke="#647b9d" stroke-width="3"/>
-
-            <!-- Grip texture -->
-            <path d="M263 250 L350 250 M260 264 L347 264
-                     M258 278 L344 278 M255 292 L340 292"
-                  stroke="#627997" stroke-opacity=".55" stroke-width="3"/>
-
-            <!-- Trigger -->
-            <path d="M365 218 Q390 219 393 240
-                     L382 258 L363 250 Z"
-                  fill="#b5c6dd" stroke="#e1ebfa" stroke-width="2"/>
-
-            <!-- Battery -->
-            <path d="M254 330 L345 330 L358 360
-                     L344 390 L256 390 L239 365 Z"
-                  fill="url(#drillBody)" stroke="#9eb4d4" stroke-width="3"/>
-            <path d="M258 345 L340 345"
-                  stroke="#8b7aff" stroke-width="5"/>
-            <path d="M270 365 L328 365"
-                  stroke="#5bc8f1" stroke-width="3"/>
-
-            <!-- Battery base -->
-            <path d="M252 390 L348 390 L341 402 L260 402 Z"
-                  fill="#17243b" stroke="#7891b6" stroke-width="2"/>
-
-            <!-- Accent lights -->
-            <circle cx="397" cy="178" r="5" fill="#70d9ff"
-                    filter="url(#neonGlow)"/>
-            <circle cx="217" cy="206" r="4" fill="#a88cff"
-                    filter="url(#neonGlow)"/>
-          </g>
-
-          <!-- Sparks and particles -->
-          <g fill="#8edfff" filter="url(#neonGlow)">
-            <circle cx="164" cy="250" r="3"/>
-            <circle cx="580" cy="105" r="3"/>
-            <circle cx="680" cy="250" r="2.5"/>
-            <circle cx="330" cy="75" r="2"/>
-            <circle cx="710" cy="420" r="3"/>
-          </g>
-          <g stroke="#8a7aff" stroke-width="2" stroke-linecap="round"
-             opacity=".85">
-            <path d="M125 210 L138 198 M138 210 L125 198"/>
-            <path d="M560 420 L575 405 M575 420 L560 405"/>
-            <path d="M690 175 L702 163 M702 175 L690 163"/>
-          </g>
-          <g fill="#b7c9e8" opacity=".8">
-            <circle cx="225" cy="65" r="2"/>
-            <circle cx="570" cy="470" r="2"/>
-            <circle cx="90" cy="300" r="2"/>
-            <circle cx="730" cy="300" r="2"/>
-            <circle cx="405" cy="45" r="2"/>
-          </g>
-        </svg>
-      </div>
-
-      <div class="brand-footer">
+      <div class="brand-footer" aria-hidden="true">
         <span class="footer-line"></span>
         <span>POWER VISION ENGINEERING</span>
         <span class="footer-separator">/</span>
-        <span>INTELLIGENT OPERATIONS</span>
+        <span>BUSINESS OPERATING SYSTEM</span>
       </div>
 
     </section>
 
+    <!-- RIGHT LOGIN COLUMN -->
     <section class="card-section" aria-label="Staff login">
 
       <div class="login-card">
         <div class="card-inner">
 
-          <div class="card-header">
+          <header class="card-header">
+
             <div class="staff-badge">
-              <svg xmlns="http://www.w3.org/2000/svg"
-                   width="15" height="15" viewBox="0 0 24 24"
-                   fill="none" stroke="currentColor" stroke-width="2"
-                   stroke-linecap="round" stroke-linejoin="round"
-                   aria-hidden="true">
-                <rect x="3" y="11" width="18" height="11" rx="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="5"
+                  y="10"
+                  width="14"
+                  height="11"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+                <path
+                  d="M8 10V7a4 4 0 0 1 8 0v3"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+                <circle cx="12" cy="15" r="1.2" fill="currentColor" />
               </svg>
-              STAFF SIGN IN
+
+              <span>STAFF SIGN IN</span>
             </div>
 
             <h2>Welcome back</h2>
+
             <p class="card-subtitle">
               Access your shop's intelligent command centre.
             </p>
-          </div>
 
-          <form [formGroup]="loginForm"
-                (ngSubmit)="onSubmit()"
-                class="login-form"
-                novalidate>
+          </header>
 
-            @if (statusMessage()) {
-              <div class="status-banner"
-                   [class.status-success]="statusType() === 'success'"
-                   [class.status-error]="statusType() === 'error'"
-                   role="status"
-                   aria-live="polite">
-                <span class="status-indicator" aria-hidden="true"></span>
-                {{ statusMessage() }}
-              </div>
-            }
+          <!-- LOGIN STATUS -->
+          @if (statusMessage) {
+            <div
+              class="status-banner"
+              [class.status-success]="statusType === 'success'"
+              [class.status-error]="statusType === 'error'"
+              role="status"
+              aria-live="polite"
+            >
+              <span class="status-indicator" aria-hidden="true"></span>
+              <span>{{ statusMessage }}</span>
+            </div>
+          }
+
+          <!-- LOGIN FORM -->
+          <form
+            class="login-form"
+            [formGroup]="loginForm"
+            (ngSubmit)="onSubmit()"
+            novalidate
+          >
 
             <div class="form-group">
-              <label for="username">Work Email / Username</label>
+
+              <label for="username">
+                Work Email / Username
+              </label>
 
               <input
                 id="username"
@@ -326,104 +135,156 @@
                 formControlName="username"
                 placeholder="Enter your work email or username"
                 autocomplete="username"
-                [class.invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched"
-                [attr.aria-invalid]="loginForm.controls.username.invalid && loginForm.controls.username.touched"
+                spellcheck="false"
+                [attr.aria-invalid]="
+                  usernameControl.invalid && usernameControl.touched
+                "
                 aria-describedby="username-error"
               />
 
-              @if (loginForm.controls.username.invalid && loginForm.controls.username.touched) {
-                <small id="username-error" class="error-text">
-                  Work email or username is required.
-                </small>
+              @if (
+                usernameControl.touched &&
+                usernameControl.hasError('required')
+              ) {
+                <span class="error-text" id="username-error">
+                  Work Email / Username is required.
+                </span>
               }
+
+              @if (
+                usernameControl.touched &&
+                usernameControl.hasError('emailOrUsername')
+              ) {
+                <span class="error-text" id="username-error">
+                  Enter a valid email address or username.
+                </span>
+              }
+
             </div>
 
             <div class="form-group">
-              <label for="password">Password</label>
+
+              <label for="password">
+                Password
+              </label>
 
               <div class="password-wrapper">
+
                 <input
                   id="password"
-                  [type]="showPassword() ? 'text' : 'password'"
+                  [type]="showPassword ? 'text' : 'password'"
                   formControlName="password"
                   placeholder="Enter your password"
                   autocomplete="current-password"
-                  [class.invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
-                  [attr.aria-invalid]="loginForm.controls.password.invalid && loginForm.controls.password.touched"
+                  [attr.aria-invalid]="
+                    passwordControl.invalid && passwordControl.touched
+                  "
                   aria-describedby="password-error"
                 />
 
                 <button
-                  type="button"
                   class="password-toggle"
-                  (click)="togglePasswordVisibility()"
-                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  type="button"
+                  (click)="togglePassword()"
+                  [attr.aria-pressed]="showPassword"
+                  [attr.aria-label]="
+                    showPassword ? 'Hide password' : 'Show password'
+                  "
                 >
-                  {{ showPassword() ? 'Hide' : 'Show' }}
+                  {{ showPassword ? 'Hide' : 'Show' }}
                 </button>
+
               </div>
 
-              @if (loginForm.controls.password.invalid && loginForm.controls.password.touched) {
-                <small id="password-error" class="error-text">
-                  Password must be at least 6 characters.
-                </small>
+              @if (
+                passwordControl.touched &&
+                passwordControl.hasError('required')
+              ) {
+                <span class="error-text" id="password-error">
+                  Password is required.
+                </span>
               }
+
             </div>
 
             <div class="form-options">
+
               <label class="checkbox-container">
-                <input type="checkbox" formControlName="rememberMe"/>
+
+                <input
+                  type="checkbox"
+                  formControlName="rememberMe"
+                />
+
                 <span class="custom-check" aria-hidden="true"></span>
+
                 <span>Remember device</span>
+
               </label>
+
+              <a
+                class="forgot-link"
+                href="#"
+                (click)="onForgotPassword($event)"
+              >
+                Forgot password?
+              </a>
+
             </div>
 
             <button
-              type="submit"
               class="submit-btn"
-              [disabled]="isLoading()"
+              type="submit"
+              [disabled]="isLoading"
+              [attr.aria-busy]="isLoading"
             >
-              @if (isLoading()) {
-                <span class="button-content">
-                  <span class="loading-spinner" aria-hidden="true"></span>
-                  Signing in...
-                </span>
+              @if (isLoading) {
+                <span class="loading-spinner" aria-hidden="true"></span>
+                <span>Signing in...</span>
               } @else {
                 <span class="button-content">
-                  Enter Demo Workspace
+                  <span>Enter Demo Workspace</span>
                   <span class="button-arrow" aria-hidden="true">→</span>
                 </span>
               }
             </button>
 
-            <div class="security-notice">
-              <svg xmlns="http://www.w3.org/2000/svg"
-                   width="14" height="14" viewBox="0 0 24 24"
-                   fill="none" stroke="currentColor" stroke-width="1.8"
-                   stroke-linecap="round" stroke-linejoin="round"
-                   aria-hidden="true">
-                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-              <span>
-                Your connection is protected by secure server-side authentication.
-              </span>
-            </div>
-
           </form>
 
-          <div class="card-bottom-line">
-            <span></span>
-            <span>POWER VISION AI</span>
-            <span></span>
+          <div class="security-notice">
+
+            <svg
+              viewBox="0 0 20 20"
+              width="14"
+              height="14"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 2.5 16 5v4.7c0 3.5-2.5 6.2-6 7.8-3.5-1.6-6-4.3-6-7.8V5l6-2.5Z"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linejoin="round"
+              />
+              <path
+                d="m7.5 9.8 1.7 1.7 3.4-3.6"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+            <p>
+              Your connection is protected by secure server-side authentication.
+            </p>
+
           </div>
 
         </div>
       </div>
 
-      <p class="mobile-footer">POWER VISION ENGINEERING</p>
-
     </section>
 
-  </main>
-</div>
+  </div>
+</main>
