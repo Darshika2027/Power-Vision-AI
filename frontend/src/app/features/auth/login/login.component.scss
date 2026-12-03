@@ -1001,3 +1001,70 @@ body {
     padding-top: 10px;
   }
 }
+
+
+/* LOGIN CARD SIZE REFINEMENT */
+@media (min-width: 901px) {
+  .login-card {
+    max-width: 620px;
+  }
+
+  .card-inner {
+    padding: 52px 48px 34px;
+  }
+
+  .card-header {
+    margin-bottom: 30px;
+  }
+
+  .card-header h2 {
+    font-size: 40px;
+  }
+
+  .login-form {
+    gap: 21px;
+  }
+
+  .form-group {
+    gap: 10px;
+  }
+
+  .form-group label {
+    font-size: 14px;
+  }
+
+  .form-group input {
+    height: 56px;
+    padding-left: 17px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 900px) {
+  .login-card {
+    max-width: 500px;
+  }
+
+  .card-inner {
+    padding: 25px 25px 22px;
+  }
+
+  .form-group input {
+    height: 46px;
+  }
+}
+
+@media (max-height: 720px) {
+  .card-inner {
+    padding-top: 20px;
+    padding-bottom: 16px;
+  }
+
+  .card-header h2 {
+    font-size: 29px;
+  }
+
+  .form-group input {
+    height: 44px;
+  }
+}
