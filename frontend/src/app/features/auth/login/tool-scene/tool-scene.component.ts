@@ -1,4 +1,4 @@
-﻿import {
+import {
   AfterViewInit,
   Component,
   ElementRef,
@@ -24,6 +24,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
 
   private renderer?: THREE.WebGLRenderer;
   private scene?: THREE.Scene;
+  private visualGroup?: THREE.Group;
   private camera?: THREE.PerspectiveCamera;
   private animationFrame = 0;
   private resizeObserver?: ResizeObserver;
@@ -86,6 +87,8 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
     const height = Math.max(host.clientHeight, 1);
 
     this.scene = new THREE.Scene();
+    this.visualGroup = new THREE.Group();
+    this.scene.add(this.visualGroup);
 
     this.camera = new THREE.PerspectiveCamera(
       38,
@@ -116,6 +119,12 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
     this.createDrill();
     this.createFloatingNuts();
     this.createSparks();
+    this.visualGroup!.updateMatrixWorld(true);
+    const visualBounds = new THREE.Box3().setFromObject(this.visualGroup!);
+    if (!visualBounds.isEmpty()) {
+      const visualCenter = visualBounds.getCenter(new THREE.Vector3());
+      this.visualGroup!.position.x -= visualCenter.x;
+    }
 
     host.addEventListener('pointermove', this.onPointerMove, {
       passive: true
@@ -271,7 +280,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
     );
 
     this.bigGear.position.set(-1.25, 0.55, -0.2);
-    this.scene.add(this.bigGear);
+    this.visualGroup!.add(this.bigGear);
 
     this.smallGear = this.createGear(
       16,
@@ -281,7 +290,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
     );
 
     this.smallGear.position.set(1.05, -0.95, 0.05);
-    this.scene.add(this.smallGear);
+    this.visualGroup!.add(this.smallGear);
   }
 
   private makeMetal(
@@ -396,7 +405,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
     drill.rotation.z = -0.22;
     drill.scale.setScalar(0.85);
 
-    this.scene.add(drill);
+    this.visualGroup!.add(drill);
     this.drill = drill;
     this.disposableObjects.push(drill);
   }
@@ -450,7 +459,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
 
       nut.scale.setScalar(index === 0 ? 1.15 : 0.85);
 
-      this.scene?.add(nut);
+      this.visualGroup?.add(nut);
       this.floatingObjects.push(nut);
       this.disposableObjects.push(nut);
     });
@@ -484,7 +493,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
     });
 
     this.particles = new THREE.Points(geometry, material);
-    this.scene.add(this.particles);
+    this.visualGroup!.add(this.particles);
     this.disposableObjects.push(this.particles);
   }
 
