@@ -1,290 +1,142 @@
-﻿<main class="login-page">
-  <div class="ambient ambient-purple" aria-hidden="true"></div>
-  <div class="ambient ambient-blue" aria-hidden="true"></div>
-  <div class="grid-overlay" aria-hidden="true"></div>
+﻿<div class="login-page">
 
-  <div class="page-layout">
+  <section class="hero-section">
 
-    <!-- LEFT HERO COLUMN -->
-    <section class="brand-section" aria-labelledby="hero-title">
+    <div class="industrial-art" aria-hidden="true">
+      <app-tool-scene></app-tool-scene>
+    </div>
 
-      <div class="brand-content">
+    <div class="hero-content">
+      <span class="eyebrow">
+        INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
+      </span>
 
-        <p class="eyebrow">
-          INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
-        </p>
+      <h1 class="hero-title">
+        One platform.<br />
+        <span class="gradient-text">Infinite clarity.</span>
+      </h1>
 
-        <h1 id="hero-title" class="hero-title">
-          <span>One platform.</span>
-          <span class="gradient-text">Infinite clarity.</span>
-        </h1>
+      <p class="hero-subtitle">
+        Smarter sales, inventory visibility, predictive insights and an AI assistant
+        built for Power Vision Engineering.
+      </p>
 
-        <p class="hero-subtitle">
-          Smarter sales, inventory visibility, predictive insights and an AI
-          assistant built for Power Vision Engineering.
-        </p>
+      <div class="badge-row">
+        <span class="pill-badge badge-purple">Secure Staff Access</span>
+        <span class="pill-badge badge-blue">Local Shop Network</span>
+        <span class="pill-badge badge-green">AI-assisted Operations</span>
+      </div>
+    </div>
 
-        <div class="badges" aria-label="Platform features">
+  </section>
 
-          <span class="feature-badge badge-purple">
-            <span class="badge-dot"></span>
-            Secure Staff Access
-          </span>
+  <section class="form-section">
 
-          <span class="feature-badge badge-blue">
-            <span class="badge-dot"></span>
-            Local Shop Network
-          </span>
+    <div class="login-card">
 
-          <span class="feature-badge badge-green">
-            <span class="badge-dot"></span>
-            AI-assisted Operations
-          </span>
+      <div class="card-badge">
+        <span class="lock-icon">🔒</span>
+        STAFF SIGN IN
+      </div>
 
+      <h2 class="card-title">Welcome back</h2>
+
+      <p class="card-subtitle">
+        Access your shop's intelligent command centre.
+      </p>
+
+      <div
+        *ngIf="statusMessage"
+        class="auth-banner"
+        [class.success]="statusType === 'success'"
+        [class.error]="statusType === 'error'"
+        role="status"
+        aria-live="polite">
+        {{ statusMessage }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-group">
+          <label for="username">Work Email / Username</label>
+
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="name@company.com"
+            autocomplete="username"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="usernameControl.touched && usernameControl.invalid">
+            Enter a valid email address or username.
+          </small>
         </div>
-      </div>
 
-      <!-- THREE.JS INDUSTRIAL ILLUSTRATION -->
-      <app-tool-scene class="industrial-art"></app-tool-scene>
+        <div class="form-group">
+          <label for="password">Password</label>
 
-      <div class="brand-footer" aria-hidden="true">
-        <span class="footer-line"></span>
-        <span>POWER VISION ENGINEERING</span>
-        <span class="footer-separator">/</span>
-        <span>BUSINESS OPERATING SYSTEM</span>
-      </div>
+          <div class="password-wrapper">
 
-    </section>
-
-    <!-- RIGHT LOGIN COLUMN -->
-    <section class="card-section" aria-label="Staff login">
-
-      <div class="login-card">
-        <div class="card-inner">
-
-          <header class="card-header">
-
-            <div class="staff-badge">
-              <svg
-                viewBox="0 0 24 24"
-                width="15"
-                height="15"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect
-                  x="5"
-                  y="10"
-                  width="14"
-                  height="11"
-                  rx="2"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                />
-                <path
-                  d="M8 10V7a4 4 0 0 1 8 0v3"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                />
-                <circle cx="12" cy="15" r="1.2" fill="currentColor" />
-              </svg>
-
-              <span>STAFF SIGN IN</span>
-            </div>
-
-            <h2>Welcome back</h2>
-
-            <p class="card-subtitle">
-              Access your shop's intelligent command centre.
-            </p>
-
-          </header>
-
-          <!-- LOGIN STATUS -->
-          @if (statusMessage) {
-            <div
-              class="status-banner"
-              [class.status-success]="statusType === 'success'"
-              [class.status-error]="statusType === 'error'"
-              role="status"
-              aria-live="polite"
-            >
-              <span class="status-indicator" aria-hidden="true"></span>
-              <span>{{ statusMessage }}</span>
-            </div>
-          }
-
-          <!-- LOGIN FORM -->
-          <form
-            class="login-form"
-            [formGroup]="loginForm"
-            (ngSubmit)="onSubmit()"
-            novalidate
-          >
-
-            <div class="form-group">
-
-              <label for="username">
-                Work Email / Username
-              </label>
-
-              <input
-                id="username"
-                type="text"
-                formControlName="username"
-                placeholder="Enter your work email or username"
-                autocomplete="username"
-                spellcheck="false"
-                [attr.aria-invalid]="
-                  usernameControl.invalid && usernameControl.touched
-                "
-                aria-describedby="username-error"
-              />
-
-              @if (
-                usernameControl.touched &&
-                usernameControl.hasError('required')
-              ) {
-                <span class="error-text" id="username-error">
-                  Work Email / Username is required.
-                </span>
-              }
-
-              @if (
-                usernameControl.touched &&
-                usernameControl.hasError('emailOrUsername')
-              ) {
-                <span class="error-text" id="username-error">
-                  Enter a valid email address or username.
-                </span>
-              }
-
-            </div>
-
-            <div class="form-group">
-
-              <label for="password">
-                Password
-              </label>
-
-              <div class="password-wrapper">
-
-                <input
-                  id="password"
-                  [type]="showPassword ? 'text' : 'password'"
-                  formControlName="password"
-                  placeholder="Enter your password"
-                  autocomplete="current-password"
-                  [attr.aria-invalid]="
-                    passwordControl.invalid && passwordControl.touched
-                  "
-                  aria-describedby="password-error"
-                />
-
-                <button
-                  class="password-toggle"
-                  type="button"
-                  (click)="togglePassword()"
-                  [attr.aria-pressed]="showPassword"
-                  [attr.aria-label]="
-                    showPassword ? 'Hide password' : 'Show password'
-                  "
-                >
-                  {{ showPassword ? 'Hide' : 'Show' }}
-                </button>
-
-              </div>
-
-              @if (
-                passwordControl.touched &&
-                passwordControl.hasError('required')
-              ) {
-                <span class="error-text" id="password-error">
-                  Password is required.
-                </span>
-              }
-
-            </div>
-
-            <div class="form-options">
-
-              <label class="checkbox-container">
-
-                <input
-                  type="checkbox"
-                  formControlName="rememberMe"
-                />
-
-                <span class="custom-check" aria-hidden="true"></span>
-
-                <span>Remember device</span>
-
-              </label>
-
-              <a
-                class="forgot-link"
-                href="#"
-                (click)="onForgotPassword($event)"
-              >
-                Forgot password?
-              </a>
-
-            </div>
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••••"
+              autocomplete="current-password"
+            />
 
             <button
-              class="submit-btn"
-              type="submit"
-              [disabled]="isLoading"
-              [attr.aria-busy]="isLoading"
-            >
-              @if (isLoading) {
-                <span class="loading-spinner" aria-hidden="true"></span>
-                <span>Signing in...</span>
-              } @else {
-                <span class="button-content">
-                  <span>Enter Demo Workspace</span>
-                  <span class="button-arrow" aria-hidden="true">→</span>
-                </span>
-              }
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()">
+              {{ showPassword ? 'Hide' : 'Show' }}
             </button>
-
-          </form>
-
-          <div class="security-notice">
-
-            <svg
-              viewBox="0 0 20 20"
-              width="14"
-              height="14"
-              fill="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M10 2.5 16 5v4.7c0 3.5-2.5 6.2-6 7.8-3.5-1.6-6-4.3-6-7.8V5l6-2.5Z"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linejoin="round"
-              />
-              <path
-                d="m7.5 9.8 1.7 1.7 3.4-3.6"
-                stroke="currentColor"
-                stroke-width="1.4"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-
-            <p>
-              Your connection is protected by secure server-side authentication.
-            </p>
 
           </div>
 
+          <small
+            class="field-error"
+            *ngIf="passwordControl.touched && passwordControl.invalid">
+            Password is required.
+          </small>
         </div>
+
+        <div class="form-options">
+
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember device</span>
+          </label>
+
+          <a
+            href="#"
+            class="forgot-link"
+            (click)="onForgotPassword($event)">
+            Forgot password?
+          </a>
+
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="isLoading">
+
+          {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace →' }}
+
+        </button>
+
+      </form>
+
+      <div class="card-footer">
+        Your connection is protected by secure server-side authentication.
       </div>
 
-    </section>
+    </div>
 
-  </div>
-</main>
+  </section>
+
+</div>
