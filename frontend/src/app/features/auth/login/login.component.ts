@@ -1,11 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+﻿import { Component, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
   FormBuilder,
   ReactiveFormsModule,
   Validators
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { finalize } from 'rxjs';
 
@@ -16,8 +15,7 @@ import { AuthService } from '../services/auth.service';
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule,
-    RouterLink
+    ReactiveFormsModule
   ],
   templateUrl: './login.component.html',
   styleUrl: './login.component.scss'
@@ -30,6 +28,7 @@ export class LoginComponent {
   readonly isLoading = signal(false);
   readonly showPassword = signal(false);
   readonly statusMessage = signal<string | null>(null);
+  readonly statusType = signal<'success' | 'error' | null>(null);
 
   readonly loginForm = this.fb.nonNullable.group({
     username: ['', Validators.required],
@@ -47,6 +46,7 @@ export class LoginComponent {
   onSubmit(): void {
 
     this.statusMessage.set(null);
+    this.statusType.set(null);
 
     if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -72,14 +72,14 @@ export class LoginComponent {
     ).subscribe({
 
       next: response => {
-
+        this.statusType.set('success');
         this.statusMessage.set(
           `Welcome, ${response.fullName}. Authentication successful.`
         );
       },
 
       error: (error: HttpErrorResponse) => {
-
+        this.statusType.set('error');
         this.statusMessage.set(
           this.getErrorMessage(error)
         );
