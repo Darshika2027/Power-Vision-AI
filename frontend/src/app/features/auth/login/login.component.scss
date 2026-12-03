@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   display: block;
   min-height: 100vh;
   background: radial-gradient(circle at 20% 35%, #13112b 0%, #070812 65%, #05060d 100%);
@@ -144,11 +144,12 @@
 
 .login-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 540px;
+  min-height: 620px;
   background: #0e132b;
   border: 1px solid rgba(99, 102, 241, 0.18);
   border-radius: 20px;
-  padding: 2.5rem 2.25rem;
+  padding: 3rem 2.75rem;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
@@ -216,7 +217,7 @@
   input {
     width: 100%;
     box-sizing: border-box;
-    padding: 0.82rem 1rem;
+    padding: 1rem 1.1rem;
     border-radius: 10px;
     border: 1px solid rgba(148, 163, 184, 0.22);
     background: #eef2ff;
@@ -300,7 +301,7 @@
 
 .submit-btn {
   width: 100%;
-  padding: 0.9rem 1.25rem;
+  padding: 1.05rem 1.25rem;
   border: none;
   border-radius: 10px;
   background: linear-gradient(90deg, #7c5dfa 0%, #5b7cfa 100%);
@@ -365,6 +366,7 @@
   }
 
   .login-card {
+    min-height: auto;
     padding: 2rem 1.5rem;
   }
 
