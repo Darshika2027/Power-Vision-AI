@@ -381,3 +381,147 @@
     transform: translateX(-1.5in);
   }
 }
+/* ==========================================
+
+/* /* T06-LOGIN-SIGNAL-ANIMATION */
+/* One single electric light travels around the complete card border */
+
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* One moving light segment */
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 10;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 330deg,
+    rgba(0, 140, 255, 0.25) 337deg,
+    #00aaff 343deg,
+    #ffffff 347deg,
+    #00d9ff 351deg,
+    transparent 358deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  filter:
+    drop-shadow(0 0 3px #00bfff)
+    drop-shadow(0 0 7px rgba(0, 170, 255, 0.8));
+
+  animation: single-electric-line 3s linear infinite;
+}
+
+/* Remove extra signal effects */
+.login-card::after {
+  content: none;
+}
+
+.login-card .signal-emitter {
+  display: none;
+}
+
+@keyframes single-electric-line {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card::before {
+    animation: none;
+  }
+}
+
+/* SINGLE ELECTRIC SNAKE-LIKE SIGNAL - FINAL UPDATE */
+
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Disable previous rotating conic-gradient effects */
+.login-card::before,
+.login-card::after {
+  content: none !important;
+  animation: none !important;
+}
+
+/* Transparent track around the login form */
+.login-card > .login-electric-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Permanent subtle transparent track */
+.login-card .electric-track {
+  fill: none;
+  stroke: rgba(0, 174, 255, 0.22);
+  stroke-width: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+/* One single moving electric light */
+.login-card .electric-streak {
+  fill: none;
+  stroke: url(#unused-electric-gradient);
+  stroke: #65eaff;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-dasharray: 48 352;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 5px #00c8ff)
+    drop-shadow(0 0 9px rgba(0, 145, 255, 0.8));
+
+  animation: electric-snake-travel 3.5s linear infinite;
+}
+
+/* The light travels along the actual rounded rectangle path */
+@keyframes electric-snake-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card .electric-streak {
+    animation: none;
+  }
+}

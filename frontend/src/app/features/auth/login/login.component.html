@@ -1,4 +1,4 @@
-﻿<div class="login-page">
+<div class="login-page">
 
   <section class="hero-section">
 
@@ -33,9 +33,23 @@
   <section class="form-section">
 
     <div class="login-card">
+  <svg class="login-electric-border"
+       viewBox="0 0 100 100"
+       preserveAspectRatio="none"
+       aria-hidden="true">
+    <rect class="electric-track"
+          x="1" y="1" width="98" height="98"
+          rx="4" ry="4"
+          pathLength="400" />
+    <rect class="electric-streak"
+          x="1" y="1" width="98" height="98"
+          rx="4" ry="4"
+          pathLength="400" />
+  </svg>
 
-      <div class="card-badge">
-        <span class="lock-icon">🔒</span>
+      <!-- Animated signal effect on the right side -->
+<div class="card-badge">
+        <span class="lock-icon">ðŸ”’</span>
         STAFF SIGN IN
       </div>
 
@@ -84,7 +98,7 @@
               id="password"
               [type]="showPassword ? 'text' : 'password'"
               formControlName="password"
-              placeholder="••••••••••"
+              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
               autocomplete="current-password"
             />
 
@@ -125,7 +139,7 @@
           class="submit-btn"
           [disabled]="isLoading">
 
-          {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace →' }}
+          {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace â†’' }}
 
         </button>
 
