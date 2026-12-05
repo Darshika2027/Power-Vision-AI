@@ -381,147 +381,121 @@
     transform: translateX(-1.5in);
   }
 }
-/* ==========================================
 
-/* /* T06-LOGIN-SIGNAL-ANIMATION */
-/* One single electric light travels around the complete card border */
+/* ==========================================================
+   T06 - FINAL SINGLE ELECTRIC SNAKE BORDER
+   Pure SVG + CSS animation
+   ========================================================== */
 
+$pulse-duration: 3.5s;
+$pulse-length: 14;
+
+$electric-purple: #7c5cff;
+$electric-blue: #38bdf8;
+$electric-white: #ffffff;
+$electric-track-color: rgba(124, 92, 255, 0.25);
+
+/* Login card animation container */
 .login-card {
   position: relative;
   isolation: isolate;
   overflow: visible;
 }
 
-/* One moving light segment */
-.login-card::before {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: 10;
-  padding: 2px;
-  border-radius: inherit;
-  pointer-events: none;
-
-  background: conic-gradient(
-    from 0deg,
-    transparent 0deg,
-    transparent 330deg,
-    rgba(0, 140, 255, 0.25) 337deg,
-    #00aaff 343deg,
-    #ffffff 347deg,
-    #00d9ff 351deg,
-    transparent 358deg,
-    transparent 360deg
-  );
-
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-
-  mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  mask-composite: exclude;
-
-  filter:
-    drop-shadow(0 0 3px #00bfff)
-    drop-shadow(0 0 7px rgba(0, 170, 255, 0.8));
-
-  animation: single-electric-line 3s linear infinite;
-}
-
-/* Remove extra signal effects */
-.login-card::after {
-  content: none;
-}
-
-.login-card .signal-emitter {
-  display: none;
-}
-
-@keyframes single-electric-line {
-  from {
-    transform: rotate(0deg);
-  }
-
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .login-card::before {
-    animation: none;
-  }
-}
-
-/* SINGLE ELECTRIC SNAKE-LIKE SIGNAL - FINAL UPDATE */
-
-.login-card {
+/* Keep all existing login content above the SVG overlay */
+.login-card > :not(.login-electric-border) {
   position: relative;
-  isolation: isolate;
-  overflow: visible;
+  z-index: 1;
 }
 
-/* Disable previous rotating conic-gradient effects */
-.login-card::before,
-.login-card::after {
-  content: none !important;
-  animation: none !important;
-}
-
-/* Transparent track around the login form */
+/* SVG overlay */
 .login-card > .login-electric-border {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 10;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  z-index: 0;
   overflow: visible;
   pointer-events: none;
 }
 
-/* Permanent subtle transparent track */
-.login-card .electric-track {
+/* Permanent subtle track */
+.login-electric-border .electric-track {
   fill: none;
-  stroke: rgba(0, 174, 255, 0.22);
-  stroke-width: 0.45;
+  stroke: $electric-track-color;
+  stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
-/* One single moving electric light */
-.login-card .electric-streak {
+/* Shared pulse movement */
+.login-electric-border .electric-pulse {
   fill: none;
-  stroke: url(#unused-electric-gradient);
-  stroke: #65eaff;
-  stroke-width: 1.35;
   stroke-linecap: round;
-  stroke-dasharray: 48 352;
+  stroke-linejoin: round;
   stroke-dashoffset: 0;
   vector-effect: non-scaling-stroke;
-
-  filter:
-    drop-shadow(0 0 2px #ffffff)
-    drop-shadow(0 0 5px #00c8ff)
-    drop-shadow(0 0 9px rgba(0, 145, 255, 0.8));
-
-  animation: electric-snake-travel 3.5s linear infinite;
+  animation: electric-pulse-travel $pulse-duration linear infinite;
+  will-change: stroke-dashoffset;
 }
 
-/* The light travels along the actual rounded rectangle path */
-@keyframes electric-snake-travel {
+/* Soft purple-blue outer glow */
+.login-electric-border .electric-pulse-glow {
+  stroke: $electric-purple;
+  stroke-width: 3.5;
+  stroke-dasharray: $pulse-length (100 - $pulse-length);
+  --pulse-offset: 0;
+  opacity: 0.55;
+  filter: url(#electric-glow);
+}
+
+/* Purple fading tail */
+.login-electric-border .electric-pulse-tail {
+  stroke: $electric-purple;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 95;
+  --pulse-offset: 0;
+  opacity: 0.85;
+  filter: url(#electric-crackle);
+}
+
+/* Electric blue body */
+.login-electric-border .electric-pulse-body {
+  stroke: $electric-blue;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 93;
+  --pulse-offset: -5;
+  opacity: 0.95;
+  filter: url(#electric-crackle);
+}
+
+/* Bright white pulse head */
+.login-electric-border .electric-pulse-head {
+  stroke: $electric-white;
+  stroke-width: 1.65;
+  stroke-dasharray: 2 98;
+  --pulse-offset: -12;
+  opacity: 1;
+  filter: url(#electric-crackle);
+}
+
+/* Clockwise continuous movement */
+@keyframes electric-pulse-travel {
   from {
-    stroke-dashoffset: 0;
+    stroke-dashoffset: var(--pulse-offset, 0);
   }
 
   to {
-    stroke-dashoffset: -400;
+    stroke-dashoffset: calc(var(--pulse-offset, 0) - 100);
   }
 }
 
+/* Accessibility: retain only the faint static track */
 @media (prefers-reduced-motion: reduce) {
-  .login-card .electric-streak {
+
+  .login-electric-border .electric-pulse,
+  .login-electric-border .electric-sparks {
+    display: none;
     animation: none;
   }
+
 }
