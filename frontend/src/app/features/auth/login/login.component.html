@@ -248,13 +248,14 @@
         </div>
 
         <button
-          type="submit"
-          class="submit-btn"
-          [disabled]="isLoading">
-
-          {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace Ã¢â€ â€™' }}
-
-        </button>
+  type="submit"
+  class="submit-btn"
+  [disabled]="isLoading">
+  <span class="submit-btn-text">
+    {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace' }}
+  </span>
+  <span class="demo-arrow" aria-hidden="true">&#8594;</span>
+</button>
 
       </form>
 

@@ -499,3 +499,29 @@ $electric-track-color: rgba(124, 92, 255, 0.25);
   }
 
 }
+
+
+
+
+/* DEMO WORKSPACE BUTTON ARROW */
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-btn-text {
+  display: inline-block;
+}
+
+.submit-btn .demo-arrow {
+  display: inline-block;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.submit-btn:not(:disabled):hover .demo-arrow {
+  transform: translateX(6px);
+}
