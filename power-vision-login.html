@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Vision Engineering | Staff Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#050a1a;
+  --cyan:#26ebd1;
+  --purple:#9874ff;
+  --white:#f4f7ff;
+  --muted:#929db9;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html,body {
+  min-height:100%;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,system-ui,sans-serif;
+  overflow-x:hidden;
+}
+.background {
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 15% 35%,rgba(30,90,190,.17),transparent 48%),
+    radial-gradient(ellipse at 85% 70%,rgba(111,55,190,.15),transparent 45%),
+    #050a1a;
+}
+#intro-canvas {
+  position:fixed;inset:0;width:100%;height:100%;
+  z-index:5;pointer-events:none;
+}
+#bulb-glow {
+  position:fixed;width:min(75vw,850px);height:min(75vw,850px);
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  border-radius:50%;z-index:4;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(255,230,160,.55),rgba(255,209,112,.22) 25%,rgba(255,180,80,.07) 48%,transparent 72%);
+  filter:blur(22px);
+}
+#intro-caption {
+  position:fixed;bottom:9%;left:50%;transform:translateX(-50%);
+  z-index:8;color:#dcefff;font-size:13px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;opacity:0;
+  white-space:nowrap;text-shadow:0 0 18px rgba(38,235,209,.6);
+}
+#login-page {
+  position:relative;z-index:2;min-height:100vh;width:100%;
+  display:grid;grid-template-columns:1.1fr .9fr;
+  align-items:center;gap:70px;max-width:1500px;
+  margin:auto;padding:70px 8%;
+  opacity:0;visibility:hidden;transform:translateY(28px);
+  transition:opacity 1.1s ease,transform 1.1s ease,visibility 1.1s ease;
+}
+#login-page.visible {opacity:1;visibility:visible;transform:translateY(0)}
+.hero-section {max-width:650px}
+.eyebrow {
+  color:#6f9dff;font-size:11px;font-weight:700;
+  letter-spacing:.23em;line-height:1.8;margin-bottom:28px;
+}
+.hero-title {
+  font-size:clamp(42px,5.4vw,76px);line-height:1.08;
+  font-weight:800;letter-spacing:-.065em;margin-bottom:25px;
+}
+.gradient-text {
+  display:block;
+  background:linear-gradient(100deg,#37e9d3 5%,#6c9dff 52%,#a77bff 95%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-description {
+  color:#a2aec9;font-size:15px;line-height:1.9;
+  max-width:540px;margin-bottom:34px;
+}
+.badges {display:flex;flex-wrap:wrap;gap:10px}
+.badge {
+  display:inline-flex;align-items:center;gap:8px;padding:10px 14px;
+  border:1px solid rgba(255,255,255,.1);border-radius:30px;
+  font-size:11px;font-weight:600;color:#dce6ff;
+  background:rgba(255,255,255,.035);backdrop-filter:blur(12px);
+}
+.badge-dot {width:7px;height:7px;border-radius:50%}
+.purple .badge-dot {background:#a77bff;box-shadow:0 0 10px #a77bff}
+.blue .badge-dot {background:#48a3ff;box-shadow:0 0 10px #48a3ff}
+.green .badge-dot {background:#31dfb3;box-shadow:0 0 10px #31dfb3}
+.login-card {
+  width:100%;max-width:490px;justify-self:center;
+  padding:42px 39px;border-radius:23px;
+  border:1px solid rgba(105,145,255,.24);
+  background:linear-gradient(145deg,rgba(27,44,86,.84),rgba(12,19,43,.94));
+  box-shadow:0 30px 100px rgba(0,0,0,.38),0 0 55px rgba(64,103,220,.09),inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(25px);
+}
+.card-topline {
+  display:flex;align-items:center;gap:10px;margin-bottom:25px;
+  color:#b29aff;font-size:11px;font-weight:700;letter-spacing:.18em;
+}
+.lock-icon {
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(151,116,255,.14);border:1px solid rgba(151,116,255,.25);
+}
+.card-heading {font-size:31px;font-weight:700;letter-spacing:-.045em;margin-bottom:9px}
+.card-subtitle {color:#929db9;font-size:13px;line-height:1.7;margin-bottom:31px}
+.form-group {margin-bottom:21px}
+.form-group label {
+  display:block;color:#dce5ff;font-size:12px;font-weight:600;margin-bottom:10px;
+}
+.form-group input {
+  width:100%;height:52px;padding:0 16px;outline:none;border-radius:11px;
+  border:1px solid rgba(129,151,207,.2);background:rgba(3,9,26,.55);
+  color:#f4f7ff;font-family:inherit;font-size:13px;
+}
+.form-group input::placeholder {color:#65718e}
+.form-group input:focus {
+  border-color:#8e79ff;box-shadow:0 0 0 3px rgba(142,121,255,.12);
+}
+.form-options {
+  display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin:5px 0 27px;font-size:11px;
+}
+.remember-option {display:flex;align-items:center;gap:8px;color:#aab5d0;cursor:pointer}
+.remember-option input {accent-color:#9874ff;width:14px;height:14px}
+.forgot-link {color:#a995ff;text-decoration:none;font-weight:600}
+.login-button {
+  width:100%;min-height:53px;border:0;border-radius:11px;
+  cursor:pointer;color:white;font-family:inherit;font-size:13px;font-weight:700;
+  background:linear-gradient(105deg,#8060ed,#5979f7 55%,#28cfc7);
+  box-shadow:0 10px 30px rgba(105,99,242,.24);
+  transition:transform .25s,box-shadow .25s;
+}
+.login-button:hover {transform:translateY(-2px);box-shadow:0 14px 38px rgba(105,99,242,.35)}
+.info-box {
+  margin-top:24px;padding:14px 15px;border-radius:10px;
+  border:1px solid rgba(85,147,255,.16);background:rgba(54,102,186,.08);
+  color:#91a6cc;font-size:10px;line-height:1.75;
+}
+.info-box strong {color:#c5d5f5}
+.card-footer {text-align:center;margin-top:25px;color:#65718e;font-size:10px;letter-spacing:.04em}
+#replay-button {
+  position:fixed;z-index:20;right:25px;bottom:22px;padding:11px 16px;
+  border:1px solid rgba(116,143,220,.28);border-radius:30px;
+  color:#d7e2ff;background:rgba(13,22,49,.82);backdrop-filter:blur(12px);
+  font-family:inherit;font-size:11px;font-weight:600;cursor:pointer;
+  opacity:0;visibility:hidden;transition:all .3s;
+}
+#replay-button.visible {opacity:1;visibility:visible}
+#replay-button:hover {background:rgba(80,92,180,.4)}
+@media(max-width:860px) {
+  #login-page {grid-template-columns:1fr;gap:48px;padding:90px 7% 100px}
+  .hero-section {max-width:650px;margin:auto;text-align:center}
+  .hero-description {margin-left:auto;margin-right:auto}
+  .badges {justify-content:center}
+  .login-card {max-width:500px}
+}
+@media(max-width:520px) {
+  #login-page {padding:70px 20px 90px;gap:38px}
+  .hero-title {font-size:43px}
+  .eyebrow {font-size:9px}
+  .hero-description {font-size:13px}
+  .login-card {padding:30px 22px;border-radius:18px}
+  .card-heading {font-size:27px}
+  #intro-caption {font-size:10px;letter-spacing:.12em}
+  #replay-button {right:15px;bottom:15px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #login-page {transition:none}
+}
+</style>
+</head>
+
+<body>
+<div class="background"></div>
+<div id="bulb-glow"></div>
+<canvas id="intro-canvas"></canvas>
+<div id="intro-caption">Powering your shop...</div>
+
+<main id="login-page">
+  <section class="hero-section">
+    <div class="eyebrow">INTRODUCING THE NEW BUSINESS OPERATING SYSTEM</div>
+    <h1 class="hero-title">One platform.<span class="gradient-text">Infinite clarity.</span></h1>
+    <p class="hero-description">
+      Smarter sales, inventory visibility, predictive insights and an AI
+      assistant built for Power Vision Engineering.
+    </p>
+    <div class="badges">
+      <div class="badge purple"><span class="badge-dot"></span>Secure Staff Access</div>
+      <div class="badge blue"><span class="badge-dot"></span>Local Shop Network</div>
+      <div class="badge green"><span class="badge-dot"></span>AI-assisted Operations</div>
+    </div>
+  </section>
+
+  <section class="login-card">
+    <div class="card-topline"><div class="lock-icon">🔒</div><span>STAFF SIGN IN</span></div>
+    <h2 class="card-heading">Welcome back</h2>
+    <p class="card-subtitle">Access your shop's intelligent command centre.</p>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Work Email / Username</label>
+        <input type="text" id="username" name="username"
+          placeholder="manager@powervision.local" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password"
+          placeholder="Enter your password" autocomplete="current-password">
+      </div>
+      <div class="form-options">
+        <label class="remember-option">
+          <input type="checkbox" checked><span>Remember device</span>
+        </label>
+        <a href="#" class="forgot-link" id="forgot-link">Forgot password?</a>
+      </div>
+      <button type="submit" class="login-button">Enter Demo Workspace →</button>
+    </form>
+
+    <div class="info-box">
+      <strong>This is a UI design only.</strong> Do not enter real passwords here.
+      Authentication will be built and tested in Spring Security.
+    </div>
+    <div class="card-footer">POWER VISION ENGINEERING · STAFF PORTAL</div>
+  </section>
+</main>
+
+<button id="replay-button" type="button">↻ Replay intro</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+(() => {
+  "use strict";
+
+  const TOTAL = 12;
+  const COUNT = 9000;
+
+  const canvas = document.getElementById("intro-canvas");
+  const caption = document.getElementById("intro-caption");
+  const login = document.getElementById("login-page");
+  const replay = document.getElementById("replay-button");
+  const glow = document.getElementById("bulb-glow");
+
+  function showLogin() {
+    login.classList.add("visible");
+    replay.classList.add("visible");
+    canvas.style.display = "none";
+    caption.style.opacity = "0";
+    glow.style.opacity = "0";
+  }
+
+  if (!window.THREE) {
+    showLogin();
+    return;
+  }
+
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas, alpha:true, antialias:true
+    });
+  } catch (error) {
+    console.warn("WebGL unavailable:", error);
+    showLogin();
+    return;
+  }
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, .1, 100);
+  camera.position.set(0, 0, 8);
+
+  // TWO INDEPENDENT SCENES
+  const globeScene = new THREE.Scene();
+  const bulbScene = new THREE.Scene();
+  const globeGroup = new THREE.Group();
+  const bulbGroup = new THREE.Group();
+  globeScene.add(globeGroup);
+  bulbScene.add(bulbGroup);
+
+  const clamp = (v,a=0,b=1) => Math.max(a,Math.min(b,v));
+  const lerp = (a,b,t) => a+(b-a)*t;
+  const smooth = t => {t=clamp(t);return t*t*(3-2*t)};
+  const easeOut = t => 1-Math.pow(1-clamp(t),3);
+  const rand = (a,b) => a+Math.random()*(b-a);
+
+  function randomSphere(min,max) {
+    const theta=Math.random()*Math.PI*2;
+    const y=rand(-1,1);
+    const r=rand(min,max);
+    const ring=Math.sqrt(1-y*y);
+    return new THREE.Vector3(r*ring*Math.cos(theta),r*y,r*ring*Math.sin(theta));
+  }
+
+  // Approximate hand-made continent outlines.
+  const continents = [
+    [[-168,70],[-145,72],[-125,65],[-115,55],[-130,48],[-124,38],[-117,30],[-105,25],[-97,18],[-83,9],[-78,25],[-65,45],[-55,52],[-75,60],[-95,72],[-120,75]],
+    [[-53,84],[-20,82],[-18,68],[-40,59],[-60,65],[-67,75]],
+    [[-81,12],[-70,12],[-50,5],[-35,-8],[-43,-23],[-50,-34],[-66,-56],[-75,-45],[-78,-20]],
+    [[-10,36],[5,44],[20,55],[35,60],[50,55],[65,60],[85,70],[110,73],[140,65],[160,60],[180,55],[165,45],[145,42],[135,34],[120,25],[110,20],[95,8],[80,8],[70,20],[60,25],[50,30],[40,37],[30,35],[20,38],[10,36]],
+    [[-17,36],[10,37],[32,31],[43,12],[50,-12],[35,-35],[20,-35],[5,-30],[-5,-10],[-17,10]],
+    [[113,-11],[130,-10],[145,-15],[154,-28],[145,-39],[130,-44],[115,-34],[112,-22]],
+    [[-8,59],[1,59],[2,51],[-5,50]],
+    [[130,34],[141,46],[146,43],[139,32]],
+    [[43,-12],[50,-15],[49,-25],[45,-26]],
+    [[94,5],[105,5],[106,-5],[99,-6]]
+  ];
+
+  function inPolygon(lon,lat,poly) {
+    let inside=false;
+    for(let i=0,j=poly.length-1;i<poly.length;j=i++) {
+      const [xi,yi]=poly[i], [xj,yj]=poly[j];
+      if(((yi>lat)!==(yj>lat)) &&
+        lon<((xj-xi)*(lat-yi))/(yj-yi)+xi) inside=!inside;
+    }
+    return inside;
+  }
+
+  function isLand(lon,lat) {
+    if(lat < -70) return true;
+    return continents.some(p=>inPolygon(lon,lat,p));
+  }
+
+  function makeSystem(targets,scatters,colors) {
+    const positions=new Float32Array(COUNT*3);
+    const targetData=new Float32Array(COUNT*3);
+    const scatterData=new Float32Array(COUNT*3);
+    const colorData=new Float32Array(COUNT*3);
+    const delays=new Float32Array(COUNT);
+    const phases=new Float32Array(COUNT);
+
+    for(let i=0;i<COUNT;i++) {
+      const k=i*3, t=targets[i], s=scatters[i], c=colors[i];
+      positions[k]=s.x;positions[k+1]=s.y;positions[k+2]=s.z;
+      targetData[k]=t.x;targetData[k+1]=t.y;targetData[k+2]=t.z;
+      scatterData[k]=s.x;scatterData[k+1]=s.y;scatterData[k+2]=s.z;
+      colorData[k]=c.r;colorData[k+1]=c.g;colorData[k+2]=c.b;
+      delays[i]=Math.random()*.35;
+      phases[i]=Math.random()*Math.PI*2;
+    }
+
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+    geometry.setAttribute("color",new THREE.BufferAttribute(colorData,3));
+
+    const material=new THREE.PointsMaterial({
+      size:.025,vertexColors:true,transparent:true,opacity:1,
+      blending:THREE.AdditiveBlending,depthWrite:false,sizeAttenuation:true
+    });
+
+    return {
+      geometry,material,points:new THREE.Points(geometry,material),
+      positions,targets:targetData,scatters:scatterData,
+      colors:colorData,delays,phases
+    };
+  }
+
+  // SCENE 1: EARTH PARTICLES
+  const earthTargets=[],earthScatters=[],earthColors=[];
+  const earthRadius=1.72;
+  const goldenAngle=Math.PI*(3-Math.sqrt(5));
+  const ocean=new THREE.Color("#0A3380");
+  const land=new THREE.Color("#26EBD1");
+
+  for(let i=0;i<COUNT;i++) {
+    const y=1-(i/(COUNT-1))*2;
+    const ring=Math.sqrt(1-y*y);
+    const theta=goldenAngle*i;
+    const x=Math.cos(theta)*ring;
+    const z=Math.sin(theta)*ring;
+    const lat=Math.asin(y)*180/Math.PI;
+    const lon=Math.atan2(z,x)*180/Math.PI;
+
+    earthTargets.push(new THREE.Vector3(x*earthRadius,y*earthRadius,z*earthRadius));
+    earthScatters.push(randomSphere(3,6.2));
+
+    const c=(isLand(lon,lat)?land:ocean).clone();
+    c.multiplyScalar(rand(.78,1.2));
+    earthColors.push(c);
+  }
+
+  const earth=makeSystem(earthTargets,earthScatters,earthColors);
+  globeGroup.add(earth.points);
+
+  const coreMaterial=new THREE.MeshBasicMaterial({
+    color:0x061d53,transparent:true,opacity:1
+  });
+  const core=new THREE.Mesh(new THREE.SphereGeometry(1.61,48,48),coreMaterial);
+  core.renderOrder=-1;
+  globeGroup.add(core);
+  globeGroup.rotation.set(.18,-.35,.13);
+
+  // SCENE 2: BRAND NEW BULB PARTICLES
+  function bulbRadius(y) {
+    if(y>=.15 && y<=1.25) {
+      const n=(y-.72)/.85;
+      return .88*Math.sqrt(Math.max(.025,1-n*n));
+    }
+    if(y>-.15 && y<.15) return lerp(.47,.26,(y+.15)/.3);
+    if(y>=-.78 && y<=-.15) return .27+.045*Math.sin((y+.78)*38);
+    return .20;
+  }
+
+  const bulbTargets=[],bulbScatters=[],bulbColors=[];
+  const cyan=new THREE.Color("#26EBD1");
+  const purple=new THREE.Color("#A46BFF");
+  const warm=new THREE.Color("#FFE6A0");
+
+  for(let i=0;i<COUNT;i++) {
+    const y=rand(-.8,1.55);
+    const radius=bulbRadius(y);
+    const angle=Math.random()*Math.PI*2;
+
+    bulbTargets.push(new THREE.Vector3(
+      Math.cos(angle)*radius,y,Math.sin(angle)*radius
+    ));
+
+    // Independent scatter positions, not reused from the globe.
+    bulbScatters.push(new THREE.Vector3(
+      rand(-6.5,6.5),rand(-5,5),rand(-4.5,4.5)
+    ));
+
+    const c=cyan.clone().lerp(purple,clamp((y+.8)/2.35));
+    c.multiplyScalar(rand(.85,1.18));
+    bulbColors.push(c);
+  }
+
+  const bulb=makeSystem(bulbTargets,bulbScatters,bulbColors);
+  bulbGroup.add(bulb.points);
+
+  // Keep original bulb colors for repeatable warm transition.
+  const originalBulbColors=new Float32Array(bulb.colors);
+
+  function assemble(system,progress,time,swirl=false,warmAmount=0,fade=1) {
+    for(let i=0;i<COUNT;i++) {
+      const k=i*3;
+      const delay=system.delays[i]*.55;
+      const local=clamp((progress-delay)/(1-delay));
+      const e=easeOut(local);
+
+      let x=lerp(system.scatters[k],system.targets[k],e);
+      let y=lerp(system.scatters[k+1],system.targets[k+1],e);
+      let z=lerp(system.scatters[k+2],system.targets[k+2],e);
+
+      if(swirl) {
+        const strength=(1-e)*.55;
+        const angle=system.phases[i]+time*1.8;
+        const a=angle*strength;
+        const nx=x*Math.cos(a)-z*Math.sin(a);
+        const nz=x*Math.sin(a)+z*Math.cos(a);
+        x=nx;z=nz;
+      }
+
+      system.positions[k]=x;
+      system.positions[k+1]=y;
+      system.positions[k+2]=z;
+
+      const base=system===bulb?originalBulbColors:system.colors;
+      system.colors[k]=lerp(base[k],warm.r,warmAmount);
+      system.colors[k+1]=lerp(base[k+1],warm.g,warmAmount);
+      system.colors[k+2]=lerp(base[k+2],warm.b,warmAmount);
+    }
+
+    system.geometry.attributes.position.needsUpdate=true;
+    system.geometry.attributes.color.needsUpdate=true;
+    system.material.opacity=fade;
+  }
+
+  function scatterEarth(progress) {
+    const e=smooth(progress);
+    for(let i=0;i<COUNT;i++) {
+      const k=i*3;
+      earth.positions[k]=lerp(earth.targets[k],earth.scatters[k],e);
+      earth.positions[k+1]=lerp(earth.targets[k+1],earth.scatters[k+1],e);
+      earth.positions[k+2]=lerp(earth.targets[k+2],earth.scatters[k+2],e);
+    }
+    earth.geometry.attributes.position.needsUpdate=true;
+    earth.material.opacity=1-e;
+    coreMaterial.opacity=1-e;
+  }
+
+  let startTime=null;
+  let frame=null;
+  let completed=false;
+
+  function update(elapsed) {
+    caption.style.opacity="0";
+    glow.style.opacity="0";
+
+    // Login begins its smooth reveal at 10.8 seconds.
+    if(elapsed>=10.8) login.classList.add("visible");
+
+    // EARTH SCENE: 0 to 6.5 seconds.
+    if(elapsed<6.5) {
+      globeScene.visible=true;
+      bulbScene.visible=false;
+
+      if(elapsed<2.4) {
+        assemble(earth,elapsed/2.4,elapsed);
+        coreMaterial.opacity=1;
+        globeGroup.rotation.y=-.35;
+      } else if(elapsed<4.6) {
+        earth.material.opacity=1;
+        coreMaterial.opacity=1;
+        const p=(elapsed-2.4)/2.2;
+        globeGroup.rotation.y=-.35+p*Math.PI*1.1;
+        globeGroup.rotation.x=.18+Math.sin(elapsed*.7)*.06;
+        caption.style.opacity="1";
+      } else {
+        scatterEarth((elapsed-4.6)/1.9);
+      }
+    } else {
+      globeScene.visible=false;
+    }
+
+    // EMPTY SCREEN: 6.5 to 6.8 seconds.
+    // Both scenes are hidden.
+
+    // NEW BULB SCENE: 6.8 to 12 seconds.
+    if(elapsed>=6.8 && elapsed<12) {
+      bulbScene.visible=true;
+      const bulbTime=elapsed-6.8;
+
+      if(elapsed<9.2) {
+        assemble(bulb,bulbTime/2.4,elapsed,true,0,1);
+        bulbGroup.rotation.y=bulbTime*.35;
+        bulbGroup.rotation.x=.08;
+        caption.style.opacity="1";
+      } else if(elapsed<10.4) {
+        const p=smooth((elapsed-9.2)/1.2);
+        assemble(bulb,1,elapsed,false,p,1);
+        bulbGroup.rotation.y=bulbTime*.2;
+        glow.style.opacity=String(p*.75);
+      } else {
+        const t=elapsed-10.4;
+        const fade=smooth(t/1.6);
+        const flash=Math.exp(-t*2.4);
+        bulb.material.opacity=1-fade;
+        bulb.material.size=.025+flash*.025;
+        glow.style.opacity=String(clamp(.65+flash*.8-fade*.9));
+        bulbGroup.rotation.y+=.001;
+      }
+    } else {
+      bulbScene.visible=false;
+    }
+
+    // Globe must be fully gone before bulb starts.
+    if(elapsed>=6.8) globeScene.visible=false;
+
+    if(elapsed>=TOTAL && !completed) {
+      completed=true;
+      globeScene.visible=false;
+      bulbScene.visible=false;
+      caption.style.opacity="0";
+      glow.style.opacity="0";
+      login.classList.add("visible");
+      replay.classList.add("visible");
+    }
+  }
+
+  function render(timestamp) {
+    if(startTime===null) startTime=timestamp;
+    const elapsed=(timestamp-startTime)/1000;
+
+    update(elapsed);
+
+    if(globeScene.visible) renderer.render(globeScene,camera);
+    else if(bulbScene.visible) renderer.render(bulbScene,camera);
+    else renderer.clear();
+
+    if(!completed) frame=requestAnimationFrame(render);
+  }
+
+  function resetSystem(system) {
+    for(let i=0;i<COUNT;i++) {
+      const k=i*3;
+      system.positions[k]=system.scatters[k];
+      system.positions[k+1]=system.scatters[k+1];
+      system.positions[k+2]=system.scatters[k+2];
+    }
+    system.geometry.attributes.position.needsUpdate=true;
+    system.material.opacity=1;
+    system.material.size=.025;
+  }
+
+  function resetIntro() {
+    if(frame!==null) cancelAnimationFrame(frame);
+
+    completed=false;
+    startTime=null;
+
+    login.classList.remove("visible");
+    replay.classList.remove("visible");
+    caption.style.opacity="0";
+    glow.style.opacity="0";
+
+    resetSystem(earth);
+    resetSystem(bulb);
+    bulb.colors.set(originalBulbColors);
+    bulb.geometry.attributes.color.needsUpdate=true;
+
+    coreMaterial.opacity=1;
+    globeGroup.rotation.set(.18,-.35,.13);
+    bulbGroup.rotation.set(0,0,0);
+
+    globeScene.visible=true;
+    bulbScene.visible=false;
+
+    frame=requestAnimationFrame(render);
+  }
+
+  replay.addEventListener("click",resetIntro);
+
+  document.getElementById("login-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    alert("This is a UI demo only. Spring Security authentication will be connected later.");
+  });
+
+  document.getElementById("forgot-link").addEventListener("click",event=>{
+    event.preventDefault();
+    alert("Password recovery will be implemented with the backend API.");
+  });
+
+  window.addEventListener("resize",()=>{
+    camera.aspect=innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    renderer.setSize(innerWidth,innerHeight);
+  });
+
+  resetIntro();
+})();
+</script>
+</body>
+</html>
