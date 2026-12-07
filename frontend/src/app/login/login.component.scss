@@ -333,3 +333,20 @@ h1 {
   outline: 2px solid #8b5cf6;
   outline-offset: 4px;
 }
+
+
+
+
+
+/* POWER VISION - CORRECT BADGE BORDER COLOURS */
+.badges .badge:nth-child(1) {
+  border: 1.5px solid #ef4444 !important;
+}
+
+.badges .badge:nth-child(2) {
+  border: 1.5px solid #22c55e !important;
+}
+
+.badges .badge:nth-child(3) {
+  border: 1.5px solid #ec4899 !important;
+}
