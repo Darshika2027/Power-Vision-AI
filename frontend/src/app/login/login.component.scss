@@ -287,3 +287,17 @@ h1 {
     transition: none;
   }
 }
+/* STAFF SIGN IN LOCK ICON */
+.login-card .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.staff-lock-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #ffffff;
+  opacity: 0.95;
+}
