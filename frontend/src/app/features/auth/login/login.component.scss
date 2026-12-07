@@ -381,3 +381,147 @@
     transform: translateX(-1.5in);
   }
 }
+
+/* ==========================================================
+   T06 - FINAL SINGLE ELECTRIC SNAKE BORDER
+   Pure SVG + CSS animation
+   ========================================================== */
+
+$pulse-duration: 3.5s;
+$pulse-length: 14;
+
+$electric-purple: #7c5cff;
+$electric-blue: #38bdf8;
+$electric-white: #ffffff;
+$electric-track-color: rgba(124, 92, 255, 0.25);
+
+/* Login card animation container */
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Keep all existing login content above the SVG overlay */
+.login-card > :not(.login-electric-border) {
+  position: relative;
+  z-index: 1;
+}
+
+/* SVG overlay */
+.login-card > .login-electric-border {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Permanent subtle track */
+.login-electric-border .electric-track {
+  fill: none;
+  stroke: $electric-track-color;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Shared pulse movement */
+.login-electric-border .electric-pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+  animation: electric-pulse-travel $pulse-duration linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+/* Soft purple-blue outer glow */
+.login-electric-border .electric-pulse-glow {
+  stroke: $electric-purple;
+  stroke-width: 3.5;
+  stroke-dasharray: $pulse-length (100 - $pulse-length);
+  --pulse-offset: 0;
+  opacity: 0.55;
+  filter: url(#electric-glow);
+}
+
+/* Purple fading tail */
+.login-electric-border .electric-pulse-tail {
+  stroke: $electric-purple;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 95;
+  --pulse-offset: 0;
+  opacity: 0.85;
+  filter: url(#electric-crackle);
+}
+
+/* Electric blue body */
+.login-electric-border .electric-pulse-body {
+  stroke: $electric-blue;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 93;
+  --pulse-offset: -5;
+  opacity: 0.95;
+  filter: url(#electric-crackle);
+}
+
+/* Bright white pulse head */
+.login-electric-border .electric-pulse-head {
+  stroke: $electric-white;
+  stroke-width: 1.65;
+  stroke-dasharray: 2 98;
+  --pulse-offset: -12;
+  opacity: 1;
+  filter: url(#electric-crackle);
+}
+
+/* Clockwise continuous movement */
+@keyframes electric-pulse-travel {
+  from {
+    stroke-dashoffset: var(--pulse-offset, 0);
+  }
+
+  to {
+    stroke-dashoffset: calc(var(--pulse-offset, 0) - 100);
+  }
+}
+
+/* Accessibility: retain only the faint static track */
+@media (prefers-reduced-motion: reduce) {
+
+  .login-electric-border .electric-pulse,
+  .login-electric-border .electric-sparks {
+    display: none;
+    animation: none;
+  }
+
+}
+
+
+
+
+/* DEMO WORKSPACE BUTTON ARROW */
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-btn-text {
+  display: inline-block;
+}
+
+.submit-btn .demo-arrow {
+  display: inline-block;
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.submit-btn:not(:disabled):hover .demo-arrow {
+  transform: translateX(6px);
+}
