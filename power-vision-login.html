@@ -366,6 +366,212 @@ body {
 
 /* ===== END DISABLE PAGE SCROLLING ===== */
 
+
+/* ===== REMEMBER ME SIZE & LOGIN STAFF LOCK ICON ===== */
+
+.remember-me,
+.remember-me label,
+.remember-me span {
+    font-size: 13px !important;
+    gap: 7px !important;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    margin: 0 6px 0 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+}
+
+.remember-me {
+    display: flex;
+    align-items: center;
+}
+
+.login-staff-lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.login-staff-lock svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    fill: none;
+}
+
+/* ===== END REMEMBER ME & LOCK ICON ===== */
+
+
+/* ===== POWER VISION MODERN LOGIN UI - FINAL SIZE ADJUSTMENT ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 500px;
+    padding: 36px 38px;
+    border-radius: 18px;
+}
+
+.login-card h1,
+.login-card h2 {
+    font-size: 26px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.login-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.login-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.login-card input:not([type="checkbox"]):not([type="radio"]),
+.login-card select {
+    width: 100%;
+    height: 48px;
+    min-height: 48px;
+    padding: 0 14px;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+.login-card .form-group {
+    margin-bottom: 19px;
+}
+
+.login-card button:not(.remember-me button) {
+    min-height: 48px;
+    padding: 0 18px;
+    font-size: 14px;
+    border-radius: 9px;
+}
+
+/* Remember Me - compact and balanced */
+.remember-me {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 12px 0;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.remember-me label,
+.login-card label:has(input[type="checkbox"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"],
+.login-card input[type="checkbox"] {
+    appearance: auto;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    flex: 0 0 14px;
+    cursor: pointer;
+}
+
+/* Lock icon */
+.login-staff-lock {
+    margin-right: 7px;
+}
+
+.login-staff-lock svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    .login-card {
+        width: calc(100% - 32px);
+        max-width: 440px;
+        padding: 28px 24px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .login-card h1,
+    .login-card h2 {
+        font-size: 23px;
+    }
+
+    .login-card input:not([type="checkbox"]):not([type="radio"]),
+    .login-card select,
+    .login-card button {
+        min-height: 46px;
+        height: 46px;
+    }
+}
+
+/* ===== END MODERN LOGIN UI ADJUSTMENT ===== */
+
+/* ===== INLINE LOCK ICON FIX ===== */
+.lock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: inherit;
+}
+
+.lock svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+/* ===== END INLINE LOCK ICON FIX ===== */
+/* ===== REMEMBER CHECKBOX SIZE FIX ===== */
+.remember input[type="checkbox"],
+.remember-me input[type="checkbox"],
+.options input[type="checkbox"] {
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    margin: 0 7px 0 0 !important;
+    padding: 0 !important;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+.remember,
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    font-size: 12px;
+    line-height: 1.4;
+}
+/* ===== END REMEMBER CHECKBOX SIZE FIX ===== */
 </style>
 </head>
 
@@ -398,7 +604,19 @@ body {
     <section class="login-card">
 
         <div class="card-heading">
-            <span class="lock">â™™</span>
+            <span class="lock" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="16" height="16"
+         viewBox="0 0 24 24"
+         fill="none"
+         stroke="currentColor"
+         stroke-width="2"
+         stroke-linecap="round"
+         stroke-linejoin="round">
+        <rect x="4" y="11" width="16" height="10" rx="2"/>
+        <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+    </svg>
+</span>
             STAFF SIGN IN
         </div>
 
@@ -442,7 +660,7 @@ body {
             </div>
 
             <button class="submit" type="submit">
-                Enter Demo Workspace â†’
+                Enter Demo Workspace Ã¢â€ â€™
             </button>
 
             <div class="notice">
