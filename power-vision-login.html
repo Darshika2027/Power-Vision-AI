@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -332,6 +332,39 @@ a:hover {
 }
 
 /* ===== END LOGIN FORM IMPROVEMENTS ===== */
+
+
+/* ===== DISABLE PAGE SCROLLING ===== */
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden !important;
+}
+
+body {
+    overscroll-behavior: none;
+}
+
+.login-page {
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+@supports (height: 100dvh) {
+    .login-page {
+        min-height: 100dvh;
+        height: 100dvh;
+    }
+}
+
+/* ===== END DISABLE PAGE SCROLLING ===== */
 
 </style>
 </head>
