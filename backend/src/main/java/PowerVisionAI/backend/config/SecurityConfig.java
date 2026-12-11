@@ -1,5 +1,7 @@
 package PowerVisionAI.backend.config;
 
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
 import PowerVisionAI.backend.security.JwtAuthenticationFilter;
 
 import org.springframework.context.annotation.Bean;
@@ -33,7 +35,16 @@ public class SecurityConfig {
     ) {
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+        JwtAuthenticationFilter filter
+    ) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+            new FilterRegistrationBean<>(filter);
 
+        registration.setEnabled(false);
+        return registration;
+    }
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
 
@@ -47,6 +58,8 @@ public class SecurityConfig {
         configuration.setAllowedMethods(List.of(
             "GET",
             "POST",
+            "PUT",
+            "DELETE",
             "OPTIONS"
         ));
 
@@ -98,6 +111,7 @@ public class SecurityConfig {
                     HttpMethod.GET,
                     "/api/auth/me"
                 ).authenticated()
+                .requestMatchers("/api/products/**").authenticated()
                 .anyRequest().denyAll()
             )
             .addFilterBefore(

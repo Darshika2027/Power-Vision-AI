@@ -1,4 +1,5 @@
-﻿import { Routes } from '@angular/router';
+﻿import { ProductsComponent } from './products/products.component';
+import { Routes } from '@angular/router';
 
 export const routes: Routes = [
   {
@@ -11,6 +12,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./features/auth/login/login.component')
         .then(component => component.LoginComponent)
+  },
+  {
+    path: 'products',
+    component: ProductsComponent
   },
   {
     path: '**',

@@ -1,0 +1,39 @@
+﻿[INFO] Project: C:\Users\gowry\Desktop\PowerAI
+[INFO] Target: http://127.0.0.1:4200/products
+[INFO] Date: 12/11/2026 19:42:37
+[PASS] Product component files exist
+[PASS] Angular production build successful
+[PASS] Playwright and Chromium ready
+[PASS] Frontend server available on port 4200
+[PASS] 18 automated UI test cases prepared
+[PASS] Product page loads successfully HTTP 200; heading visible
+[PASS] Four summary cards visible 4 summary cards
+[PASS] Initial demo products visible 8 demo products
+[PASS] Product search works Search returned the matching product
+[PASS] Category filter works Wiring category filter passed
+[PASS] Inactive status filter works Inactive filter passed
+[PASS] Active status filter works 7 active products displayed
+[PASS] No-result search message works Empty state displayed correctly
+[PASS] Add Product button works New product appeared in catalogue
+[PASS] Edit Product button works Product name updated
+[PASS] Locate Product button works Locate action displayed product details
+[PASS] Desktop layout - 1440x950 Desktop sidebar visible
+[PASS] Laptop layout - 1366x768 Laptop layout visible
+[PASS] Tablet layout - 768x1024 Tablet layout visible
+[PASS] Mobile layout - 390x844 Mobile layout and sidebar behaviour passed
+[PASS] Small mobile layout - 320x720 320px layout visible
+[PASS] Browser JavaScript errors No browser errors
+[PASS] Frontend failed HTTP responses No failed frontend HTTP responses
+
+========== FINAL SUMMARY ==========
+Total tests : 18
+Passed      : 18
+Failed      : 0
+Result      : PASS
+
+Desktop screenshot: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCTS-DESKTOP-20261211-194235.png
+Mobile screenshot : C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCTS-MOBILE-20261211-194235.png
+Build log         : C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCTS-ANGULAR-BUILD-20261211-194235.txt
+Playwright JSON   : C:\Users\gowry\AppData\Local\Temp\PowerVision-Products-UI-QA\results.json
+Frontend server started by QA: True
+Git commit/push: NOT PERFORMED

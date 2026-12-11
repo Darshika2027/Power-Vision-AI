@@ -1,0 +1,19 @@
+
+> frontend@0.0.0 build
+> ng build
+
+Γ¥» Building...
+Γ£ö Building...
+Initial chunk files | Names           |  Raw size | Estimated transfer size
+chunk-MRZWYVLJ.js   | -               | 192.96 kB |                52.12 kB
+main-5PSDMZAH.js    | main            | 121.16 kB |                31.14 kB
+styles-UENNNEOW.css | styles          | 110 bytes |               110 bytes
+
+                    | Initial total   | 314.24 kB |                83.37 kB
+
+Lazy chunk files    | Names           |  Raw size | Estimated transfer size
+chunk-NJ43GFFE.js   | login-component |  17.68 kB |                 5.43 kB
+
+Application bundle generation complete. [4.231 seconds] - 2026-12-11T14:12:47.091Z
+
+Output location: C:\Users\gowry\Desktop\PowerAI\frontend\dist\frontend
