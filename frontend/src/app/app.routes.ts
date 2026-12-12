@@ -1,7 +1,9 @@
-﻿import { ProductsComponent } from './products/products.component';
+﻿import { SuppliersComponent } from './suppliers/suppliers.component';
+import { ProductsComponent } from './products/products.component';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  { path: 'suppliers', component: SuppliersComponent },
   {
     path: '',
     redirectTo: 'login',
@@ -22,3 +24,4 @@ export const routes: Routes = [
     redirectTo: 'login'
   }
 ];
+

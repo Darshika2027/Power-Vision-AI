@@ -59,6 +59,7 @@ public class SecurityConfig {
             "GET",
             "POST",
             "PUT",
+            "PATCH",
             "DELETE",
             "OPTIONS"
         ));
@@ -112,6 +113,7 @@ public class SecurityConfig {
                     "/api/auth/me"
                 ).authenticated()
                 .requestMatchers("/api/products/**").authenticated()
+                .requestMatchers("/api/suppliers/**").authenticated()
                 .anyRequest().denyAll()
             )
             .addFilterBefore(
