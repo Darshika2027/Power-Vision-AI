@@ -1,4 +1,4 @@
-package PowerVisionAI.backend.config;
+﻿package PowerVisionAI.backend.config;
 
 import PowerVisionAI.backend.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;
@@ -35,7 +35,12 @@ public class SecurityConfig {
             "http://127.0.0.1:4200"
         ));
         configuration.setAllowedMethods(List.of(
-            "GET", "POST", "PUT", "DELETE", "OPTIONS"
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
         ));
         configuration.setAllowedHeaders(List.of(
             "Authorization", "Content-Type", "Accept"
@@ -72,6 +77,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET,
                     "/api/auth/me").authenticated()
                 .requestMatchers("/api/products/**").authenticated()
+                .requestMatchers("/api/suppliers/**").authenticated()
                 .anyRequest().denyAll()
             )
             .addFilterBefore(jwtAuthenticationFilter,
@@ -80,3 +86,4 @@ public class SecurityConfig {
         return http.build();
     }
 }
+
