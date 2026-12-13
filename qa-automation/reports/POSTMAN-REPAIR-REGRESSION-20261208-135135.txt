@@ -1,0 +1,51 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208135135
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 10596
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+===============================================
+ POWER VISION AI - POSTMAN REPAIR
+===============================================
+[PASS] Collection backup: C:\Users\gowry\Desktop\PowerAI\qa-automation\postman\PowerVision-Backend.postman_collection.json.backup-20261208-135135
+[PASS] Collection JSON saved and parsed.
+[PASS] Collection/folder/request authorization repaired.
+[PASS] Duplicate const/let data declarations converted.
+[PASS] Found request: 01 - Register new user
+[PASS] Found request: 02 - Login with registered user
+[PASS] Found request: 03 - Get current user with JWT
+[PASS] Found request: 08 - Invalid registration data
+
+===== NEWMAN REGRESSION =====
+
+
+[FAIL] Newman exit code: 1
+
+===== GIT STATUS - READ ONLY =====
+
+
+===============================================
+ POSTMAN REPAIR RESULT
+===============================================
+Collection backup : C:\Users\gowry\Desktop\PowerAI\qa-automation\postman\PowerVision-Backend.postman_collection.json.backup-20261208-135135
+Newman exit code  : 1
+Report            : C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POSTMAN-REPAIR-REGRESSION-20261208-135135.txt
+Commit            : NOT PERFORMED
+Push              : NOT PERFORMED
+**********************
+Windows PowerShell transcript end
+End time: 20261208135143
+**********************

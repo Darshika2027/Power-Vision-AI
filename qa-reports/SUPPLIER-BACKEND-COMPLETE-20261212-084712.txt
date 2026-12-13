@@ -1,0 +1,71 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261212084712
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 16592
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\SUPPLIER-BACKEND-COMPLETE-20261212-084712.txt
+
+===== 1. PROJECT CHECK =====
+
+===== 2. SUPPLIER FILE CHECK =====
+[PASS] supplier\entity\Supplier.java
+[PASS] supplier\dto\SupplierRequest.java
+[PASS] supplier\dto\SupplierResponse.java
+[PASS] supplier\repository\SupplierRepository.java
+[PASS] supplier\service\SupplierService.java
+[PASS] supplier\controller\SupplierController.java
+
+===== 3. SECURITY CONFIGURATION =====
+[PASS] Supplier JWT rule added.
+Backup: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java.backup-20261212-084712
+
+===== 4. DATABASE CONFIGURATION CHECK =====
+
+Configuration: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.hibernate.ddl-auto=update
+[INFO] Password values are not displayed.
+
+===== 5. SUPPLIER API ENDPOINT CHECK =====
+[PASS] @GetMapping found
+[PASS] @PostMapping found
+[PASS] @PutMapping found
+[PASS] @PatchMapping found
+[PASS] @DeleteMapping found
+
+===== 6. MAVEN CLEAN VERIFY =====
+
+
+[PASS] Maven clean verify completed.
+
+===== 7. FINAL SECURITY RULE CHECK =====
+[PASS] /api/suppliers/** requires authentication.
+
+===== 8. SUREFIRE TEST SUMMARY =====
+PowerVisionAI.backend.AuthControllerIntegrationTests | Tests: 11 | Failures: 0 | Errors: 0 | Skipped: 0
+PowerVisionAI.backend.BackendApplicationTests | Tests: 1 | Failures: 0 | Errors: 0 | Skipped: 0
+PowerVisionAI.backend.RegistrationControllerIntegrationTests | Tests: 5 | Failures: 0 | Errors: 0 | Skipped: 0
+PowerVisionAI.backend.service.UserLoginServiceUnitTests | Tests: 7 | Failures: 0 | Errors: 0 | Skipped: 0
+PowerVisionAI.backend.service.UserRegistrationServiceUnitTests | Tests: 4 | Failures: 0 | Errors: 0 | Skipped: 0
+
+===== FINAL RESULT =====
+[PASS] Supplier backend verification completed.
+Report: C:\Users\gowry\Desktop\PowerAI\qa-reports\SUPPLIER-BACKEND-COMPLETE-20261212-084712.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261212084814
+**********************

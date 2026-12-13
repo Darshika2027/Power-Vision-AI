@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070d1b">
+<title>Power Vision | Intelligent Operations</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #070d1b;
+    --panel: #101d32;
+    --cyan: #39d9ef;
+    --blue: #438bff;
+    --purple: #a15aff;
+    --white: #f4f8ff;
+    --muted: #93a7c1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-family: Inter, sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 25% 25%, rgba(24,95,159,.19), transparent 42%),
+        radial-gradient(ellipse at 85% 80%, rgba(101,46,165,.13), transparent 38%),
+        var(--bg);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    background-image:
+        linear-gradient(rgba(112,160,210,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(112,160,210,.055) 1px, transparent 1px);
+    background-size: 55px 55px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+.shell {
+    min-height: 100vh;
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    padding: 30px 6.5%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(390px, .9fr);
+    align-items: center;
+    gap: 6%;
+    position: relative;
+    z-index: 1;
+}
+
+.left {
+    min-width: 0;
+    position: relative;
+    min-height: 720px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+    z-index: 3;
+}
+
+.brand-mark {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 23px;
+    font-weight: 800;
+    background: linear-gradient(140deg, #1acbe4, #416dff 65%, #a34aff);
+    box-shadow: 0 8px 28px rgba(48,130,255,.24);
+}
+
+.brand-name {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.brand-sub {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #829bb9;
+    margin-top: 4px;
+}
+
+.visual {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 75px;
+    height: 440px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+#art {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(150,197,231,.6);
+}
+
+.hero {
+    position: relative;
+    z-index: 2;
+    max-width: 570px;
+    margin-top: auto;
+    padding-top: 455px;
+    padding-bottom: 24px;
+}
+
+.eyebrow {
+    color: #67baff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.3px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 4.2vw, 66px);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -3px;
+}
+
+.gradient {
+    background: linear-gradient(100deg, #35ddec, #6295ff 55%, #b16aff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    max-width: 490px;
+    color: #9eb1ca;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 20px;
+}
+
+.features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 23px;
+}
+
+.feature {
+    border: 1px solid rgba(111,161,212,.19);
+    background: rgba(19,44,74,.54);
+    padding: 9px 12px;
+    border-radius: 8px;
+    color: #c5d8ed;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.feature span {
+    color: var(--cyan);
+    margin-right: 5px;
+}
+
+.right {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    width: 100%;
+    max-width: 470px;
+    padding: 35px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 22px;
+    border: 1px solid rgba(109,163,223,.29);
+    background:
+        linear-gradient(145deg, rgba(22,43,70,.97), rgba(12,25,47,.98));
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.055);
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #4ad7f0, #9270ff, transparent);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 34px;
+}
+
+.secure {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+    color: #c8aaff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.secure-icon {
+    width: 31px;
+    height: 31px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: rgba(155,103,255,.15);
+    font-size: 16px;
+}
+
+.online {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 9px;
+    color: #8da8c5;
+}
+
+.online i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #43dfb2;
+    box-shadow: 0 0 10px #43dfb2;
+}
+
+.card h2 {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.9px;
+}
+
+.subtitle {
+    margin-top: 9px;
+    margin-bottom: 30px;
+    font-size: 12px;
+    line-height: 1.7;
+    color: #91a6c0;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    color: #c6d7eb;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #6f8eae;
+}
+
+.field input {
+    width: 100%;
+    height: 49px;
+    padding: 0 44px;
+    border-radius: 10px;
+    border: 1px solid #294361;
+    outline: none;
+    background: rgba(5,16,34,.55);
+    color: white;
+    font: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.field input::placeholder {
+    color: #617b99;
+}
+
+.field input:focus {
+    border-color: #36c9e9;
+    box-shadow: 0 0 0 3px rgba(54,201,233,.10);
+}
+
+.password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #8ba6c2;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0 23px;
+    font-size: 10px;
+    color: #9aafc8;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: #2ec5e9;
+}
+
+a {
+    color: #75c5ef;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #b3eaff;
+}
+
+.submit {
+    width: 100%;
+    height: 49px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    background: linear-gradient(100deg, #8c45ef, #526cf7 55%, #10c8df);
+    box-shadow: 0 10px 30px rgba(73,103,235,.2);
+    transition: .2s;
+}
+
+.submit:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+    box-shadow: 0 13px 35px rgba(73,103,235,.3);
+}
+
+.divider {
+    height: 1px;
+    background: rgba(130,165,201,.13);
+    margin: 25px 0 18px;
+}
+
+.card-footer {
+    color: #829bb8;
+    font-size: 10px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.card-footer strong {
+    color: #b6cce2;
+}
+
+.system-footer {
+    margin-top: 23px;
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    color: #647f9e;
+    font-size: 9px;
+    letter-spacing: .4px;
+}
+
+#message {
+    display: none;
+    padding: 11px;
+    margin-top: 14px;
+    border-radius: 8px;
+    font-size: 11px;
+    color: #ffd6b3;
+    background: rgba(225,124,54,.10);
+    border: 1px solid rgba(225,124,54,.2);
+}
+
+@media(max-width: 1050px) {
+    .shell {
+        padding: 25px 4%;
+        gap: 3%;
+    }
+
+    .hero h1 {
+        font-size: 47px;
+    }
+
+    .card {
+        padding: 27px;
+    }
+}
+
+@media(max-width: 760px) {
+    .shell {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        padding: 23px 20px 35px;
+    }
+
+    .left {
+        min-height: 0;
+    }
+
+    .visual {
+        position: relative;
+        top: auto;
+        height: 260px;
+        margin-top: 8px;
+        order: 2;
+    }
+
+    .hero {
+        padding-top: 0;
+        padding-bottom: 0;
+        order: 3;
+    }
+
+    .brand {
+        order: 1;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+        letter-spacing: -1.8px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+    }
+
+    .right {
+        order: 4;
+    }
+
+    .card {
+        max-width: 520px;
+        padding: 25px;
+    }
+
+    .visual-caption {
+        bottom: 0;
+    }
+}
+
+@media(max-width: 390px) {
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 23px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="shell">
+
+    <section class="left">
+
+        <div class="brand">
+            <div class="brand-mark">P</div>
+            <div>
+                <div class="brand-name">POWER VISION</div>
+                <div class="brand-sub">INTELLIGENT OPERATIONS</div>
+            </div>
+        </div>
+
+        <div class="visual">
+            <canvas id="art"></canvas>
+            <div class="visual-caption" id="caption">A WORLD OF POSSIBILITIES</div>
+        </div>
+
+        <div class="hero">
+            <div class="eyebrow">THE FUTURE OF RETAIL OPERATIONS</div>
+
+            <h1>
+                One platform.<br>
+                <span class="gradient">Infinite clarity.</span>
+            </h1>
+
+            <p class="hero-description">
+                Smarter sales, intelligent inventory visibility,
+                predictive insights and AI-powered assistance.
+                Everything your business needs, in one place.
+            </p>
+
+            <div class="features">
+                <div class="feature"><span>✦</span> Smart Inventory</div>
+                <div class="feature"><span>✦</span> Predictive Insights</div>
+                <div class="feature"><span>✦</span> AI Assistance</div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="right">
+
+        <div class="card">
+
+            <div class="card-top">
+                <div class="secure">
+                    <div class="secure-icon">⌑</div>
+                    STAFF SIGN IN
+                </div>
+
+                <div class="online">
+                    <i></i>
+                    SYSTEM READY
+                </div>
+            </div>
+
+            <h2>Welcome back.</h2>
+            <p class="subtitle">
+                Sign in to access your intelligent business command centre.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="field">
+                    <label for="username">WORK EMAIL / USERNAME</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">✉</span>
+                        <input
+                            id="username"
+                            type="text"
+                            placeholder="manager@powervision.local"
+                            autocomplete="username"
+                            required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label for="password">PASSWORD</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">⌑</span>
+                        <input
+                            id="password"
+                            type="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+                        <button class="password-toggle" type="button" id="togglePassword">Show</button>
+                    </div>
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" id="remember" checked>
+                        Remember this device
+                    </label>
+
+                    <a href="#" id="forgot">Forgot password?</a>
+                </div>
+
+                <button class="submit" type="submit">
+                    Sign in to Power Vision&nbsp; →
+                </button>
+
+                <div id="message"></div>
+            </form>
+
+            <div class="divider"></div>
+
+            <div class="card-footer">
+                Protected staff access for <strong>Power Vision Engineering.</strong><br>
+                Secure. Intelligent. Connected.
+            </div>
+
+            <div class="system-footer">
+                <span>POWER VISION AI</span>
+                <span>•</span>
+                <span>STAFF PORTAL</span>
+                <span>•</span>
+                <span>v1.0</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+(() => {
+    const canvas = document.getElementById("art");
+    const ctx = canvas.getContext("2d");
+    const caption = document.getElementById("caption");
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let start = performance.now();
+    let particles = [];
+    let earthDots = [];
+
+    const TAU = Math.PI * 2;
+
+    function resize() {
+        const rect = canvas.getBoundingClientRect();
+        width = rect.width;
+        height = rect.height;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        makeParticles();
+    }
+
+    function makeParticles() {
+        particles = [];
+        earthDots = [];
+
+        const count = 1250;
+
+        for (let i = 0; i < count; i++) {
+            const angle = Math.random() * TAU;
+            const r = Math.sqrt(Math.random());
+
+            const x = Math.cos(angle) * r;
+            const y = Math.sin(angle) * r;
+
+            earthDots.push({
+                x, y,
+                size: Math.random() * 1.4 + .45,
+                phase: Math.random() * TAU,
+                speed: Math.random() * 2 + .5
+            });
+
+            const bulb = bulbTarget(i / count);
+
+            particles.push({
+                x: x,
+                y: y,
+                sx: x,
+                sy: y,
+                tx: bulb.x,
+                ty: bulb.y,
+                size: Math.random() * 1.7 + .4,
+                delay: Math.random() * .9,
+                phase: Math.random() * TAU,
+                color: Math.random()
+            });
+        }
+    }
+
+    function bulbTarget(t) {
+        // Bulb silhouette: glass dome and metal base
+        const a = t * TAU;
+        const r = Math.sqrt(t);
+
+        if (t < .75) {
+            const q = t / .75;
+            const angle = q * TAU;
+
+            const radius = .24 + .24 * Math.sin(q * Math.PI);
+
+            return {
+                x: Math.cos(angle) * radius,
+                y: .04 + Math.sin(angle) * radius * 1.35
+            };
+        }
+
+        const q = (t - .75) / .25;
+
+        return {
+            x: Math.cos(a) * (.16 - q * .04),
+            y: -.49 - q * .21
+        };
+    }
+
+    function roundedGlow(x, y, radius, color, alpha) {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        g.addColorStop(0, color.replace("ALPHA", alpha));
+        g.addColorStop(1, color.replace("ALPHA", "0"));
+
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, TAU);
+        ctx.fill();
+    }
+
+    function drawStars(cx, cy, time) {
+        for (let i = 0; i < 85; i++) {
+            const a = i * 2.399;
+            const r = 120 + (i % 8) * 13;
+            const x = cx + Math.cos(a) * r;
+            const y = cy + Math.sin(a) * r * .7;
+
+            const alpha = .15 + .2 * (Math.sin(time * 1.2 + i) + 1) / 2;
+
+            ctx.fillStyle = `rgba(120,190,255,${alpha})`;
+            ctx.fillRect(x, y, 1.4, 1.4);
+        }
+    }
+
+    function drawEarth(cx, cy, radius, time, opacity) {
+        ctx.save();
+        ctx.globalAlpha = opacity;
+
+        roundedGlow(cx, cy, radius * 1.7, "rgba(37,150,255,ALPHA)", .17);
+
+        // Sphere base
+        const sphere = ctx.createRadialGradient(
+            cx - radius * .38,
+            cy - radius * .4,
+            radius * .06,
+            cx,
+            cy,
+            radius
+        );
+
+        sphere.addColorStop(0, "#5cadd0");
+        sphere.addColorStop(.35, "#14628e");
+        sphere.addColorStop(.76, "#07365e");
+        sphere.addColorStop(1, "#020f2b");
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, TAU);
+        ctx.fillStyle = sphere;
+        ctx.fill();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, TAU);
+        ctx.clip();
+
+        // Stylized continents
+        ctx.fillStyle = "#4f9a76";
+        const land = [
+            [[-.72,-.38],[-.48,-.65],[-.20,-.55],[-.12,-.31],[-.27,-.08],[-.38,.13],[-.51,.10],[-.65,-.12]],
+            [[-.32,.15],[-.08,.18],[.02,.44],[-.17,.76],[-.30,.52]],
+            [[.02,-.54],[.33,-.65],[.47,-.44],[.34,-.18],[.12,-.20],[-.02,-.35]],
+            [[.08,-.12],[.34,-.18],[.48,.08],[.32,.50],[.17,.68],[-.01,.34]],
+            [[.43,-.49],[.72,-.53],[.86,-.27],[.65,-.08],[.48,-.19]],
+            [[.59,.13],[.78,.05],[.85,.29],[.66,.49],[.54,.33]]
+        ];
+
+        land.forEach((polygon, index) => {
+            ctx.beginPath();
+            polygon.forEach((p, i) => {
+                const x = cx + (p[0] + Math.sin(time * .15) * .03) * radius;
+                const y = cy + p[1] * radius;
+
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+
+            ctx.fillStyle = index % 2 ? "#659d70" : "#75a878";
+            ctx.fill();
+        });
+
+        // Cloud bands
+        ctx.strokeStyle = "rgba(225,247,255,.22)";
+        ctx.lineWidth = 5;
+
+        for (let i = 0; i < 6; i++) {
+            ctx.beginPath();
+            const yy = cy - radius * .65 + i * radius * .24;
+            ctx.ellipse(
+                cx + Math.sin(time * .3 + i) * 12,
+                yy,
+                radius * .72,
+                radius * .055,
+                -.18,
+                0,
+                Math.PI
+            );
+            ctx.stroke();
+        }
+
+        // Surface atmosphere highlight
+        const highlight = ctx.createRadialGradient(
+            cx - radius * .4, cy - radius * .45, 0,
+            cx - radius * .4, cy - radius * .45, radius * 1.5
+        );
+
+        highlight.addColorStop(0, "rgba(255,255,255,.17)");
+        highlight.addColorStop(1, "rgba(255,255,255,0)");
+
+        ctx.fillStyle = highlight;
+        ctx.fillRect(cx-radius, cy-radius, radius*2, radius*2);
+
+        ctx.restore();
+
+        // Atmospheric rim
+        ctx.strokeStyle = "rgba(83,196,255,.7)";
+        ctx.lineWidth = 2;
+        ctx.shadowColor = "#38baff";
+        ctx.shadowBlur = 22;
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius + 2, 0, TAU);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.restore();
+    }
+
+    function drawParticles(cx, cy, time, progress, opacity) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+
+        for (let i = 0; i < particles.length; i++) {
+            const p = particles[i];
+
+            const local = Math.max(0, Math.min(1,
+                (progress - p.delay * .32) / .78
+            ));
+
+            const eased = local * local * (3 - 2 * local);
+
+            const swirl = (1 - eased) * .22;
+            const angle = time * 1.4 + p.phase;
+
+            const x = p.sx + (p.tx - p.sx) * eased +
+                Math.cos(angle) * swirl;
+
+            const y = p.sy + (p.ty - p.sy) * eased +
+                Math.sin(angle) * swirl;
+
+            const px = cx + x * 185;
+            const py = cy + y * 185;
+
+            const color = p.color > .7
+                ? `rgba(175,130,255,${opacity})`
+                : `rgba(74,210,255,${opacity})`;
+
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(px, py, p.size, 0, TAU);
+            ctx.fill();
+        }
+
+        ctx.restore();
+    }
+
+    function drawBulb(cx, cy, scale, time, glow) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.scale(scale, scale);
+
+        // Light halo
+        roundedGlow(0, 0, 150, "rgba(255,190,95,ALPHA)", glow * .30);
+        roundedGlow(0, 0, 90, "rgba(255,225,145,ALPHA)", glow * .19);
+
+        // Glass body
+        const glass = ctx.createLinearGradient(-55, -90, 60, 65);
+        glass.addColorStop(0, "rgba(255,255,255,.40)");
+        glass.addColorStop(.25, "rgba(115,210,255,.16)");
+        glass.addColorStop(.65, "rgba(54,120,196,.06)");
+        glass.addColorStop(1, "rgba(255,255,255,.24)");
+
+        ctx.beginPath();
+        ctx.moveTo(-24, 38);
+        ctx.bezierCurveTo(-60, 10, -72, -35, -48, -70);
+        ctx.bezierCurveTo(-24, -112, 37, -112, 58, -69);
+        ctx.bezierCurveTo(82, -30, 54, 16, 24, 39);
+        ctx.lineTo(19, 55);
+        ctx.lineTo(-19, 55);
+        ctx.closePath();
+
+        ctx.fillStyle = glass;
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(180,231,255,.78)";
+        ctx.lineWidth = 2;
+        ctx.shadowColor = "#70d7ff";
+        ctx.shadowBlur = 18;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Glass highlight
+        ctx.beginPath();
+        ctx.moveTo(-38, -63);
+        ctx.quadraticCurveTo(-53, -32, -32, -6);
+        ctx.strokeStyle = "rgba(255,255,255,.65)";
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Metal screw base
+        const metal = ctx.createLinearGradient(-25, 0, 25, 0);
+        metal.addColorStop(0, "#64788d");
+        metal.addColorStop(.25, "#e0e8ef");
+        metal.addColorStop(.55, "#8196aa");
+        metal.addColorStop(.8, "#e0e8ef");
+        metal.addColorStop(1, "#526a82");
+
+        ctx.fillStyle = metal;
+        ctx.beginPath();
+        ctx.moveTo(-19, 48);
+        ctx.lineTo(19, 48);
+        ctx.lineTo(22, 89);
+        ctx.lineTo(14, 101);
+        ctx.lineTo(-14, 101);
+        ctx.lineTo(-22, 89);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(255,255,255,.5)";
+        ctx.lineWidth = 1.3;
+
+        for (let i = 0; i < 5; i++) {
+            ctx.beginPath();
+            ctx.moveTo(-21, 55 + i * 9);
+            ctx.lineTo(21, 55 + i * 9);
+            ctx.stroke();
+        }
+
+        ctx.beginPath();
+        ctx.roundRect(-13, 100, 26, 10, 4);
+        ctx.fillStyle = "#b5c7d6";
+        ctx.fill();
+
+        // Support wires
+        ctx.strokeStyle = "#d6e7f4";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-10, 50);
+        ctx.lineTo(-11, 13);
+        ctx.lineTo(-22, -5);
+        ctx.moveTo(10, 50);
+        ctx.lineTo(11, 13);
+        ctx.lineTo(22, -5);
+        ctx.stroke();
+
+        // Filament glow
+        ctx.shadowColor = "#ffca6a";
+        ctx.shadowBlur = 25 * glow + 2;
+        ctx.strokeStyle = `rgba(255,209,125,${.4 + glow * .6})`;
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(-22, -5);
+        ctx.lineTo(-13, -25);
+        ctx.lineTo(-5, -7);
+        ctx.lineTo(4, -25);
+        ctx.lineTo(13, -7);
+        ctx.lineTo(22, -5);
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+
+        // Inner core
+        roundedGlow(0, -16, 50, "rgba(255,207,111,ALPHA)", glow * .8);
+
+        ctx.restore();
+    }
+
+    function render(now) {
+        const time = (now - start) / 1000;
+        const cycle = time % 14;
+
+        const cx = width * .50;
+        const cy = height * .47;
+        const radius = Math.min(112, height * .27, width * .22);
+
+        ctx.clearRect(0, 0, width, height);
+
+        drawStars(cx, cy, time);
+
+        const dissolve = Math.max(0, Math.min(1, (cycle - 3.3) / 1.5));
+        const particleProgress = Math.max(0, Math.min(1, (cycle - 3.4) / 3.3));
+        const bulbProgress = Math.max(0, Math.min(1, (cycle - 5.3) / 2.1));
+
+        if (cycle < 4.9) {
+            drawEarth(cx, cy, radius, time, 1 - dissolve);
+        }
+
+        if (cycle > 3.2 && cycle < 8.1) {
+            drawParticles(
+                cx, cy, time,
+                particleProgress,
+                Math.sin(Math.PI * Math.min(1, particleProgress + .08)) * .9
+            );
+        }
+
+        if (cycle > 5.2) {
+            const scale = Math.min(1, bulbProgress);
+            const pulse = .83 + Math.sin(time * 3.5) * .08;
+
+            drawBulb(cx, cy, scale, time, bulbProgress * pulse);
+        }
+
+        if (cycle < 3.2) {
+            caption.textContent = "A WORLD OF POSSIBILITIES";
+        } else if (cycle < 5.2) {
+            caption.textContent = "TRANSFORMING ENERGY";
+        } else if (cycle < 8) {
+            caption.textContent = "TURNING IDEAS INTO LIGHT";
+        } else {
+            caption.textContent = "POWER VISION · INFINITE CLARITY";
+        }
+
+        requestAnimationFrame(render);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    requestAnimationFrame(render);
+
+    const password = document.getElementById("password");
+    const toggle = document.getElementById("togglePassword");
+
+    toggle.addEventListener("click", () => {
+        const visible = password.type === "text";
+        password.type = visible ? "password" : "text";
+        toggle.textContent = visible ? "Show" : "Hide";
+    });
+
+    const message = document.getElementById("message");
+
+    document.getElementById("loginForm").addEventListener("submit", event => {
+        event.preventDefault();
+        message.style.display = "block";
+        message.textContent =
+            "Demo interface only. Real authentication is not connected to this standalone HTML page.";
+    });
+
+    document.getElementById("forgot").addEventListener("click", event => {
+        event.preventDefault();
+        message.style.display = "block";
+        message.textContent =
+            "Password recovery will be available through the authentication service.";
+    });
+})();
+</script>
+
+</body>
+</html>

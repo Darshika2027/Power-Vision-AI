@@ -1,0 +1,35 @@
+﻿T-06 API AND SECURITY SOURCE INVENTORY
+Generated: 12/05/2026 22:13:16
+
+===== CONTROLLER FILES =====
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+Line 20: @RequestMapping("/api/auth")
+Line 34: @PostMapping("/register")
+Line 53: @PostMapping("/login")
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+Line 12: @RequestMapping("/api/auth")
+Line 15: @GetMapping("/me")
+
+===== SECURITY CONFIGURATION FILES =====
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+Line 20: import org.springframework.security.web.SecurityFilterChain;
+Line 71: public SecurityFilterChain securityFilterChain(
+Line 82: SessionCreationPolicy.STATELESS
+Line 90: .authorizeHttpRequests(auth -> auth
+Line 91: .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+Line 92: .requestMatchers(
+Line 96: ).permitAll()
+Line 97: .requestMatchers(
+Line 100: ).authenticated()
+Line 101: .anyRequest().denyAll()
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\service\JwtService.java
+
+===== PRODUCT / SUPPLIER SOURCE CHECK =====
+Product-related Java files: NOT FOUND
+Supplier-related Java files: NOT FOUND

@@ -1,0 +1,14 @@
+﻿FILE: backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+  import org.springframework.security.web.SecurityFilterChain;
+  public SecurityFilterChain securityFilterChain(
+  .authorizeHttpRequests(auth -> auth
+  .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+  .requestMatchers(
+  .requestMatchers(
+API FILE: backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+  @RequestMapping("/api/auth")
+  @PostMapping("/register")
+  @PostMapping("/login")
+API FILE: backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+  @RequestMapping("/api/auth")
+  @GetMapping("/me")

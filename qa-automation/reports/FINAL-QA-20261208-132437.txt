@@ -1,0 +1,39 @@
+﻿POWER VISION AI - FINAL QA EXECUTION REPORT
+Generated: 2026-12-08 13:25:32
+Project: C:\Users\gowry\Desktop\PowerAI
+Git branch: develop
+
+SUMMARY
+Passed: 4
+Failed: 5
+Skipped: 3
+Other / Not confirmed: 0
+
+MAVEN SUREFIRE SUMMARY
+Total tests: 28
+Passed tests: 28
+Failures: 0
+Errors: 0
+Skipped tests: 0
+
+DETAILED RESULTS
+[PASSED] Maven test lifecycle - Maven Wrapper exit code 0
+[PASSED] Fresh Surefire test reports - 28/28 passed; 0 skipped
+[PASSED] JaCoCo HTML coverage - C:\Users\gowry\Desktop\PowerAI\backend\target\site\jacoco\index.html
+[PASSED] Backend port - localhost:8080 reachable
+[SKIPPED] Frontend port - Angular frontend is not running
+[FAILED] Login rejects empty request - Unable to find type [System.Net.Http.HttpClientHandler].
+[FAILED] Login rejects invalid credentials - Unable to find type [System.Net.Http.HttpClientHandler].
+[FAILED] Protected /me rejects unauthenticated request - Unable to find type [System.Net.Http.HttpClientHandler].
+[FAILED] Registration rejects empty request - Unable to find type [System.Net.Http.HttpClientHandler].
+[FAILED] Postman/Newman collection - Exit code 1; inspect C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\NEWMAN-20261208-132437.log
+[SKIPPED] Playwright browser tests - Frontend is not running
+[SKIPPED] Selenium browser tests - Frontend is not running
+
+LOG FILES
+Maven: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\MAVEN-20261208-132437.log
+API: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\API-20261208-132437.log
+Newman: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\NEWMAN-20261208-132437.log
+Playwright: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PLAYWRIGHT-20261208-132437.log
+Selenium: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\SELENIUM-20261208-132437.log
+JaCoCo: C:\Users\gowry\Desktop\PowerAI\backend\target\site\jacoco\index.html

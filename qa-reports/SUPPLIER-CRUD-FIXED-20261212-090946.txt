@@ -1,0 +1,17 @@
+﻿POWER VISION AI - SUPPLIER CRUD FINAL REPORT
+Date: 12/12/2026 09:10:04
+Test Supplier ID: 2
+
+[PASS] Login and JWT - Fresh JWT token received
+[PASS] POST Create Supplier - Created test supplier ID 2
+[PASS] GET Supplier by ID - Supplier retrieved
+[PASS] PUT Update Supplier - Supplier updated
+[PASS] PATCH Supplier Status - Status changed to Inactive
+[PASS] GET Updated Supplier - Updated data verified
+[PASS] DELETE Test Supplier - Only our test record deleted
+[PASS] Fresh JWT after DELETE - New token received
+[FAIL] GET After DELETE - HTTP 401 - Authentication rejected
+
+TOTAL TESTS: 9
+PASSED: 8
+FAILED: 1

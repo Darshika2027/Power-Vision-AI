@@ -1,0 +1,937 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261212091709
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 16592
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\SUPPLIER-401-COMPLETE-20261212-091709.txt
+
+==================================================
+ POWER VISION AI - SUPPLIER 401 DIAGNOSTIC
+==================================================
+
+[1] BACKEND JAVA PROCESSES
+
+
+ProcessId       : 2780
+ParentProcessId : 16592
+CommandLine     : "C:\Program Files\Common Files\Oracle\Java\javapath\java.exe" -jar
+                  "C:\Users\gowry\Desktop\PowerAI\backend\target\backend-0.0.1-SNAPSHOT.jar"
+
+ProcessId       : 21984
+ParentProcessId : 2780
+CommandLine     : "C:\Program Files\Java\jdk-25\bin\java.exe" -jar
+                  C:\Users\gowry\Desktop\PowerAI\backend\target\backend-0.0.1-SNAPSHOT.jar
+
+
+
+
+[2] PORT 8080 LISTENER
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::                8080         21984
+
+
+
+
+[3] JWT FILTER
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+   Id ProcessName StartTime
+   -- ----------- ---------
+21984 java        12/12/2026 9:03:56 AM
+package PowerVisionAI.backend.security;
+
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+import PowerVisionAI.backend.service.JwtService;
+
+import io.jsonwebtoken.JwtException;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+
+    public JwtAuthenticationFilter(
+        JwtService jwtService,
+        UserRepository userRepository
+    ) {
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain filterChain
+    ) throws ServletException, IOException {
+
+        String authorizationHeader =
+            request.getHeader(HttpHeaders.AUTHORIZATION);
+
+        if (authorizationHeader == null
+                || !authorizationHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        String token = authorizationHeader.substring(7).trim();
+
+        try {
+
+            if (token.isBlank()) {
+                unauthorized(response);
+                return;
+            }
+
+            String username = jwtService.extractUsername(token);
+
+            if (username == null || username.isBlank()) {
+                unauthorized(response);
+                return;
+            }
+
+            User user = userRepository
+                .findByUsernameIgnoreCase(username)
+                .filter(User::isEnabled)
+                .orElse(null);
+
+            if (user == null
+                    || !jwtService.isTokenValid(
+                        token,
+                        user.getUsername()
+                    )) {
+                unauthorized(response);
+                return;
+            }
+
+            if (SecurityContextHolder.getContext()
+                    .getAuthentication() == null) {
+
+                UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                        user.getUsername(),
+                        null,
+                        List.of()
+                    );
+
+                SecurityContextHolder.getContext()
+                    .setAuthentication(authentication);
+            }
+
+            filterChain.doFilter(request, response);
+
+        } catch (JwtException | IllegalArgumentException exception) {
+
+            unauthorized(response);
+        }
+    }
+
+    private void unauthorized(HttpServletResponse response)
+        throws IOException {
+
+        SecurityContextHolder.clearContext();
+
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        response.getWriter().write(
+            "{\"message\":\"Invalid or expired bearer token.\"}"
+        );
+    }
+}
+
+[4] SECURITY CONFIG
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+package PowerVisionAI.backend.config;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
+import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(
+        JwtAuthenticationFilter jwtAuthenticationFilter
+    ) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+        JwtAuthenticationFilter filter
+    ) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+            new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://127.0.0.1:4200"
+        ));
+
+        configuration.setAllowedMethods(List.of(
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of(
+            "Authorization",
+            "Content-Type",
+            "Accept"
+        ));
+
+        configuration.setAllowCredentials(false);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+        HttpSecurity http
+    ) throws Exception {
+
+        http
+            .cors(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable())
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                )
+            )
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/login",
+                    "/api/auth/register"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+                .requestMatchers("/api/products/**").authenticated()
+                .requestMatchers("/api/suppliers/**").authenticated()
+                .anyRequest().denyAll()
+            )
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
+
+[5] SUPPLIER SERVICE
+package PowerVisionAI.backend.supplier.service;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import PowerVisionAI.backend.supplier.repository.SupplierRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.Locale;
+
+@Service
+@Transactional
+public class SupplierService {
+
+    private final SupplierRepository repository;
+
+    public SupplierService(SupplierRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<SupplierResponse> getAll(
+        String search,
+        String status
+    ) {
+        return repository.findAll().stream()
+            .filter(s -> search == null || search.isBlank()
+                || s.getName().toLowerCase(Locale.ROOT)
+                    .contains(search.trim().toLowerCase(Locale.ROOT))
+                || s.getLocation().toLowerCase(Locale.ROOT)
+                    .contains(search.trim().toLowerCase(Locale.ROOT)))
+            .filter(s -> status == null || status.isBlank()
+                || status.equalsIgnoreCase("All Status")
+                || s.getStatus().equalsIgnoreCase(status))
+            .map(SupplierResponse::new)
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public SupplierResponse getById(Long id) {
+        return new SupplierResponse(findSupplier(id));
+    }
+
+    public SupplierResponse create(SupplierRequest request) {
+        Supplier supplier = new Supplier();
+        applyRequest(supplier, request);
+        supplier.setStatus("Active");
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse update(Long id, SupplierRequest request) {
+        Supplier supplier = findSupplier(id);
+        applyRequest(supplier, request);
+
+        if (request.getStatus() != null) {
+            supplier.setStatus(request.getStatus());
+        }
+
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse changeStatus(Long id, String status) {
+        if (!"Active".equals(status) && !"Inactive".equals(status)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Status must be Active or Inactive"
+            );
+        }
+
+        Supplier supplier = findSupplier(id);
+        supplier.setStatus(status);
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public void delete(Long id) {
+        Supplier supplier = findSupplier(id);
+        repository.delete(supplier);
+    }
+
+    private Supplier findSupplier(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Supplier not found: " + id
+            ));
+    }
+
+    private void applyRequest(Supplier supplier, SupplierRequest request) {
+        supplier.setName(request.getName().trim());
+        supplier.setLocation(request.getLocation().trim());
+        supplier.setTelephone(request.getTelephone().trim());
+        supplier.setEmail(clean(request.getEmail()));
+        supplier.setAddress(clean(request.getAddress()));
+        supplier.setProducts(
+            request.getProducts() == null ? 0 : request.getProducts()
+        );
+    }
+
+    private String clean(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+}
+
+[6] SUPPLIER CONTROLLER
+package PowerVisionAI.backend.supplier.controller;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.service.SupplierService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/suppliers")
+public class SupplierController {
+
+    private final SupplierService service;
+
+    public SupplierController(SupplierService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<SupplierResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String status
+    ) {
+        return service.getAll(search, status);
+    }
+
+    @GetMapping("/{id}")
+    public SupplierResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public SupplierResponse create(
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public SupplierResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public SupplierResponse changeStatus(
+        @PathVariable Long id,
+        @RequestBody Map<String, String> body
+    ) {
+        return service.changeStatus(id, body.get("status"));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+[7] FRESH LOGIN
+[PASS] Login successful
+
+[8] AUTHENTICATION AND SUPPLIER ENDPOINT TESTS
+
+REQUEST: http://localhost:8080/api/auth/me
+STATUS: 200
+BODY: {"username":"Darshika Rathnadivakara"}
+
+REQUEST: http://localhost:8080/api/suppliers
+STATUS: 200
+BODY: []
+
+REQUEST: http://localhost:8080/api/suppliers/2
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+STATUS: 401
+BODY:
+
+[9] BACKEND LOG FILES
+
+LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\backend-db-start-20261212-090349.log
+        s1_0.address,
+        s1_0.created_at,
+        s1_0.email,
+        s1_0.location,
+        s1_0.name,
+        s1_0.products,
+        s1_0.status,
+        s1_0.telephone,
+        s1_0.updated_at
+    from
+        suppliers s1_0
+    where
+        s1_0.id=?
+Hibernate:
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.full_name,
+        u1_0.password_hash,
+        u1_0.updated_at,
+        u1_0.username
+    from
+        users u1_0
+    where
+        upper(u1_0.username)=upper(?)
+        or upper(u1_0.email)=upper(?)
+Hibernate:
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.full_name,
+        u1_0.password_hash,
+        u1_0.updated_at,
+        u1_0.username
+    from
+        users u1_0
+    where
+        upper(u1_0.username)=upper(?)
+Hibernate:
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.full_name,
+        u1_0.password_hash,
+        u1_0.updated_at,
+        u1_0.username
+    from
+        users u1_0
+    where
+        upper(u1_0.username)=upper(?)
+Hibernate:
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.created_at,
+        s1_0.email,
+        s1_0.location,
+        s1_0.name,
+        s1_0.products,
+        s1_0.status,
+        s1_0.telephone,
+        s1_0.updated_at
+    from
+        suppliers s1_0
+Hibernate:
+    select
+        u1_0.id,
+        u1_0.created_at,
+        u1_0.email,
+        u1_0.enabled,
+        u1_0.full_name,
+        u1_0.password_hash,
+        u1_0.updated_at,
+        u1_0.username
+    from
+        users u1_0
+    where
+        upper(u1_0.username)=upper(?)
+Hibernate:
+    select
+        s1_0.id,
+        s1_0.address,
+        s1_0.created_at,
+        s1_0.email,
+        s1_0.location,
+        s1_0.name,
+        s1_0.products,
+        s1_0.status,
+        s1_0.telephone,
+        s1_0.updated_at
+    from
+        suppliers s1_0
+    where
+        s1_0.id=?
+
+--- RELEVANT LOG ENTRIES ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\backend-db-error-20261212-090349.log
+
+--- RELEVANT LOG ENTRIES ---
+
+LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\JWT-BACKEND-STARTUP-20261212-090046.txt
+===== 2. JWT SECRET CONFIGURATION =====
+New secure JWT secret generated and saved.
+[PASS] JWT_SECRET configured
+
+===== 3. JWT EXPIRATION =====
+[PASS] JWT expiration configured
+
+===== 4. BACKEND PORT CHECK =====
+[PASS] Port 8080 is available
+
+===== 5. START SPRING BOOT =====
+Backend process ID: 22752
+
+Waiting for backend startup...
+[FAIL] Backend did not start successfully
+
+===== 6. STARTUP LOG ANALYSIS =====
+[FAIL] Spring Boot startup confirmation not found
+[PASS] No missing JWT_SECRET error detected
+[FAIL] Database connection/authentication error detected
+
+===== 7. HTTP RESPONSE CHECK =====
+
+===== 8. FINAL SUMMARY =====
+Passed: 5
+Failed: 3
+
+Standard output log: C:\Users\gowry\Desktop\PowerAI\qa-reports\backend-startup-20261212-090046.log
+Error output log  : C:\Users\gowry\Desktop\PowerAI\qa-reports\backend-error-20261212-090046.log
+QA report         : C:\Users\gowry\Desktop\PowerAI\qa-reports\JWT-BACKEND-STARTUP-20261212-090046.txt
+
+===== STARTUP ERROR DETAILS =====
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 80 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jpaSharedEM_entityManagerFactory': Cannot resolve reference to bean 'entityManagerFactory' while setting constructor argument
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveConstructorArguments(ConstructorResolver.java:691) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:513) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:356) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 94 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1828) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 106 common frames omitted
+Caused by: org.hibernate.service.spi.ServiceException: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:273) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:44) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:180) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1388) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1468) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1450) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 113 common frames omitted
+Caused by: org.hibernate.HibernateException: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.determineDialect(DialectFactoryImpl.java:190) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.buildDialect(DialectFactoryImpl.java:86) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentWithDefaults(JdbcEnvironmentInitiator.java:200) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:452) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	... 129 common frames omitted
+
+
+===== FINAL RESULT =====
+Passed: 5
+Failed: 3
+**********************
+Windows PowerShell transcript end
+End time: 20261212090057
+**********************
+
+--- RELEVANT LOG ENTRIES ---
+
+
+
+
+
+
+
+
+
+LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\backend-startup-20261212-090046.log
+	at org.apache.catalina.core.ContainerBase.startInternal(ContainerBase.java:732) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.core.StandardEngine.startInternal(StandardEngine.java:201) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.core.StandardService.startInternal(StandardService.java:433) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.core.StandardServer.startInternal(StandardServer.java:871) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:170) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.apache.catalina.startup.Tomcat.start(Tomcat.java:452) ~[tomcat-embed-core-11.0.27.jar!/:11.0.27]
+	at org.springframework.boot.tomcat.TomcatWebServer.initialize(TomcatWebServer.java:119) ~[spring-boot-tomcat-4.2.0.jar!/:4.2.0]
+	... 18 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'jwtAuthenticationFilter' defined in URL [jar:nested:/C:/Users/gowry/Desktop/PowerAI/backend/target/backend-0.0.1-SNAPSHOT.jar/!BOOT-INF/classes/!/PowerVisionAI/backend/security/JwtAuthenticationFilter.class]: Unsatisfied dependency expressed through constructor parameter 1: Error creating bean with name 'userRepository' defined in PowerVisionAI.backend.repository.UserRepository defined in @EnableJpaRepositories declared on DataJpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.autowireConstructor(ConstructorResolver.java:240) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.autowireConstructor(AbstractAutowireCapableBeanFactory.java:1378) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1217) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1229) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1710) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 66 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'userRepository' defined in PowerVisionAI.backend.repository.UserRepository defined in @EnableJpaRepositories declared on DataJpaRepositoriesRegistrar.EnableJpaRepositoriesConfiguration: Cannot resolve reference to bean 'jpaSharedEM_entityManagerFactory' while setting bean property 'entityManager'
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.applyPropertyValues(AbstractAutowireCapableBeanFactory.java:1710) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.populateBean(AbstractAutowireCapableBeanFactory.java:1457) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:600) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1229) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1710) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 80 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'jpaSharedEM_entityManagerFactory': Cannot resolve reference to bean 'entityManagerFactory' while setting constructor argument
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:377) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveValueIfNecessary(BeanDefinitionValueResolver.java:135) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveConstructorArguments(ConstructorResolver.java:691) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:513) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:356) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 94 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1828) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:601) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.BeanDefinitionValueResolver.resolveReference(BeanDefinitionValueResolver.java:365) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 106 common frames omitted
+Caused by: org.hibernate.service.spi.ServiceException: Unable to create requested service [org.hibernate.engine.jdbc.env.spi.JdbcEnvironment] due to: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:273) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.initializeService(AbstractServiceRegistryImpl.java:235) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.getService(AbstractServiceRegistryImpl.java:212) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.model.relational.Database.<init>(Database.java:44) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.getDatabase(InFlightMetadataCollectorImpl.java:251) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.internal.InFlightMetadataCollectorImpl.<init>(InFlightMetadataCollectorImpl.java:203) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.model.process.spi.MetadataBuildingProcess.complete(MetadataBuildingProcess.java:180) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.metadata(EntityManagerFactoryBuilderImpl.java:1388) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.populateSessionFactoryBuilder(EntityManagerFactoryBuilderImpl.java:1468) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1450) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:93) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:443) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:440) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:416) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:419) ~[spring-orm-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1875) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1824) ~[spring-beans-7.1.0.jar!/:7.1.0]
+	... 113 common frames omitted
+Caused by: org.hibernate.HibernateException: Unable to determine Dialect without JDBC metadata (please set 'jakarta.persistence.jdbc.url' for common cases or 'hibernate.dialect' when a custom Dialect implementation must be provided)
+	at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.determineDialect(DialectFactoryImpl.java:190) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.dialect.internal.DialectFactoryImpl.buildDialect(DialectFactoryImpl.java:86) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentWithDefaults(JdbcEnvironmentInitiator.java:200) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironmentUsingJdbcMetadata(JdbcEnvironmentInitiator.java:452) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.getJdbcEnvironment(JdbcEnvironmentInitiator.java:143) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:120) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.engine.jdbc.env.internal.JdbcEnvironmentInitiator.initiateService(JdbcEnvironmentInitiator.java:80) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.boot.registry.internal.StandardServiceRegistryImpl.initiateService(StandardServiceRegistryImpl.java:133) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	at org.hibernate.service.internal.AbstractServiceRegistryImpl.createService(AbstractServiceRegistryImpl.java:260) ~[hibernate-core-7.4.15.Final.jar!/:7.4.15.Final]
+	... 129 common frames omitted
+
+
+--- RELEVANT LOG ENTRIES ---
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\backend-error-20261212-090046.log
+
+--- RELEVANT LOG ENTRIES ---
+
+[10] APPLICATION CONFIGURATION
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties
+spring.application.name=powervision-ai
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT configuration
+app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties.backup-20261201-230002
+spring.application.name=powervision-ai
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT configuration
+app.jwt.expiration-ms=
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties.backup-20261201-230014
+spring.application.name=powervision-ai
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT configuration
+app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+==================================================
+ DIAGNOSTIC FINISHED
+ REPORT: C:\Users\gowry\Desktop\PowerAI\qa-reports\SUPPLIER-401-COMPLETE-20261212-091709.txt
+==================================================
+**********************
+Windows PowerShell transcript end
+End time: 20261212091730
+**********************

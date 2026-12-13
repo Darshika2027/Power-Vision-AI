@@ -1,0 +1,8 @@
+﻿Port 8080 is already occupied. Stop the existing backend with Ctrl+C and run this script again.
+At line:13 char:9
++         throw "Port 8080 is already occupied. Stop the existing backe ...
++         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Port 8080 is al...s script again.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Port 8080 is already occupied. Stop the existing backend with Ctrl+C and run this script again.
+ 
+

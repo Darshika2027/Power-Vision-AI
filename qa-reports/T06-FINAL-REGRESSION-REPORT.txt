@@ -1,0 +1,42 @@
+﻿POWER VISION AI - T-06 FINAL REGRESSION REPORT
+Generated: 12/05/2026 22:13:16
+Project: C:\Users\gowry\Desktop\PowerAI
+Branch: develop
+
+===== EXECUTION RESULTS =====
+Node: v26.13.0
+npm: 11.20.0
+Java: java version "25.0.1" 2025-10-21 LTS
+Maven: .\mvnw.cmd
+ANGULAR UNIT TESTS : PASSED
+ANGULAR PRODUCTION BUILD : PASSED
+SPRING BOOT MAVEN TESTS : PASSED
+BACKEND PORT 8080 : PASSED
+BACKEND HTTP : 401 (server responded)
+postgresql-x64-15 : Running
+postgresql-x64-18 : Running
+POSTGRESQL TCP 5432 : PASSED
+API / SECURITY INVENTORY : GENERATED
+QA DOCUMENT T06-TEST-PLAN.md : FOUND
+QA DOCUMENT T06-TEST-CASES.md : FOUND
+QA DOCUMENT T06-TEST-EXECUTION-REPORT.md : FOUND
+QA DOCUMENT T06-BUG-REPORT.md : FOUND
+QA DOCUMENT T06-REQUIREMENT-TRACEABILITY-MATRIX.md : FOUND
+PRODUCT API TESTING : PENDING - verify after Product module implementation
+SUPPLIER API TESTING : PENDING - verify after Supplier module implementation
+FULL TEAM REGRESSION : PENDING - requires Product and Supplier modules
+
+===== IMPORTANT SCOPE NOTES =====
+PostgreSQL TCP verification does not independently prove database authentication.
+The previous successful Hikari connection and Spring Boot startup log provide database connection evidence.
+HTTP 401 is an authentication response and does not mean the backend is stopped.
+Product and Supplier API tests remain pending until those modules are implemented.
+Authorization must be confirmed using actual test execution, not source-code references alone.
+
+===== GENERATED FILES =====
+C:\Users\gowry\Desktop\PowerAI\qa-reports\T06-FINAL-REGRESSION-REPORT.txt
+C:\Users\gowry\Desktop\PowerAI\qa-reports\T06-API-SECURITY-INVENTORY.txt
+C:\Users\gowry\Desktop\PowerAI\qa-reports\T06-FINAL-REGRESSION-LOG.txt
+
+NO SOURCE FILES WERE INTENTIONALLY MODIFIED BY THIS SCRIPT.
+NO COMMIT OR PUSH PERFORMED.

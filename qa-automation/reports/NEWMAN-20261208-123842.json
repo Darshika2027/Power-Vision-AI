@@ -1,0 +1,4962 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+        "name": "01 - Register new user",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                "const data = pm.response.json();",
+                "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+              ],
+              "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+            }
+          }
+        ]
+      },
+      {
+        "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+        "name": "02 - Login with registered user",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                "const data = pm.response.json();",
+                "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                "pm.collectionVariables.set('accessToken', data.accessToken);"
+              ],
+              "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+            }
+          }
+        ]
+      },
+      {
+        "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+        "name": "03 - Get current user with JWT",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+              ],
+              "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+            }
+          }
+        ]
+      },
+      {
+        "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+        "name": "04 - Login with incorrect password",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+              ],
+              "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+            }
+          }
+        ]
+      },
+      {
+        "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+        "name": "05 - Protected endpoint without JWT",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+              ],
+              "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+        "name": "06 - Protected endpoint with invalid JWT",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer invalid.jwt.token"
+            }
+          ],
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+              ],
+              "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+            }
+          }
+        ]
+      },
+      {
+        "id": "d8646575-d16c-4226-805b-dba099743508",
+        "name": "07 - Duplicate registration",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+              ],
+              "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+        "name": "08 - Invalid registration data",
+        "request": {
+          "url": {
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+              ],
+              "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "d6937fdf-6e76-4cad-aa2d-a54afd521a72",
+          "type": "text/javascript",
+          "exec": [
+            "if (!pm.collectionVariables.get('runId')) {",
+            "  const id = Date.now();",
+            "  pm.collectionVariables.set('runId', id);",
+            "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+            "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+            "}"
+          ],
+          "_lastExecutionId": "e677a869-3743-4b3a-bdd9-b58be84c13b9"
+        }
+      }
+    ],
+    "variable": [],
+    "info": {
+      "_postman_id": "f3fc5eef-499d-4609-8051-6bf948fa93af",
+      "name": "Power Vision AI - Backend API Tests",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Automated authentication API tests for Power Vision AI",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment",
+      "postman_exported_using": "PowerShell"
+    },
+    "id": "powervision-local",
+    "name": "Power Vision AI - Local",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://localhost:8080",
+        "key": "baseUrl"
+      }
+    ]
+  },
+  "globals": {
+    "id": "bf02dd30-32bf-4e0a-acb8-9c23d6b82ab8",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 16,
+        "pending": 0,
+        "failed": 2
+      },
+      "prerequests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 7,
+        "pending": 0,
+        "failed": 3
+      },
+      "testScripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 2
+      },
+      "prerequestScripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 528.875,
+      "responseMin": 6,
+      "responseMax": 2731,
+      "responseSd": 876.8884532111255,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796713837214,
+      "completed": 1796713842173
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 8,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "f54bbb26-d451-4c8f-9374-7df1dda33a34",
+          "httpRequestId": "cee45643-0551-43f4-9182-7644fa17739b"
+        },
+        "item": {
+          "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+          "name": "01 - Register new user",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                  "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                ],
+                "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1c8a0fc0-cbfd-49d4-bfb9-099b5a73ccca",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "150",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"qa_user_1796713837245\",\n  \"email\": \"qa_1796713837245@example.com\",\n  \"password\": \"TestPass123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "de6a953d-3bbe-4ab7-80d1-b5ade638471e",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:39 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              52,
+              56,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              78,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              81,
+              65,
+              32,
+              65,
+              117,
+              116,
+              111,
+              109,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              113,
+              97,
+              95,
+              117,
+              115,
+              101,
+              114,
+              95,
+              49,
+              55,
+              57,
+              54,
+              55,
+              49,
+              51,
+              56,
+              51,
+              55,
+              50,
+              52,
+              53,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              113,
+              97,
+              95,
+              49,
+              55,
+              57,
+              54,
+              55,
+              49,
+              51,
+              56,
+              51,
+              55,
+              50,
+              52,
+              53,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              101,
+              110,
+              97,
+              98,
+              108,
+              101,
+              100,
+              34,
+              58,
+              116,
+              114,
+              117,
+              101,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 2731,
+          "responseSize": 130
+        },
+        "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+        "testScript": [
+          {
+            "error": {
+              "type": "Error",
+              "name": "SyntaxError",
+              "message": "Identifier 'data' has already been declared",
+              "checksum": "36a30bff55cab1108d3140517a1e4348",
+              "id": "7da9264a-0418-4d05-bba9-f43c26c5e3ed",
+              "timestamp": 1796713840025,
+              "stacktrace": []
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "2eb503ad-42f1-4302-8c44-e92a208e60aa",
+          "length": 8,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "c3523856-5170-4898-ad42-1517f2b12e3f"
+        },
+        "item": {
+          "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+          "name": "02 - Login with registered user",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                  "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                  "pm.collectionVariables.set('accessToken', data.accessToken);"
+                ],
+                "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b468c0c6-06e3-44f5-a599-80625c4c6b85",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "71",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"qa_user_1796713837245\",\n  \"password\": \"TestPass123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "61037758-6191-4cc1-8a9b-0b63cd23a8f1",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:40 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              52,
+              56,
+              44,
+              34,
+              102,
+              117,
+              108,
+              108,
+              78,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              81,
+              65,
+              32,
+              65,
+              117,
+              116,
+              111,
+              109,
+              97,
+              116,
+              105,
+              111,
+              110,
+              32,
+              85,
+              115,
+              101,
+              114,
+              34,
+              44,
+              34,
+              117,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              34,
+              113,
+              97,
+              95,
+              117,
+              115,
+              101,
+              114,
+              95,
+              49,
+              55,
+              57,
+              54,
+              55,
+              49,
+              51,
+              56,
+              51,
+              55,
+              50,
+              52,
+              53,
+              34,
+              44,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              34,
+              113,
+              97,
+              95,
+              49,
+              55,
+              57,
+              54,
+              55,
+              49,
+              51,
+              56,
+              51,
+              55,
+              50,
+              52,
+              53,
+              64,
+              101,
+              120,
+              97,
+              109,
+              112,
+              108,
+              101,
+              46,
+              99,
+              111,
+              109,
+              34,
+              44,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              77,
+              52,
+              78,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              122,
+              100,
+              87,
+              73,
+              105,
+              79,
+              105,
+              74,
+              120,
+              89,
+              86,
+              57,
+              49,
+              99,
+              50,
+              86,
+              121,
+              88,
+              122,
+              69,
+              51,
+              79,
+              84,
+              89,
+              51,
+              77,
+              84,
+              77,
+              52,
+              77,
+              122,
+              99,
+              121,
+              78,
+              68,
+              85,
+              105,
+              76,
+              67,
+              74,
+              49,
+              99,
+              50,
+              86,
+              121,
+              83,
+              87,
+              81,
+              105,
+              79,
+              106,
+              81,
+              52,
+              76,
+              67,
+              74,
+              108,
+              98,
+              87,
+              70,
+              112,
+              98,
+              67,
+              73,
+              54,
+              73,
+              110,
+              70,
+              104,
+              88,
+              122,
+              69,
+              51,
+              79,
+              84,
+              89,
+              51,
+              77,
+              84,
+              77,
+              52,
+              77,
+              122,
+              99,
+              121,
+              78,
+              68,
+              86,
+              65,
+              90,
+              88,
+              104,
+              104,
+              98,
+              88,
+              66,
+              115,
+              90,
+              83,
+              53,
+              106,
+              98,
+              50,
+              48,
+              105,
+              76,
+              67,
+              74,
+              112,
+              89,
+              88,
+              81,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              51,
+              77,
+              84,
+              77,
+              52,
+              78,
+              68,
+              65,
+              115,
+              73,
+              109,
+              86,
+              52,
+              99,
+              67,
+              73,
+              54,
+              77,
+              84,
+              99,
+              53,
+              78,
+              106,
+              99,
+              120,
+              78,
+              68,
+              99,
+              48,
+              77,
+              72,
+              48,
+              46,
+              120,
+              103,
+              84,
+              89,
+              103,
+              68,
+              50,
+              73,
+              85,
+              117,
+              121,
+              106,
+              115,
+              78,
+              75,
+              107,
+              82,
+              90,
+              118,
+              90,
+              122,
+              77,
+              110,
+              110,
+              119,
+              87,
+              122,
+              84,
+              76,
+              122,
+              98,
+              50,
+              49,
+              80,
+              69,
+              75,
+              68,
+              100,
+              112,
+              102,
+              53,
+              104,
+              77,
+              111,
+              114,
+              77,
+              113,
+              55,
+              73,
+              121,
+              117,
+              115,
+              101,
+              71,
+              108,
+              70,
+              88,
+              79,
+              52,
+              69,
+              49,
+              86,
+              70,
+              57,
+              34,
+              44,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              84,
+              121,
+              112,
+              101,
+              34,
+              58,
+              34,
+              66,
+              101,
+              97,
+              114,
+              101,
+              114,
+              34,
+              44,
+              34,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              115,
+              73,
+              110,
+              83,
+              101,
+              99,
+              111,
+              110,
+              100,
+              115,
+              34,
+              58,
+              57,
+              48,
+              48,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 780,
+          "responseSize": 417
+        },
+        "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+        "testScript": [
+          {
+            "error": {
+              "type": "Error",
+              "name": "SyntaxError",
+              "message": "Identifier 'data' has already been declared",
+              "checksum": "36a30bff55cab1108d3140517a1e4348",
+              "id": "3cf8d0a2-85a9-4ba3-9de4-82378b3d99d6",
+              "timestamp": 1796713840892,
+              "stacktrace": []
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "62ae64dc-2685-4318-a6a1-1945fc1bcd9a",
+          "length": 8,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "95867f6f-da48-4c9b-a93b-3bff64b62085"
+        },
+        "item": {
+          "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+          "name": "03 - Get current user with JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                ],
+                "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer {{accessToken}}"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1baf535d-cfeb-4482-a92e-373cd2a10956",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "0b0f4688-b3ac-44d8-b6bc-fcb005a94a97",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json;charset=UTF-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:41 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              111,
+              114,
+              32,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              100,
+              32,
+              98,
+              101,
+              97,
+              114,
+              101,
+              114,
+              32,
+              116,
+              111,
+              107,
+              101,
+              110,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 56,
+          "responseSize": 46
+        },
+        "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+        "assertions": [
+          {
+            "assertion": "Current user returns 200 OK",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "Current user returns 200 OK",
+              "message": "expected response to have status code 200 but got 401",
+              "stack": "AssertionError: expected response to have status code 200 but got 401\n   at Object.eval sandbox-script.js:1:3)"
+            }
+          },
+          {
+            "assertion": "Username matches registered user",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 1,
+              "test": "Username matches registered user",
+              "message": "expected undefined to deeply equal 'qa_user_1796713837245'",
+              "stack": "AssertionError: expected undefined to deeply equal 'qa_user_1796713837245'\n   at Object.eval sandbox-script.js:2:3)"
+            }
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c1542ff1-7d4b-4e79-8388-343c8866441b",
+          "length": 8,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "6338337e-9822-410a-8b37-abe7eb187c19"
+        },
+        "item": {
+          "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+          "name": "04 - Login with incorrect password",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+                ],
+                "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "login"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "750a9728-ab16-4bfc-a8ff-b10504633769",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "76",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"username\": \"qa_user_1796713837245\",\n  \"password\": \"WrongPassword123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "8475d44e-4c41-402c-a906-3ef801085ecf",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:41 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              117,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              47,
+              101,
+              109,
+              97,
+              105,
+              108,
+              32,
+              111,
+              114,
+              32,
+              112,
+              97,
+              115,
+              115,
+              119,
+              111,
+              114,
+              100,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 562,
+          "responseSize": 49
+        },
+        "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+        "assertions": [
+          {
+            "assertion": "Wrong password returns 401",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "3e13e713-85f5-4491-8f58-f3660a8a6346",
+          "length": 8,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "b87164f7-f266-40ff-9607-1c2a5ddf1f91"
+        },
+        "item": {
+          "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+          "name": "05 - Protected endpoint without JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+                ],
+                "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "8532ec80-b173-4365-b028-d80dbc44589c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "4bf471f0-ab19-4c28-aebb-a012ac0635c5",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:41 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 0
+        },
+        "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+        "assertions": [
+          {
+            "assertion": "Missing token returns 401",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "12d6d71f-a1ea-4705-9222-feedb45647e8",
+          "length": 8,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "829721fd-bd6d-4c78-ae45-e05df58f8ad1"
+        },
+        "item": {
+          "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+          "name": "06 - Protected endpoint with invalid JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer invalid.jwt.token"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+                ],
+                "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "me"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer invalid.jwt.token"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "2e58ad16-d6d9-4093-b087-6a73665db5b7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "160a3747-cc58-41fa-854a-4b7781ec8c53",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json;charset=UTF-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "46"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:41 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              73,
+              110,
+              118,
+              97,
+              108,
+              105,
+              100,
+              32,
+              111,
+              114,
+              32,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              100,
+              32,
+              98,
+              101,
+              97,
+              114,
+              101,
+              114,
+              32,
+              116,
+              111,
+              107,
+              101,
+              110,
+              46,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 32,
+          "responseSize": 46
+        },
+        "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+        "assertions": [
+          {
+            "assertion": "Invalid JWT returns 401",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "08a0b954-6771-4e15-8c24-1826789e1124",
+          "length": 8,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "87217bba-0b3b-401b-bc41-478909350635"
+        },
+        "item": {
+          "id": "d8646575-d16c-4226-805b-dba099743508",
+          "name": "07 - Duplicate registration",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+                ],
+                "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e1209bed-dd37-4679-a920-c80422f8e46c",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "150",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"qa_user_1796713837245\",\n  \"email\": \"qa_1796713837245@example.com\",\n  \"password\": \"TestPass123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "d58e4108-7525-49a5-ba91-a258e07fa0fe",
+          "status": "Conflict",
+          "code": 409,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:42 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              85,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              32,
+              105,
+              115,
+              32,
+              97,
+              108,
+              114,
+              101,
+              97,
+              100,
+              121,
+              32,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              101,
+              114,
+              101,
+              100,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 20,
+          "responseSize": 44
+        },
+        "id": "d8646575-d16c-4226-805b-dba099743508",
+        "assertions": [
+          {
+            "assertion": "Duplicate registration returns 409",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "ebf14247-b0e4-4845-bbf5-d428a10a7fa1",
+          "length": 8,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "e3ed7d72-d0e2-447c-81df-09c6cf70324b"
+        },
+        "item": {
+          "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+          "name": "08 - Invalid registration data",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                ],
+                "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8080",
+            "path": [
+              "api",
+              "auth",
+              "register"
+            ],
+            "host": [
+              "localhost"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "623263a4-e381-4ef1-9d39-6c77af34933a",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "localhost:8080",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "89",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+          }
+        },
+        "response": {
+          "id": "8c8897d5-ac46-42bd-8c7c-2dec81881820",
+          "status": "Unauthorized",
+          "code": 401,
+          "header": [
+            {
+              "key": "Vary",
+              "value": "Origin"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Method"
+            },
+            {
+              "key": "Vary",
+              "value": "Access-Control-Request-Headers"
+            },
+            {
+              "key": "X-Content-Type-Options",
+              "value": "nosniff"
+            },
+            {
+              "key": "X-XSS-Protection",
+              "value": "0"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, no-store, max-age=0, must-revalidate"
+            },
+            {
+              "key": "Pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "Expires",
+              "value": "0"
+            },
+            {
+              "key": "X-Frame-Options",
+              "value": "DENY"
+            },
+            {
+              "key": "Content-Length",
+              "value": "0"
+            },
+            {
+              "key": "Date",
+              "value": "Tue, 08 Dec 2026 07:10:42 GMT"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=60"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": []
+          },
+          "cookie": [],
+          "responseTime": 44,
+          "responseSize": 0
+        },
+        "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+        "assertions": [
+          {
+            "assertion": "Invalid registration returns 400",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 0,
+              "test": "Invalid registration returns 400",
+              "message": "expected response to have status code 400 but got 401",
+              "stack": "AssertionError: expected response to have status code 400 but got 401\n   at Object.eval sandbox-script.js:1:8)"
+            }
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 732
+    },
+    "failures": [
+      {
+        "error": {
+          "type": "Error",
+          "name": "SyntaxError",
+          "message": "Identifier 'data' has already been declared",
+          "checksum": "36a30bff55cab1108d3140517a1e4348",
+          "id": "7da9264a-0418-4d05-bba9-f43c26c5e3ed",
+          "timestamp": 1796713840025,
+          "stacktrace": []
+        },
+        "at": "test-script",
+        "source": {
+          "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+          "name": "01 - Register new user",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                  "const data = pm.response.json();",
+                  "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                  "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                ],
+                "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+              "name": "01 - Register new user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                      "const data = pm.response.json();",
+                      "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                      "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                    ],
+                    "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+              "name": "02 - Login with registered user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                      "const data = pm.response.json();",
+                      "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                      "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                      "pm.collectionVariables.set('accessToken', data.accessToken);"
+                    ],
+                    "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+              "name": "03 - Get current user with JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                    ],
+                    "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+              "name": "04 - Login with incorrect password",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+              "name": "05 - Protected endpoint without JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+              "name": "06 - Protected endpoint with invalid JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer invalid.jwt.token"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8646575-d16c-4226-805b-dba099743508",
+              "name": "07 - Duplicate registration",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+                    ],
+                    "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+              "name": "08 - Invalid registration data",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                    ],
+                    "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "d6937fdf-6e76-4cad-aa2d-a54afd521a72",
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('runId')) {",
+                  "  const id = Date.now();",
+                  "  pm.collectionVariables.set('runId', id);",
+                  "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+                  "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+                  "}"
+                ],
+                "_lastExecutionId": "e677a869-3743-4b3a-bdd9-b58be84c13b9"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "f3fc5eef-499d-4609-8051-6bf948fa93af",
+            "name": "Power Vision AI - Backend API Tests",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Automated authentication API tests for Power Vision AI",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 8,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "f54bbb26-d451-4c8f-9374-7df1dda33a34",
+          "httpRequestId": "cee45643-0551-43f4-9182-7644fa17739b",
+          "scriptId": "fff2c816-9353-4de3-9559-1985445b7d81"
+        }
+      },
+      {
+        "error": {
+          "type": "Error",
+          "name": "SyntaxError",
+          "message": "Identifier 'data' has already been declared",
+          "checksum": "36a30bff55cab1108d3140517a1e4348",
+          "id": "3cf8d0a2-85a9-4ba3-9de4-82378b3d99d6",
+          "timestamp": 1796713840892,
+          "stacktrace": []
+        },
+        "at": "test-script",
+        "source": {
+          "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+          "name": "02 - Login with registered user",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                  "const data = pm.response.json();",
+                  "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                  "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                  "pm.collectionVariables.set('accessToken', data.accessToken);"
+                ],
+                "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+              "name": "01 - Register new user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                      "const data = pm.response.json();",
+                      "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                      "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                    ],
+                    "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+              "name": "02 - Login with registered user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                      "const data = pm.response.json();",
+                      "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                      "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                      "pm.collectionVariables.set('accessToken', data.accessToken);"
+                    ],
+                    "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+              "name": "03 - Get current user with JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                    ],
+                    "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+              "name": "04 - Login with incorrect password",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+              "name": "05 - Protected endpoint without JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+              "name": "06 - Protected endpoint with invalid JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer invalid.jwt.token"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8646575-d16c-4226-805b-dba099743508",
+              "name": "07 - Duplicate registration",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+                    ],
+                    "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+              "name": "08 - Invalid registration data",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                    ],
+                    "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "d6937fdf-6e76-4cad-aa2d-a54afd521a72",
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('runId')) {",
+                  "  const id = Date.now();",
+                  "  pm.collectionVariables.set('runId', id);",
+                  "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+                  "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+                  "}"
+                ],
+                "_lastExecutionId": "e677a869-3743-4b3a-bdd9-b58be84c13b9"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "f3fc5eef-499d-4609-8051-6bf948fa93af",
+            "name": "Power Vision AI - Backend API Tests",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Automated authentication API tests for Power Vision AI",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "ref": "2eb503ad-42f1-4302-8c44-e92a208e60aa",
+          "length": 8,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "c3523856-5170-4898-ad42-1517f2b12e3f",
+          "scriptId": "b9add8b5-f054-4f8d-960b-87935e0e8cfd"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "Current user returns 200 OK",
+          "message": "expected response to have status code 200 but got 401",
+          "stack": "AssertionError: expected response to have status code 200 but got 401\n   at Object.eval sandbox-script.js:1:3)",
+          "checksum": "469bb2939cf1eec915a218e05d673d38",
+          "id": "e6cf3c73-3f44-4120-ab06-770a5d0cf113",
+          "timestamp": 1796713841039,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 3,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+          "name": "03 - Get current user with JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                ],
+                "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+              "name": "01 - Register new user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                      "const data = pm.response.json();",
+                      "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                      "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                    ],
+                    "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+              "name": "02 - Login with registered user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                      "const data = pm.response.json();",
+                      "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                      "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                      "pm.collectionVariables.set('accessToken', data.accessToken);"
+                    ],
+                    "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+              "name": "03 - Get current user with JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                    ],
+                    "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+              "name": "04 - Login with incorrect password",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+              "name": "05 - Protected endpoint without JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+              "name": "06 - Protected endpoint with invalid JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer invalid.jwt.token"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8646575-d16c-4226-805b-dba099743508",
+              "name": "07 - Duplicate registration",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+                    ],
+                    "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+              "name": "08 - Invalid registration data",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                    ],
+                    "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "d6937fdf-6e76-4cad-aa2d-a54afd521a72",
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('runId')) {",
+                  "  const id = Date.now();",
+                  "  pm.collectionVariables.set('runId', id);",
+                  "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+                  "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+                  "}"
+                ],
+                "_lastExecutionId": "e677a869-3743-4b3a-bdd9-b58be84c13b9"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "f3fc5eef-499d-4609-8051-6bf948fa93af",
+            "name": "Power Vision AI - Backend API Tests",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Automated authentication API tests for Power Vision AI",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "ref": "62ae64dc-2685-4318-a6a1-1945fc1bcd9a",
+          "length": 8,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "95867f6f-da48-4c9b-a93b-3bff64b62085",
+          "scriptId": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+          "execution": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 1,
+          "test": "Username matches registered user",
+          "message": "expected undefined to deeply equal 'qa_user_1796713837245'",
+          "stack": "AssertionError: expected undefined to deeply equal 'qa_user_1796713837245'\n   at Object.eval sandbox-script.js:2:3)",
+          "checksum": "58a803a596b8a89f1b204c15e886435f",
+          "id": "83c4a06d-1f73-4c7f-82c3-f889eca7345c",
+          "timestamp": 1796713841041,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 2,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 3,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:1 in test-script",
+        "source": {
+          "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+          "name": "03 - Get current user with JWT",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                ],
+                "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+              "name": "01 - Register new user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                      "const data = pm.response.json();",
+                      "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                      "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                    ],
+                    "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+              "name": "02 - Login with registered user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                      "const data = pm.response.json();",
+                      "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                      "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                      "pm.collectionVariables.set('accessToken', data.accessToken);"
+                    ],
+                    "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+              "name": "03 - Get current user with JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                    ],
+                    "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+              "name": "04 - Login with incorrect password",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+              "name": "05 - Protected endpoint without JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+              "name": "06 - Protected endpoint with invalid JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer invalid.jwt.token"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8646575-d16c-4226-805b-dba099743508",
+              "name": "07 - Duplicate registration",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+                    ],
+                    "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+              "name": "08 - Invalid registration data",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                    ],
+                    "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "d6937fdf-6e76-4cad-aa2d-a54afd521a72",
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('runId')) {",
+                  "  const id = Date.now();",
+                  "  pm.collectionVariables.set('runId', id);",
+                  "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+                  "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+                  "}"
+                ],
+                "_lastExecutionId": "e677a869-3743-4b3a-bdd9-b58be84c13b9"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "f3fc5eef-499d-4609-8051-6bf948fa93af",
+            "name": "Power Vision AI - Backend API Tests",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Automated authentication API tests for Power Vision AI",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "ref": "62ae64dc-2685-4318-a6a1-1945fc1bcd9a",
+          "length": 8,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "95867f6f-da48-4c9b-a93b-3bff64b62085",
+          "scriptId": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+          "execution": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+        }
+      },
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 0,
+          "test": "Invalid registration returns 400",
+          "message": "expected response to have status code 400 but got 401",
+          "stack": "AssertionError: expected response to have status code 400 but got 401\n   at Object.eval sandbox-script.js:1:8)",
+          "checksum": "5c1a1a931aa883e4c4445983c653bb7b",
+          "id": "48a1ba9c-2a9a-487c-9690-e01df708f41d",
+          "timestamp": 1796713842145,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 1,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 8,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:0 in test-script",
+        "source": {
+          "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+          "name": "08 - Invalid registration data",
+          "request": {
+            "url": {
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                ],
+                "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "item": [
+            {
+              "id": "32740404-ecc5-466e-98b1-1301078e4c86",
+              "name": "01 - Register new user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "fff2c816-9353-4de3-9559-1985445b7d81",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+                      "const data = pm.response.json();",
+                      "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+                      "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                    ],
+                    "_lastExecutionId": "5e5f0786-fc1c-4050-87ca-bf41703ef6dc"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b537eb05-3e83-4508-8125-071a75aefc35",
+              "name": "02 - Login with registered user",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "b9add8b5-f054-4f8d-960b-87935e0e8cfd",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+                      "const data = pm.response.json();",
+                      "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+                      "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+                      "pm.collectionVariables.set('accessToken', data.accessToken);"
+                    ],
+                    "_lastExecutionId": "7400746a-e639-49da-9924-f48b060f50c6"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "2aa4ef88-1880-45b9-95f6-681275916304",
+              "name": "03 - Get current user with JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{accessToken}}"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a0a63e3b-4e97-49fb-bfa3-5c601ac141f8",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+                      "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+                    ],
+                    "_lastExecutionId": "31183821-12e5-4ad3-92f9-e6d3a9743daf"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "732a9be0-6bd9-4b05-b37d-bc0723a35415",
+              "name": "04 - Login with incorrect password",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "abb54680-1c90-40c7-ad2f-fdb52c1abf1c",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "f431e38a-2ec8-427d-a133-e8c7d41391a5"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "f7e881ca-783e-47f1-bcf2-37bc8b09b02b",
+              "name": "05 - Protected endpoint without JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "a8afde99-7651-4f33-a072-1df98b8cc990",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "cb96e7d5-f1ac-4a6a-bfd5-f8f53898f295"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ea62c076-3f72-4b2e-b703-34536d7ba768",
+              "name": "06 - Protected endpoint with invalid JWT",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "me"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer invalid.jwt.token"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "485e7f01-a71b-4159-980a-e57d9a143fbf",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+                    ],
+                    "_lastExecutionId": "2ac249ad-1622-4c6c-a94c-0a6dcfd41245"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d8646575-d16c-4226-805b-dba099743508",
+              "name": "07 - Duplicate registration",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "5febabf5-baa0-47d1-b0bf-fa4ab58b2454",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+                    ],
+                    "_lastExecutionId": "ca17945e-a1a5-4527-a3fa-aef735f827fd"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "84cfe7e5-b4d4-4612-bf8d-1143a400366c",
+              "name": "08 - Invalid registration data",
+              "request": {
+                "url": {
+                  "path": [
+                    "api",
+                    "auth",
+                    "register"
+                  ],
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "POST",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+                }
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+                    ],
+                    "_lastExecutionId": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "d6937fdf-6e76-4cad-aa2d-a54afd521a72",
+                "type": "text/javascript",
+                "exec": [
+                  "if (!pm.collectionVariables.get('runId')) {",
+                  "  const id = Date.now();",
+                  "  pm.collectionVariables.set('runId', id);",
+                  "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+                  "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+                  "}"
+                ],
+                "_lastExecutionId": "e677a869-3743-4b3a-bdd9-b58be84c13b9"
+              }
+            }
+          ],
+          "variable": [],
+          "info": {
+            "_postman_id": "f3fc5eef-499d-4609-8051-6bf948fa93af",
+            "name": "Power Vision AI - Backend API Tests",
+            "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+            "description": {
+              "content": "Automated authentication API tests for Power Vision AI",
+              "type": "text/plain"
+            }
+          }
+        },
+        "cursor": {
+          "ref": "ebf14247-b0e4-4845-bbf5-d428a10a7fa1",
+          "length": 8,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "e3ed7d72-d0e2-447c-81df-09c6cf70324b",
+          "scriptId": "f610f233-bfb8-43a6-a6a4-928bb26e4285",
+          "execution": "b03b0559-411d-4070-8c2f-85d2329e5c99"
+        }
+      }
+    ],
+    "error": null
+  }
+}

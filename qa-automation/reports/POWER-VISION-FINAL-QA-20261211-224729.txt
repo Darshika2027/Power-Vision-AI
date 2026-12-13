@@ -1,0 +1,27 @@
+﻿POWER VISION AI - FINAL QA REPORT
+Date: 2026-12-11 22:48:58
+Project: C:\Users\gowry\Desktop\PowerAI
+
+PASSED: 10
+FAILED: 1
+TOTAL:  11
+
+
+Test                            Result Details                                         
+----                            ------ -------                                         
+Backend Maven tests             PASS   Maven exit code: 0                              
+Angular production build        PASS   Build exit code: 0                              
+Login API                       PASS   HTTP 200                                        
+JWT token generation            PASS   Access token received                           
+JWT authenticated user endpoint PASS   HTTP 200; {"username":"Darshika Rathnadivakara"}
+Product list API                PASS   HTTP 200                                        
+Product create API              PASS   HTTP 201                                        
+Product read API                PASS   HTTP 200                                        
+Product update API              PASS   HTTP 200                                        
+Product delete API              PASS   HTTP 204                                        
+Deleted product verification    FAIL   HTTP 401;                                       
+
+
+
+
+Git commit/push/merge: NOT PERFORMED

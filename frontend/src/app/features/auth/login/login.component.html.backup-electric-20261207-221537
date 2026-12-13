@@ -1,0 +1,149 @@
+<div class="pv-login-page">
+
+  <div class="pv-background-glow"></div>
+
+  <main class="pv-layout">
+
+    <!-- LEFT SIDE -->
+    <section class="pv-hero">
+
+      <div class="pv-brand">
+        <div class="pv-brand-icon">⚡</div>
+        <span>POWER VISION <strong>AI</strong></span>
+      </div>
+
+      <div class="pv-heading">
+        <p class="pv-eyebrow">INTELLIGENT RETAIL OPERATIONS PLATFORM</p>
+
+        <h1>
+          One platform.<br>
+          <span>Infinite clarity.</span>
+        </h1>
+
+        <p class="pv-description">
+          Smarter sales, inventory visibility, predictive insights
+          and an AI assistant built for Power Vision Engineering.
+        </p>
+      </div>
+
+      <div class="pv-animation-panel">
+        <canvas id="pv-particle-canvas"></canvas>
+
+        <div class="pv-animation-caption">
+          <span class="pv-live-dot"></span>
+          <span id="pv-animation-label">POWERING YOUR SHOP</span>
+        </div>
+
+        <button
+          type="button"
+          class="pv-replay-button"
+          data-replay-animation>
+          ↻ Replay intro
+        </button>
+      </div>
+
+      <div class="pv-feature-list">
+        <span>✓ Secure Staff Access</span>
+        <span>✓ Local Shop Network</span>
+        <span>✓ AI-assisted Operations</span>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDE: LOGIN -->
+    <section class="pv-login-area">
+
+      <div class="pv-login-card">
+
+        <div class="pv-card-top">
+          <div class="pv-lock-icon">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.7">
+              <rect x="4" y="10" width="16" height="11" rx="2.5"/>
+              <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+            </svg>
+          </div>
+
+          <span>STAFF SIGN IN</span>
+          <div class="pv-secure-label">SECURE</div>
+        </div>
+
+        <h2>Welcome back</h2>
+
+        <p class="pv-card-description">
+          Access your shop's intelligent command centre.
+        </p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+
+          <div class="pv-form-group">
+            <label for="pv-username">WORK EMAIL / USERNAME</label>
+
+            <input
+              id="pv-username"
+              type="text"
+              formControlName="username"
+              placeholder="manager@powervision.local"
+              autocomplete="username"
+              required>
+          </div>
+
+          <div class="pv-form-group">
+            <label for="pv-password">PASSWORD</label>
+
+            <input
+              id="pv-password"
+              type="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required>
+          </div>
+
+          <div class="pv-form-options">
+            <label class="pv-remember">
+              <input
+                type="checkbox"
+                formControlName="rememberMe">
+              <span>Remember device</span>
+            </label>
+
+            <a href="#" (click)="$event.preventDefault()">
+              Forgot password?
+            </a>
+          </div>
+
+          <button
+            class="pv-sign-in-button"
+            type="submit"
+            [disabled]="loginForm.invalid">
+
+            <span>Sign In</span>
+            <span class="pv-button-arrow">→</span>
+          </button>
+
+        </form>
+
+        <div class="pv-security-note">
+          <span class="pv-note-icon">ⓘ</span>
+          <span>
+            Secure staff access. Your account is protected by
+            Power Vision authentication.
+          </span>
+        </div>
+
+        <div class="pv-card-footer">
+          <span>POWER VISION AI</span>
+          <span>INTELLIGENT BUSINESS SYSTEM</span>
+        </div>
+
+      </div>
+
+      <p class="pv-copyright">
+        © 2026 Power Vision Engineering. All rights reserved.
+      </p>
+
+    </section>
+
+  </main>
+</div>

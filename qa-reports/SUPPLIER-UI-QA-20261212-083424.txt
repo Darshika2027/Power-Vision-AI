@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261212083424
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 16592
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\SUPPLIER-UI-QA-20261212-083424.txt
+
+========================================
+ SUPPLIER DIRECTORY - AUTOMATED QA
+========================================
+
+[1/3] ANGULAR UNIT TESTS
+
+[FAIL] Angular tests failed. Exit code: 1
+
+[2/3] PRODUCTION BUILD
+
+[PASS] Production build successful.
+
+[3/3] SUPPLIER ROUTE HTTP CHECK
+[PASS] Angular application shell responds.
+
+========================================
+ QA SUMMARY
+========================================
+Unit Test Exit Code : 1
+Build Exit Code     : 0
+Report              : C:\Users\gowry\Desktop\PowerAI\qa-reports\SUPPLIER-UI-QA-20261212-083424.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261212083439
+**********************

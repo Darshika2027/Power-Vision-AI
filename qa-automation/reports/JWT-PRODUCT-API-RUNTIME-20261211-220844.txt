@@ -1,0 +1,14 @@
+﻿POWER VISION AI - JWT AND PRODUCT API TEST
+Date: 12/11/2026 22:09:04
+Passed: 2
+Failed: 1
+
+
+Test                 Status Details                                            
+----                 ------ -------                                            
+POST /api/auth/login PASS   Login successful; JWT received.                    
+GET /api/auth/me     PASS   Authenticated user endpoint responded successfully.
+GET /api/products    FAIL   HTTP 401                                           
+
+
+

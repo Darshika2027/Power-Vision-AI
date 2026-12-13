@@ -1,0 +1,90 @@
+﻿<div class="login-page">
+  <div class="left-panel">
+    <p class="eyebrow">INTRODUCING THE NEW BUSINESS OPERATING SYSTEM</p>
+
+    <h1>One platform.<br />Infinite clarity.</h1>
+
+    <p class="subtitle">
+      Smarter sales, inventory visibility, predictive insights and an AI assistant built
+      for Power Vision Engineering.
+    </p>
+
+    <div class="badges">
+      <span class="badge">Secure Staff Access</span>
+      <span class="badge">Local Shop Network</span>
+      <span class="badge">AI-assisted Operations</span>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <div class="signal-box">
+      <form class="login-card" (ngSubmit)="onSubmit()">
+
+        <span class="tag">
+  <svg
+    class="staff-lock-icon"
+    xmlns="http://www.w3.org/2000/svg"
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true">
+    <rect x="4" y="10" width="16" height="11" rx="2"></rect>
+    <path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+  </svg>
+  <span>STAFF SIGN IN</span>
+</span>
+
+        <h2>Welcome back</h2>
+
+        <p class="desc">
+          Access your shop's intelligent command centre.
+        </p>
+
+        <div class="field">
+          <label for="email">Work Email / Username</label>
+          <input
+            id="email"
+            type="text"
+            placeholder="manager@powervision.local"
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <input
+            id="password"
+            type="password"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <div class="row">
+          <label class="remember">
+            <input type="checkbox" checked />
+            <span>Remember device</span>
+          </label>
+
+          <a href="javascript:void(0)" class="forgot">
+            Forgot password?
+          </a>
+        </div>
+
+        <button type="submit" class="btn">
+  <span class="btn-label">Enter Demo Workspace</span>
+  <span class="demo-arrow" aria-hidden="true">&#8594;</span>
+</button>
+
+        <p class="note">
+          This is a UI design only. Do not enter real passwords here.
+          Authentication will be built and tested in Spring Security.
+        </p>
+
+      </form>
+    </div>
+  </div>
+</div>

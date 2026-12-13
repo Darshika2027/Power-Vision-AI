@@ -1,0 +1,40 @@
+﻿POWER VISION AI - T06 FINAL QA REPORT
+Execution date: 2026-12-05 21:43:47
+Project: C:\Users\gowry\Desktop\PowerAI
+Branch: develop
+
+SUMMARY
+PASSED: 6
+FAILED: 1
+WARNINGS / NOT VERIFIED: 2
+BLOCKED / PENDING: 3
+
+DETAILED RESULTS
+Project structure | PASSED | Required project files found
+Angular test source | REVIEWED | No automatic test modification was required or safe
+Angular unit tests | FAILED | Review qa-reports/angular-test-output.txt
+Angular production build | PASSED | Build completed successfully
+Backend regression tests | PASSED | Maven test execution successful
+Backend test report | INFO | Tests=17 Failures=0 Errors=0 Skipped=0
+PostgreSQL TCP 5432 | PASSED | Local PostgreSQL port accepts TCP connections
+PostgreSQL application authentication | NOT VERIFIED | Backend tests use H2; PostgreSQL credentials were not tested
+Frontend runtime port | PASSED | Port 4200 is listening
+Backend runtime port | WARNING | Port 8080 is not listening; live API integration was not executed
+Security/API source discovery | PASSED | Relevant source files and annotations collected
+Authorization test evidence | FOUND | Authorization-related test references exist
+Product API testing | BLOCKED | Awaiting teammate Product Management implementation
+Supplier API testing | BLOCKED | Awaiting teammate Supplier Management implementation
+Full team regression | PENDING | Run after Product and Supplier modules are integrated
+
+BACKEND TEST COUNTS
+Tests: 17
+Failures: 0
+Errors: 0
+Skipped: 0
+
+IMPORTANT
+Backend tests may use H2 rather than PostgreSQL.
+PostgreSQL application authentication remains unverified.
+Live API integration requires backend runtime.
+Product and Supplier API testing awaits teammate implementation.
+No commit or push was performed.

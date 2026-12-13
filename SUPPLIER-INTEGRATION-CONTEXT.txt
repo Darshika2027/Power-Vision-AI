@@ -1,0 +1,751 @@
+﻿POWER VISION AI - SUPPLIER INTEGRATION CONTEXT
+
+
+==============================================
+frontend\src\app\features\auth\services\auth.service.ts
+==============================================
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  id: number;
+  fullName: string;
+  username: string;
+  email: string;
+  accessToken: string;
+  tokenType: string;
+  expiresInSeconds: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl = 'http://localhost:8080/api/auth';
+
+  login(
+    credentials: LoginRequest,
+    rememberMe: boolean
+  ): Observable<LoginResponse> {
+
+    return this.http.post<LoginResponse>(
+      `${this.apiUrl}/login`,
+      credentials
+    ).pipe(
+      tap(response => {
+        this.storeAccessToken(
+          response.accessToken,
+          rememberMe
+        );
+      })
+    );
+  }
+
+  private storeAccessToken(
+    token: string,
+    rememberMe: boolean
+  ): void {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    localStorage.removeItem('pva_access_token');
+    sessionStorage.removeItem('pva_access_token');
+
+    if (rememberMe) {
+      localStorage.setItem('pva_access_token', token);
+    } else {
+      sessionStorage.setItem('pva_access_token', token);
+    }
+  }
+
+  getAccessToken(): string | null {
+
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    return sessionStorage.getItem('pva_access_token')
+      ?? localStorage.getItem('pva_access_token');
+  }
+
+  logout(): void {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    localStorage.removeItem('pva_access_token');
+    sessionStorage.removeItem('pva_access_token');
+  }
+}
+
+
+==============================================
+frontend\src\app\products\product.service.ts
+==============================================
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { AuthService } from '../features/auth/services/auth.service';
+
+export interface Product {
+  id: number;
+  name: string;
+  sku: string;
+  category: string;
+  cost: number;
+  selling: number;
+  stock: number;
+  active: boolean;
+  icon: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface ProductRequest {
+  name: string;
+  sku: string;
+  category: string;
+  cost: number;
+  selling: number;
+  stock: number;
+  active: boolean;
+  icon: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class ProductService {
+  private readonly http = inject(HttpClient);
+  private readonly authService = inject(AuthService);
+  private readonly apiUrl = 'http://localhost:8080/api/products';
+
+  private getHeaders(): HttpHeaders | null {
+    const token = this.authService.getAccessToken();
+    if (!token) return null;
+
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    });
+  }
+
+  private authenticationError<T>(): Observable<T> {
+    return throwError(() => new Error('Please log in before accessing products.'));
+  }
+
+  getAll(search?: string, category?: string, active?: boolean): Observable<Product[]> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product[]>();
+
+    let params = new HttpParams();
+    if (search?.trim()) params = params.set('search', search.trim());
+    if (category?.trim()) params = params.set('category', category.trim());
+    if (active !== undefined) params = params.set('active', String(active));
+
+    return this.http.get<Product[]>(this.apiUrl, { headers, params });
+  }
+
+  getById(id: number): Observable<Product> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product>();
+    return this.http.get<Product>(`${this.apiUrl}/${id}`, { headers });
+  }
+
+  create(request: ProductRequest): Observable<Product> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product>();
+    return this.http.post<Product>(this.apiUrl, request, { headers });
+  }
+
+  update(id: number, request: ProductRequest): Observable<Product> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product>();
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, request, { headers });
+  }
+
+  delete(id: number): Observable<void> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<void>();
+    return this.http.delete<void>(`${this.apiUrl}/${id}`, { headers });
+  }
+}
+
+
+==============================================
+frontend\src\app\app.routes.ts
+==============================================
+import { SuppliersComponent } from './suppliers/suppliers.component';
+import { ProductsComponent } from './products/products.component';
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+  { path: 'suppliers', component: SuppliersComponent },
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full'
+  },
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./features/auth/login/login.component')
+        .then(component => component.LoginComponent)
+  },
+  {
+    path: 'products',
+    component: ProductsComponent
+  },
+  {
+    path: '**',
+    redirectTo: 'login'
+  }
+];
+
+
+
+==============================================
+frontend\src\app\app.config.ts
+==============================================
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHttpClient(),
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes)
+  ]
+};
+
+
+==============================================
+frontend\src\environments\environment.ts
+==============================================
+[FILE NOT FOUND]
+
+
+==============================================
+frontend\src\environments\environment.development.ts
+==============================================
+[FILE NOT FOUND]
+
+
+==============================================
+backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+==============================================
+package PowerVisionAI.backend.config;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
+import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(
+        JwtAuthenticationFilter jwtAuthenticationFilter
+    ) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+        JwtAuthenticationFilter filter
+    ) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+            new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://127.0.0.1:4200"
+        ));
+
+        configuration.setAllowedMethods(List.of(
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of(
+            "Authorization",
+            "Content-Type",
+            "Accept"
+        ));
+
+        configuration.setAllowCredentials(false);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+        HttpSecurity http
+    ) throws Exception {
+
+        http
+            .cors(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable())
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                )
+            )
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/login",
+                    "/api/auth/register"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+                .requestMatchers("/api/products/**").authenticated()
+                .requestMatchers("/api/suppliers/**").authenticated()
+                .anyRequest().denyAll()
+            )
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
+
+
+==============================================
+backend\src\main\java\PowerVisionAI\backend\supplier\entity\Supplier.java
+==============================================
+package PowerVisionAI.backend.supplier.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "suppliers")
+public class Supplier {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(nullable = false, length = 100)
+    private String location;
+
+    @Column(nullable = false, length = 30)
+    private String telephone;
+
+    @Column(length = 150)
+    private String email;
+
+    @Column(length = 500)
+    private String address;
+
+    @Column(nullable = false)
+    private Integer products = 0;
+
+    @Column(nullable = false, length = 20)
+    private String status = "Active";
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+        if (products == null) products = 0;
+        if (status == null) status = "Active";
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+}
+
+
+==============================================
+backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierRequest.java
+==============================================
+package PowerVisionAI.backend.supplier.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public class SupplierRequest {
+
+    @NotBlank(message = "Supplier name is required")
+    @Size(max = 150)
+    private String name;
+
+    @NotBlank(message = "Location is required")
+    @Size(max = 100)
+    private String location;
+
+    @NotBlank(message = "Telephone is required")
+    @Size(max = 30)
+    private String telephone;
+
+    @Email(message = "Invalid email address")
+    @Size(max = 150)
+    private String email;
+
+    @Size(max = 500)
+    private String address;
+
+    @Min(value = 0, message = "Products cannot be negative")
+    private Integer products = 0;
+
+    @Pattern(regexp = "Active|Inactive",
+        message = "Status must be Active or Inactive")
+    private String status = "Active";
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+}
+
+
+==============================================
+backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierResponse.java
+==============================================
+package PowerVisionAI.backend.supplier.dto;
+
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import java.time.LocalDateTime;
+
+public class SupplierResponse {
+
+    private Long id;
+    private String name;
+    private String location;
+    private String telephone;
+    private String email;
+    private String address;
+    private Integer products;
+    private String status;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public SupplierResponse(Supplier supplier) {
+        this.id = supplier.getId();
+        this.name = supplier.getName();
+        this.location = supplier.getLocation();
+        this.telephone = supplier.getTelephone();
+        this.email = supplier.getEmail();
+        this.address = supplier.getAddress();
+        this.products = supplier.getProducts();
+        this.status = supplier.getStatus();
+        this.createdAt = supplier.getCreatedAt();
+        this.updatedAt = supplier.getUpdatedAt();
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getLocation() { return location; }
+    public String getTelephone() { return telephone; }
+    public String getEmail() { return email; }
+    public String getAddress() { return address; }
+    public Integer getProducts() { return products; }
+    public String getStatus() { return status; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+}
+
+
+==============================================
+backend\src\main\java\PowerVisionAI\backend\supplier\controller\SupplierController.java
+==============================================
+package PowerVisionAI.backend.supplier.controller;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.service.SupplierService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/suppliers")
+public class SupplierController {
+
+    private final SupplierService service;
+
+    public SupplierController(SupplierService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<SupplierResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String status
+    ) {
+        return service.getAll(search, status);
+    }
+
+    @GetMapping("/{id}")
+    public SupplierResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public SupplierResponse create(
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public SupplierResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public SupplierResponse changeStatus(
+        @PathVariable Long id,
+        @RequestBody Map<String, String> body
+    ) {
+        return service.changeStatus(id, body.get("status"));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+
+==============================================
+backend\src\main\java\PowerVisionAI\backend\supplier\service\SupplierService.java
+==============================================
+package PowerVisionAI.backend.supplier.service;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import PowerVisionAI.backend.supplier.repository.SupplierRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.Locale;
+
+@Service
+@Transactional
+public class SupplierService {
+
+    private final SupplierRepository repository;
+
+    public SupplierService(SupplierRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<SupplierResponse> getAll(
+        String search,
+        String status
+    ) {
+        return repository.findAll().stream()
+            .filter(s -> search == null || search.isBlank()
+                || s.getName().toLowerCase(Locale.ROOT)
+                    .contains(search.trim().toLowerCase(Locale.ROOT))
+                || s.getLocation().toLowerCase(Locale.ROOT)
+                    .contains(search.trim().toLowerCase(Locale.ROOT)))
+            .filter(s -> status == null || status.isBlank()
+                || status.equalsIgnoreCase("All Status")
+                || s.getStatus().equalsIgnoreCase(status))
+            .map(SupplierResponse::new)
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public SupplierResponse getById(Long id) {
+        return new SupplierResponse(findSupplier(id));
+    }
+
+    public SupplierResponse create(SupplierRequest request) {
+        Supplier supplier = new Supplier();
+        applyRequest(supplier, request);
+        supplier.setStatus("Active");
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse update(Long id, SupplierRequest request) {
+        Supplier supplier = findSupplier(id);
+        applyRequest(supplier, request);
+
+        if (request.getStatus() != null) {
+            supplier.setStatus(request.getStatus());
+        }
+
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse changeStatus(Long id, String status) {
+        if (!"Active".equals(status) && !"Inactive".equals(status)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Status must be Active or Inactive"
+            );
+        }
+
+        Supplier supplier = findSupplier(id);
+        supplier.setStatus(status);
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public void delete(Long id) {
+        Supplier supplier = findSupplier(id);
+        repository.delete(supplier);
+    }
+
+    private Supplier findSupplier(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Supplier not found: " + id
+            ));
+    }
+
+    private void applyRequest(Supplier supplier, SupplierRequest request) {
+        supplier.setName(request.getName().trim());
+        supplier.setLocation(request.getLocation().trim());
+        supplier.setTelephone(request.getTelephone().trim());
+        supplier.setEmail(clean(request.getEmail()));
+        supplier.setAddress(clean(request.getAddress()));
+        supplier.setProducts(
+            request.getProducts() == null ? 0 : request.getProducts()
+        );
+    }
+
+    private String clean(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+}

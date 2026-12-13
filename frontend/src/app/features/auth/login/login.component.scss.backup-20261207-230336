@@ -1,0 +1,515 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 35%, #13112b 0%, #070812 65%, #05060d 100%);
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Left Hero Section */
+.hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4.5rem;
+  overflow: hidden;
+}
+
+/* Centered 3D Power Tool Composition */
+.industrial-art {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(560px, 85%);
+  height: min(560px, 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle at center,
+    rgba(99, 77, 224, 0.22) 0%,
+    rgba(56, 130, 246, 0.08) 45%,
+    transparent 72%
+  );
+
+  app-tool-scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7c6df2;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 4.2vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+  color: #f8fafc;
+
+  .gradient-text {
+    background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 48%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  max-width: 470px;
+  margin: 0 0 2rem;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pill-badge {
+  padding: 0.52rem 1rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  backdrop-filter: blur(6px);
+
+  &.badge-purple {
+    background: rgba(30, 27, 75, 0.7);
+    border-color: rgba(129, 140, 248, 0.25);
+    color: #e2e8f0;
+  }
+
+  &.badge-blue {
+    background: rgba(15, 36, 68, 0.7);
+    border-color: rgba(56, 189, 248, 0.25);
+    color: #93c5fd;
+  }
+
+  &.badge-green {
+    background: rgba(11, 46, 40, 0.7);
+    border-color: rgba(52, 211, 153, 0.25);
+    color: #6ee7b7;
+  }
+}
+
+/* Right Form Section */
+.form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  z-index: 2;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 540px;
+  min-height: 620px;
+  background: #0e132b;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: 20px;
+  padding: 3rem 2.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(30, 39, 82, 0.75);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  color: #ffffff;
+}
+
+.card-subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin: 0 0 1.5rem;
+}
+
+.auth-banner {
+  background: rgba(45, 38, 32, 0.75);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #fde68a;
+  font-size: 0.8rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+
+  &.success {
+    background: rgba(11, 46, 40, 0.75);
+    border-color: rgba(52, 211, 153, 0.3);
+    color: #6ee7b7;
+  }
+
+  &.error {
+    background: rgba(69, 24, 37, 0.75);
+    border-color: rgba(248, 113, 113, 0.3);
+    color: #fca5a5;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.5rem;
+  }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: #eef2ff;
+    color: #0f172a;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+  }
+
+  .field-error {
+    display: block;
+    margin-top: 7px;
+    color: #fca5a5;
+    font-size: 0.75rem;
+  }
+}
+
+.password-wrapper {
+  position: relative;
+
+  input {
+    background: #090d20;
+    color: #f8fafc;
+    padding-right: 4rem;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+}
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.8rem;
+
+  .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      accent-color: #7c5dfa;
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .forgot-link {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7c5dfa 0%, #5b7cfa 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  text-align: center;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 1024px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    padding: 3.5rem 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-inline: auto;
+  }
+
+  .badge-row {
+    justify-content: center;
+  }
+
+  .industrial-art {
+    width: min(440px, 90%);
+    height: min(440px, 90%);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 2.5rem 1.25rem 1rem;
+  }
+
+  .form-section {
+    padding: 1.25rem;
+  }
+
+  .login-card {
+    min-height: auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .form-options {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+/* Desktop login form horizontal positioning */
+@media (min-width: 1025px) {
+  .login-card {
+    transform: translateX(-1.5in);
+  }
+}
+
+/* ==========================================================
+   T06 - FINAL SINGLE ELECTRIC SNAKE BORDER
+   Pure SVG + CSS animation
+   ========================================================== */
+
+$pulse-duration: 3.5s;
+$pulse-length: 14;
+
+$electric-purple: #7c5cff;
+$electric-blue: #38bdf8;
+$electric-white: #ffffff;
+$electric-track-color: rgba(124, 92, 255, 0.25);
+
+/* Login card animation container */
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Keep all existing login content above the SVG overlay */
+.login-card > :not(.login-electric-border) {
+  position: relative;
+  z-index: 1;
+}
+
+/* SVG overlay */
+.login-card > .login-electric-border {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Permanent subtle track */
+.login-electric-border .electric-track {
+  fill: none;
+  stroke: $electric-track-color;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+/* Shared pulse movement */
+.login-electric-border .electric-pulse {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+  animation: electric-pulse-travel $pulse-duration linear infinite;
+  will-change: stroke-dashoffset;
+}
+
+/* Soft purple-blue outer glow */
+.login-electric-border .electric-pulse-glow {
+  stroke: $electric-purple;
+  stroke-width: 3.5;
+  stroke-dasharray: $pulse-length (100 - $pulse-length);
+  --pulse-offset: 0;
+  opacity: 0.55;
+  filter: url(#electric-glow);
+}
+
+/* Purple fading tail */
+.login-electric-border .electric-pulse-tail {
+  stroke: $electric-purple;
+  stroke-width: 1.4;
+  stroke-dasharray: 5 95;
+  --pulse-offset: 0;
+  opacity: 0.85;
+  filter: url(#electric-crackle);
+}
+
+/* Electric blue body */
+.login-electric-border .electric-pulse-body {
+  stroke: $electric-blue;
+  stroke-width: 1.5;
+  stroke-dasharray: 7 93;
+  --pulse-offset: -5;
+  opacity: 0.95;
+  filter: url(#electric-crackle);
+}
+
+/* Bright white pulse head */
+.login-electric-border .electric-pulse-head {
+  stroke: $electric-white;
+  stroke-width: 1.65;
+  stroke-dasharray: 2 98;
+  --pulse-offset: -12;
+  opacity: 1;
+  filter: url(#electric-crackle);
+}
+
+/* Clockwise continuous movement */
+@keyframes electric-pulse-travel {
+  from {
+    stroke-dashoffset: var(--pulse-offset, 0);
+  }
+
+  to {
+    stroke-dashoffset: calc(var(--pulse-offset, 0) - 100);
+  }
+}
+
+/* Accessibility: retain only the faint static track */
+@media (prefers-reduced-motion: reduce) {
+
+  .login-electric-border .electric-pulse,
+  .login-electric-border .electric-sparks {
+    display: none;
+    animation: none;
+  }
+
+}
+
+
+/* DEMO WORKSPACE ARROW */
+.demo-arrow {
+  display: inline-block;
+  margin-left: 8px;
+  font-size: 18px;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+button:hover .demo-arrow {
+  transform: translateX(5px);
+}

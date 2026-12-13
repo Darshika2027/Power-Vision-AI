@@ -1,0 +1,61 @@
+﻿
+============================================================
+POWER VISION AI - COMPLETE BACKEND API QA REPORT
+============================================================
+
+Date       : 12/13/2026 19:55:01
+Base URL   : http://localhost:8080
+
+TOTAL TESTS : 20
+PASSED      : 16
+FAILED      : 4
+
+PRODUCT RECORDS  : 0
+SUPPLIER RECORDS : 3
+
+------------------------------------------------------------
+TEST DETAILS
+------------------------------------------------------------
+
+
+Test                              Status Details                             
+----                              ------ -------                             
+Backend port 8080                 PASSED Backend is reachable                
+JWT login                         PASSED JWT received; token hidden          
+GET authenticated user            PASSED HTTP 200                            
+GET all products                  PASSED HTTP 200                            
+Product search filter             PASSED HTTP 200                            
+Product category filter           PASSED HTTP 200                            
+Product active=true filter        PASSED HTTP 200                            
+Product active=false filter       PASSED HTTP 200                            
+GET all suppliers                 PASSED HTTP 200                            
+Supplier search filter            PASSED HTTP 200                            
+Supplier status filter            PASSED HTTP 200                            
+Invalid JWT - products            PASSED HTTP 401                            
+Invalid JWT - suppliers           PASSED HTTP 401                            
+No JWT - products                 PASSED HTTP 401                            
+No JWT - suppliers                PASSED HTTP 401                            
+No JWT - authenticated user       PASSED HTTP 401                            
+Empty product request validation  FAILED Expected HTTP 400, received HTTP 401
+Empty supplier request validation FAILED Expected HTTP 400, received HTTP 401
+Product unknown ID                FAILED Expected HTTP 404, received HTTP 401
+Supplier unknown ID               FAILED Expected HTTP 404, received HTTP 401
+
+
+
+
+------------------------------------------------------------
+NOTES
+------------------------------------------------------------
+
+1. JWT value and password were not included in this report.
+2. No existing product or supplier records were modified.
+3. Empty POST requests were used only for validation testing.
+4. CRUD create/update/delete operations require a separate
+   isolated test-data execution.
+5. Maven H2 tests and PostgreSQL runtime API tests are
+   separate testing layers.
+
+============================================================
+END OF REPORT
+============================================================

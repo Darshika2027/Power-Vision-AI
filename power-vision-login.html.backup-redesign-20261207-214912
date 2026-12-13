@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Vision - Staff Sign In</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050b1b;
+    --text: #eaf3ff;
+    --muted: #a7b8d0;
+    --cyan: #18d8ee;
+    --purple: #8b42f5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: Inter, sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(ellipse at 53% 45%, rgba(15, 62, 112, .30), transparent 38%),
+        radial-gradient(ellipse at 82% 100%, rgba(66, 20, 104, .19), transparent 38%),
+        #050b1b;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+        radial-gradient(circle at 50% 48%, rgba(28, 153, 218, .10), transparent 24%),
+        radial-gradient(circle at 50% 48%, rgba(8, 16, 38, .1), transparent 55%);
+}
+
+#scene {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+#scene canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.ambient-glow {
+    position: fixed;
+    width: 480px;
+    height: 480px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(17, 146, 224, .07);
+    filter: blur(100px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    min-height: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 8.2%;
+    gap: 5%;
+}
+
+.hero {
+    max-width: 590px;
+    transform: translateY(-2px);
+}
+
+.eyebrow {
+    color: #78adff;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.65px;
+    margin-bottom: 10px;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 3.65vw, 60px);
+    line-height: 1.02;
+    letter-spacing: -2.8px;
+    font-weight: 800;
+}
+
+.gradient-text {
+    background: linear-gradient(95deg, #27d8e9 0%, #5c91ff 52%, #a44df5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: #b7c5d9;
+    font-size: 15px;
+    line-height: 1.65;
+    max-width: 560px;
+    margin-top: 20px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+    margin-top: 17px;
+}
+
+.badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.10);
+}
+
+.badge.purple {
+    color: #e5caff;
+    background: rgba(139,66,245,.30);
+}
+
+.badge.blue {
+    color: #bde3ff;
+    background: rgba(31,127,222,.30);
+}
+
+.badge.green {
+    color: #76f1d1;
+    background: rgba(0,183,143,.23);
+}
+
+.login-wrap {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.login-card {
+    width: min(100%, 548px);
+    padding: 28px;
+    border-radius: 21px;
+    border: 1px solid rgba(113, 171, 232, .53);
+    background: linear-gradient(145deg, rgba(21, 48, 82, .94), rgba(13, 27, 57, .97));
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.28),
+        inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(20px);
+}
+
+.card-label {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: #d2b2ff;
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.lock {
+    font-size: 22px;
+}
+
+.login-card h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+    letter-spacing: -.5px;
+}
+
+.card-subtitle {
+    color: #a9bbd2;
+    font-size: 12px;
+    margin-bottom: 23px;
+}
+
+.field {
+    margin-bottom: 15px;
+}
+
+.field label {
+    display: block;
+    color: #c0d1e9;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.field input {
+    width: 100%;
+    height: 41px;
+    border: 1px solid #294565;
+    border-radius: 11px;
+    outline: none;
+    background: rgba(7, 20, 43, .55);
+    padding: 0 13px;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.field input:focus {
+    border-color: #29bde8;
+    box-shadow: 0 0 0 3px rgba(41,189,232,.10);
+}
+
+.field input::placeholder {
+    color: #8d9db5;
+}
+
+.options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 10px;
+    color: #aebed4;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.remember input {
+    accent-color: #168dff;
+}
+
+.options a {
+    color: #75b9f7;
+    text-decoration: none;
+}
+
+.submit-btn {
+    width: 100%;
+    height: 38px;
+    border: 0;
+    border-radius: 10px;
+    color: white;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 11px;
+    cursor: pointer;
+    background: linear-gradient(100deg, #9139f4, #4273f5, #06c9e5);
+    box-shadow: 0 8px 24px rgba(76, 87, 246, .23);
+    transition: transform .2s, filter .2s;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.notice {
+    margin-top: 13px;
+    border: 1px solid rgba(94, 181, 211, .42);
+    background: rgba(0, 151, 183, .15);
+    color: #c0d8ed;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+#animation-status {
+    position: fixed;
+    z-index: 3;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%);
+    color: rgba(174, 211, 242, .58);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+#replay {
+    position: fixed;
+    z-index: 5;
+    left: 50%;
+    bottom: 48px;
+    transform: translateX(-50%);
+    padding: 8px 15px;
+    border: 1px solid rgba(117, 184, 231, .30);
+    background: rgba(13, 38, 69, .75);
+    color: #b9dfff;
+    border-radius: 20px;
+    font-size: 10px;
+    font-family: inherit;
+    cursor: pointer;
+    opacity: .8;
+}
+
+#replay:hover {
+    opacity: 1;
+    background: rgba(27, 75, 119, .9);
+}
+
+@media (max-width: 950px) {
+    .page {
+        padding: 0 5%;
+        gap: 3%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .login-card {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 700px) {
+    html, body {
+        overflow-y: auto;
+        min-height: 100%;
+    }
+
+    .page {
+        min-height: 100vh;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 60px 20px 90px;
+        gap: 28px;
+    }
+
+    .hero {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero-description {
+        margin: 14px auto 0;
+        font-size: 13px;
+    }
+
+    .badges {
+        justify-content: center;
+    }
+
+    .login-wrap {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 470px;
+        padding: 23px;
+    }
+
+    #scene {
+        opacity: .65;
+    }
+
+    #replay {
+        bottom: 18px;
+    }
+
+    #animation-status {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #scene {
+        opacity: .35;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="ambient-glow"></div>
+<div id="scene"></div>
+
+<main class="page">
+    <section class="hero">
+        <div class="eyebrow">INTRODUCING THE NEW BUSINESS OPERATING SYSTEM</div>
+
+        <h1>
+            One platform.<br>
+            <span class="gradient-text">Infinite clarity.</span>
+        </h1>
+
+        <p class="hero-description">
+            Smarter sales, inventory visibility, predictive insights and an AI assistant
+            built for Power Vision Engineering.
+        </p>
+
+        <div class="badges">
+            <span class="badge purple">Secure Staff Access</span>
+            <span class="badge blue">Local Shop Network</span>
+            <span class="badge green">AI-assisted Operations</span>
+        </div>
+    </section>
+
+    <section class="login-wrap">
+        <div class="login-card">
+            <div class="card-label">
+                <span class="lock">♙</span>
+                <span>STAFF SIGN IN</span>
+            </div>
+
+            <h2>Welcome back</h2>
+            <p class="card-subtitle">Access your shop's intelligent command centre.</p>
+
+            <form id="loginForm">
+                <div class="field">
+                    <label for="username">Work Email / Username</label>
+                    <input id="username" type="text"
+                        placeholder="manager@powervision.local" autocomplete="username">
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input id="password" type="password"
+                        placeholder="Enter your password" autocomplete="current-password">
+                </div>
+
+                <div class="options">
+                    <label class="remember">
+                        <input type="checkbox" checked>
+                        <span>Remember device</span>
+                    </label>
+                    <a href="#" id="forgot">Forgot password?</a>
+                </div>
+
+                <button class="submit-btn" type="submit">
+                    Enter Demo Workspace →
+                </button>
+            </form>
+
+            <div class="notice">
+                This is a UI design only. Do not enter real passwords here.
+                Authentication will be built and tested in Spring Security.
+            </div>
+        </div>
+    </section>
+</main>
+
+<div id="animation-status">EARTH · TRANSFORMING INTO LIGHT</div>
+<button id="replay" type="button">↻ Replay intro</button>
+
+<script>
+(() => {
+    const status = document.getElementById("animation-status");
+    const scene = document.getElementById("scene");
+    const replayButton = document.getElementById("replay");
+
+    let renderer, camera, world, earth, clouds, atmosphere;
+    let bulbGroup, particles, particleData, bulbLight;
+    let startTime = 0;
+    let animationFrame = 0;
+    let ready = false;
+
+    const CDN_LIST = [
+        "https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js",
+        "https://unpkg.com/three@0.128.0/build/three.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"
+    ];
+
+    function loadThree(index = 0) {
+        return new Promise((resolve, reject) => {
+            if (window.THREE) {
+                resolve();
+                return;
+            }
+
+            if (index >= CDN_LIST.length) {
+                reject(new Error("All Three.js CDNs failed"));
+                return;
+            }
+
+            const script = document.createElement("script");
+            script.src = CDN_LIST[index];
+
+            script.onload = () => {
+                if (window.THREE) resolve();
+                else loadThree(index + 1).then(resolve).catch(reject);
+            };
+
+            script.onerror = () => {
+                script.remove();
+                loadThree(index + 1).then(resolve).catch(reject);
+            };
+
+            document.head.appendChild(script);
+        });
+    }
+
+    const smooth = (a, b, t) => {
+        const x = Math.max(0, Math.min(1, (t - a) / (b - a)));
+        return x * x * (3 - 2 * x);
+    };
+
+    function makeEarthTexture() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 2048;
+        canvas.height = 1024;
+
+        const ctx = canvas.getContext("2d");
+        const w = canvas.width;
+        const h = canvas.height;
+
+        const ocean = ctx.createLinearGradient(0, 0, 0, h);
+        ocean.addColorStop(0, "#082c57");
+        ocean.addColorStop(.5, "#075a91");
+        ocean.addColorStop(1, "#031c42");
+
+        ctx.fillStyle = ocean;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ocean light and depth
+        for (let i = 0; i < 1500; i++) {
+            const x = Math.random() * w;
+            const y = Math.random() * h;
+            ctx.fillStyle = `rgba(85,185,225,${Math.random() * .08})`;
+            ctx.fillRect(x, y, Math.random() * 3 + 1, Math.random() * 2 + 1);
+        }
+
+        // Stylized geographic continent outlines
+        const continents = [
+            [[.07,.18],[.13,.10],[.20,.12],[.23,.20],[.21,.28],[.25,.34],[.22,.43],[.18,.49],[.16,.59],[.12,.56],[.10,.45],[.07,.36]],
+            [[.22,.52],[.28,.55],[.30,.64],[.28,.73],[.26,.83],[.23,.91],[.20,.82],[.19,.69]],
+            [[.42,.17],[.48,.13],[.54,.16],[.58,.22],[.56,.31],[.52,.34],[.51,.43],[.47,.48],[.44,.38],[.41,.28]],
+            [[.49,.44],[.56,.43],[.60,.51],[.58,.63],[.55,.75],[.51,.83],[.48,.72],[.46,.58]],
+            [[.58,.18],[.67,.12],[.78,.14],[.85,.20],[.91,.25],[.88,.36],[.80,.39],[.77,.48],[.69,.43],[.65,.34],[.59,.31]],
+            [[.78,.52],[.83,.49],[.88,.53],[.90,.61],[.87,.72],[.82,.78],[.79,.69]],
+            [[.91,.72],[.96,.70],[.98,.78],[.94,.83],[.91,.80]]
+        ];
+
+        continents.forEach((points, index) => {
+            ctx.beginPath();
+            points.forEach((p, i) => {
+                const x = p[0] * w;
+                const y = p[1] * h;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.closePath();
+
+            const land = ctx.createLinearGradient(0, h * .1, 0, h * .9);
+            land.addColorStop(0, "#a2a16b");
+            land.addColorStop(.35, "#538c62");
+            land.addColorStop(.7, "#477b52");
+            land.addColorStop(1, "#b49b69");
+
+            ctx.fillStyle = land;
+            ctx.fill();
+
+            ctx.strokeStyle = "rgba(190,220,158,.32)";
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            // Natural terrain variation
+            for (let i = 0; i < 280; i++) {
+                const x = (points[0][0] + Math.random() * .08) * w;
+                const y = (points[0][1] + Math.random() * .08) * h;
+                ctx.fillStyle = `rgba(210,190,120,${Math.random() * .13})`;
+                ctx.beginPath();
+                ctx.arc(x, y, Math.random() * 13 + 2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        });
+
+        // Polar ice
+        ctx.fillStyle = "rgba(210,237,244,.75)";
+        ctx.beginPath();
+        ctx.ellipse(w * .50, h * .04, w * .48, h * .055, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.ellipse(w * .50, h * .97, w * .30, h * .035, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cloud systems
+        for (let i = 0; i < 1100; i++) {
+            const x = Math.random() * w;
+            const y = Math.random() * h;
+            const r = Math.random() * 25 + 4;
+
+            const cloud = ctx.createRadialGradient(x, y, 0, x, y, r);
+            cloud.addColorStop(0, `rgba(255,255,255,${Math.random() * .22})`);
+            cloud.addColorStop(1, "rgba(255,255,255,0)");
+
+            ctx.fillStyle = cloud;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.needsUpdate = true;
+        return texture;
+    }
+
+    function makeCloudTexture() {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1024;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+
+        for (let i = 0; i < 800; i++) {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height;
+            const r = Math.random() * 18 + 4;
+
+            const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+            g.addColorStop(0, `rgba(255,255,255,${Math.random() * .45})`);
+            g.addColorStop(1, "rgba(255,255,255,0)");
+
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        return new THREE.CanvasTexture(canvas);
+    }
+
+    function createEarth() {
+        const earthGeometry = new THREE.SphereGeometry(1.65, 80, 80);
+        const earthMaterial = new THREE.MeshPhongMaterial({
+            map: makeEarthTexture(),
+            shininess: 22,
+            specular: new THREE.Color("#315c83")
+        });
+
+        earth = new THREE.Mesh(earthGeometry, earthMaterial);
+        world.add(earth);
+
+        clouds = new THREE.Mesh(
+            new THREE.SphereGeometry(1.675, 64, 64),
+            new THREE.MeshPhongMaterial({
+                map: makeCloudTexture(),
+                transparent: true,
+                opacity: .55,
+                depthWrite: false
+            })
+        );
+        world.add(clouds);
+
+        atmosphere = new THREE.Mesh(
+            new THREE.SphereGeometry(1.76, 64, 64),
+            new THREE.MeshBasicMaterial({
+                color: 0x36aaff,
+                transparent: true,
+                opacity: .14,
+                side: THREE.BackSide,
+                blending: THREE.AdditiveBlending
+            })
+        );
+        world.add(atmosphere);
+    }
+
+    function createParticles() {
+        const count = 1800;
+        const positions = new Float32Array(count * 3);
+        const original = new Float32Array(count * 3);
+        const randoms = new Float32Array(count);
+
+        for (let i = 0; i < count; i++) {
+            const u = Math.random() * 2 - 1;
+            const angle = Math.random() * Math.PI * 2;
+            const radius = 1.65 * Math.sqrt(1 - u * u);
+
+            const x = radius * Math.cos(angle);
+            const y = 1.65 * u;
+            const z = radius * Math.sin(angle);
+
+            original[i * 3] = x;
+            original[i * 3 + 1] = y;
+            original[i * 3 + 2] = z;
+
+            positions[i * 3] = x;
+            positions[i * 3 + 1] = y;
+            positions[i * 3 + 2] = z;
+
+            randoms[i] = Math.random();
+        }
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+
+        const material = new THREE.PointsMaterial({
+            color: 0x80dfff,
+            size: .035,
+            transparent: true,
+            opacity: 0,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false
+        });
+
+        particles = new THREE.Points(geometry, material);
+        world.add(particles);
+
+        particleData = { original, randoms, count };
+    }
+
+    function createBulb() {
+        bulbGroup = new THREE.Group();
+        world.add(bulbGroup);
+
+        // Glass bulb body
+        const glassProfile = [
+            new THREE.Vector2(0, -.48),
+            new THREE.Vector2(.23, -.40),
+            new THREE.Vector2(.43, -.18),
+            new THREE.Vector2(.57, .12),
+            new THREE.Vector2(.61, .48),
+            new THREE.Vector2(.55, .79),
+            new THREE.Vector2(.38, 1.02),
+            new THREE.Vector2(.15, 1.16),
+            new THREE.Vector2(0, 1.19)
+        ];
+
+        const glassGeometry = new THREE.LatheGeometry(glassProfile, 64);
+
+        const glassMaterial = new THREE.MeshPhysicalMaterial({
+            color: 0xdaf4ff,
+            transparent: true,
+            opacity: .28,
+            roughness: .08,
+            metalness: 0,
+            transmission: .45,
+            thickness: .4,
+            side: THREE.DoubleSide
+        });
+
+        const glass = new THREE.Mesh(glassGeometry, glassMaterial);
+        bulbGroup.add(glass);
+
+        // Inner glowing core
+        const core = new THREE.Mesh(
+            new THREE.SphereGeometry(.25, 32, 32),
+            new THREE.MeshBasicMaterial({
+                color: 0xffd98a,
+                transparent: true,
+                opacity: .75
+            })
+        );
+        core.position.y = .35;
+        bulbGroup.add(core);
+
+        // Metal screw base
+        const baseProfile = [
+            new THREE.Vector2(0, -.50),
+            new THREE.Vector2(.25, -.50),
+            new THREE.Vector2(.29, -.42),
+            new THREE.Vector2(.28, -.34),
+            new THREE.Vector2(.30, -.28),
+            new THREE.Vector2(.27, -.20),
+            new THREE.Vector2(.29, -.14),
+            new THREE.Vector2(.26, -.07),
+            new THREE.Vector2(.24, .00),
+            new THREE.Vector2(0, .00)
+        ];
+
+        const metal = new THREE.MeshStandardMaterial({
+            color: 0xa8b5c4,
+            metalness: .9,
+            roughness: .24
+        });
+
+        const base = new THREE.Mesh(
+            new THREE.LatheGeometry(baseProfile, 48),
+            metal
+        );
+        bulbGroup.add(base);
+
+        // Screw thread rings
+        for (let i = 0; i < 5; i++) {
+            const ring = new THREE.Mesh(
+                new THREE.TorusGeometry(.275, .025, 8, 48),
+                new THREE.MeshStandardMaterial({
+                    color: 0x7c8fa4,
+                    metalness: .95,
+                    roughness: .25
+                })
+            );
+
+            ring.rotation.x = Math.PI / 2;
+            ring.position.y = -.43 + i * .065;
+            bulbGroup.add(ring);
+        }
+
+        // Bottom electrical contact
+        const tip = new THREE.Mesh(
+            new THREE.SphereGeometry(.12, 24, 24),
+            new THREE.MeshStandardMaterial({
+                color: 0xc5d2df,
+                metalness: .95,
+                roughness: .2
+            })
+        );
+        tip.position.y = -.54;
+        bulbGroup.add(tip);
+
+        // Support wires
+        const wireMaterial = new THREE.MeshStandardMaterial({
+            color: 0xd4e3ec,
+            metalness: .8,
+            roughness: .25
+        });
+
+        function makeWire(points) {
+            const curve = new THREE.CatmullRomCurve3(
+                points.map(p => new THREE.Vector3(p[0], p[1], p[2]))
+            );
+
+            const mesh = new THREE.Mesh(
+                new THREE.TubeGeometry(curve, 32, .014, 8, false),
+                wireMaterial
+            );
+
+            bulbGroup.add(mesh);
+        }
+
+        makeWire([
+            [-.15, -.05, 0],
+            [-.12, .25, 0],
+            [-.20, .55, 0]
+        ]);
+
+        makeWire([
+            [.15, -.05, 0],
+            [.12, .25, 0],
+            [.20, .55, 0]
+        ]);
+
+        // Filament
+        const filamentMaterial = new THREE.MeshBasicMaterial({
+            color: 0xffd37b
+        });
+
+        const filamentCurve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(-.20, .55, 0),
+            new THREE.Vector3(-.12, .72, 0),
+            new THREE.Vector3(0, .58, 0),
+            new THREE.Vector3(.12, .72, 0),
+            new THREE.Vector3(.20, .55, 0)
+        ]);
+
+        const filament = new THREE.Mesh(
+            new THREE.TubeGeometry(filamentCurve, 48, .018, 8, false),
+            filamentMaterial
+        );
+
+        bulbGroup.add(filament);
+
+        bulbLight = new THREE.PointLight(0xffcf83, 0, 6, 2);
+        bulbLight.position.set(0, .45, .15);
+        bulbGroup.add(bulbLight);
+
+        // Small light rays around the bulb
+        const glow = new THREE.Sprite(
+            new THREE.SpriteMaterial({
+                color: 0xffbd65,
+                transparent: true,
+                opacity: .0,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false
+            })
+        );
+
+        glow.scale.set(3.0, 3.0, 1);
+        glow.position.y = .35;
+        bulbGroup.add(glow);
+        bulbGroup.userData.glow = glow;
+
+        bulbGroup.scale.setScalar(.001);
+    }
+
+    function setup() {
+        renderer = new THREE.WebGLRenderer({
+            alpha: true,
+            antialias: true,
+            powerPreference: "high-performance"
+        });
+
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        scene.appendChild(renderer.domElement);
+
+        camera = new THREE.PerspectiveCamera(
+            42,
+            window.innerWidth / window.innerHeight,
+            .1,
+            100
+        );
+
+        camera.position.set(0, 0, 10);
+
+        world = new THREE.Scene();
+
+        world.add(new THREE.AmbientLight(0x9bbce8, .9));
+
+        const sun = new THREE.DirectionalLight(0xffffff, 2.0);
+        sun.position.set(-3, 4, 6);
+        world.add(sun);
+
+        const blueLight = new THREE.PointLight(0x1e8fff, 1.3, 12);
+        blueLight.position.set(3, -1, 4);
+        world.add(blueLight);
+
+        createEarth();
+        createParticles();
+        createBulb();
+
+        ready = true;
+        startTime = performance.now();
+
+        animate(startTime);
+    }
+
+    function resetAnimation() {
+        startTime = performance.now();
+
+        earth.visible = true;
+        clouds.visible = true;
+        atmosphere.visible = true;
+
+        earth.material.opacity = 1;
+        earth.material.transparent = false;
+        clouds.material.opacity = .55;
+        atmosphere.material.opacity = .14;
+
+        particles.visible = true;
+        particles.material.opacity = 0;
+
+        const p = particles.geometry.attributes.position.array;
+        p.set(particleData.original);
+        particles.geometry.attributes.position.needsUpdate = true;
+
+        bulbGroup.visible = true;
+        bulbGroup.scale.setScalar(.001);
+        bulbGroup.rotation.set(0, 0, 0);
+        bulbLight.intensity = 0;
+        bulbGroup.userData.glow.material.opacity = 0;
+
+        status.textContent = "EARTH · TRANSFORMING INTO LIGHT";
+    }
+
+    function updateParticles(t) {
+        const dissolve = smooth(3.2, 5.0, t);
+        const reform = smooth(4.6, 7.0, t);
+
+        const positions = particles.geometry.attributes.position.array;
+        const original = particleData.original;
+        const randoms = particleData.randoms;
+
+        particles.material.opacity = dissolve * (1 - reform * .85);
+
+        for (let i = 0; i < particleData.count; i++) {
+            const k = i * 3;
+            const x = original[k];
+            const y = original[k + 1];
+            const z = original[k + 2];
+
+            const spread = dissolve * (1 - reform);
+            const drift = randoms[i];
+
+            const outward = 1 + spread * (1.2 + drift * 1.8);
+
+            positions[k] = x * outward + Math.sin(t * 3 + drift * 20) * spread * .28;
+            positions[k + 1] = y * outward + Math.cos(t * 2 + drift * 17) * spread * .28;
+            positions[k + 2] = z * outward + Math.sin(t * 4 + drift * 11) * spread * .28;
+        }
+
+        particles.geometry.attributes.position.needsUpdate = true;
+        particles.rotation.y = t * .25;
+    }
+
+    function animate(now) {
+        if (!ready) return;
+
+        animationFrame = requestAnimationFrame(animate);
+
+        const t = ((now - startTime) / 1000) % 13;
+
+        const dissolve = smooth(3.2, 5.0, t);
+        const bulbAppear = smooth(5.0, 7.4, t);
+        const bulbGlow = smooth(6.5, 8.0, t);
+
+        // Earth rotates naturally
+        earth.rotation.y = t * .16;
+        clouds.rotation.y = t * .19;
+        clouds.rotation.x = .04;
+
+        const earthOpacity = 1 - dissolve;
+
+        earth.material.transparent = earthOpacity < .99;
+        earth.material.opacity = earthOpacity;
+        clouds.material.opacity = .55 * earthOpacity;
+        atmosphere.material.opacity = .14 * earthOpacity;
+
+        if (t > 5.05) {
+            earth.visible = false;
+            clouds.visible = false;
+            atmosphere.visible = false;
+        } else {
+            earth.visible = true;
+            clouds.visible = true;
+            atmosphere.visible = true;
+        }
+
+        updateParticles(t);
+
+        // Bulb appears from the same place as the Earth
+        const scale = Math.max(.001, bulbAppear * 1.0);
+        bulbGroup.scale.setScalar(scale);
+
+        bulbGroup.position.set(
+            .10 - smooth(7.2, 9.4, t) * .12,
+            -.05 + Math.sin(t * 1.1) * .035,
+            0
+        );
+
+        bulbGroup.rotation.y = Math.sin(t * .5) * .10;
+        bulbGroup.rotation.z = Math.sin(t * .65) * .035;
+
+        const pulse = .86 + Math.sin(t * 4.0) * .10 + Math.sin(t * 11) * .035;
+        bulbLight.intensity = bulbGlow * 2.8 * pulse;
+        bulbGroup.userData.glow.material.opacity = bulbGlow * .28 * pulse;
+
+        if (t < 3.2) {
+            status.textContent = "EARTH · A WORLD OF POSSIBILITIES";
+        } else if (t < 5.2) {
+            status.textContent = "TRANSFORMING · PARTICLE ENERGY";
+        } else if (t < 7.5) {
+            status.textContent = "CREATING · A BRIGHTER IDEA";
+        } else {
+            status.textContent = "POWER VISION · INFINITE CLARITY";
+        }
+
+        renderer.render(world, camera);
+    }
+
+    function fallback(error) {
+        console.error("Power Vision 3D animation:", error);
+
+        status.textContent = "3D ANIMATION UNAVAILABLE · CHECK INTERNET CONNECTION";
+        status.style.color = "#ffb7a8";
+
+        scene.innerHTML = `
+            <div style="
+                position:absolute;
+                left:50%;
+                top:50%;
+                transform:translate(-50%,-50%);
+                width:170px;
+                height:170px;
+                border-radius:50%;
+                background:radial-gradient(circle,rgba(40,170,255,.16),transparent 70%);
+                filter:blur(15px);
+            "></div>`;
+    }
+
+    function resize() {
+        if (!renderer || !camera) return;
+
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+
+        renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+
+    replayButton.addEventListener("click", () => {
+        if (ready) resetAnimation();
+    });
+
+    document.getElementById("loginForm").addEventListener("submit", event => {
+        event.preventDefault();
+        alert("This is a UI demo. Real authentication will be connected to the Power Vision backend.");
+    });
+
+    document.getElementById("forgot").addEventListener("click", event => {
+        event.preventDefault();
+        alert("Password recovery will be connected to the authentication service.");
+    });
+
+    window.addEventListener("resize", resize);
+
+    loadThree()
+        .then(setup)
+        .catch(fallback);
+})();
+</script>
+
+</body>
+</html>

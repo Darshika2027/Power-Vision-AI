@@ -1,0 +1,86 @@
+﻿
+========== PROJECT INFORMATION ==========
+Project: Power Vision AI
+Branch: develop
+Date: 2026-12-05 21:29:25
+
+========== BACKEND JAVA SOURCE FILES ==========
+.\backend\src\main\java\PowerVisionAI\backend\BackendApplication.java
+.\backend\src\main\java\PowerVisionAI\backend\config\PasswordConfig.java
+.\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+.\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+.\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+.\backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginRequest.java
+.\backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginResponse.java
+.\backend\src\main\java\PowerVisionAI\backend\dto\auth\RegistrationRequest.java
+.\backend\src\main\java\PowerVisionAI\backend\dto\auth\RegistrationResponse.java
+.\backend\src\main\java\PowerVisionAI\backend\entity\User.java
+.\backend\src\main\java\PowerVisionAI\backend\repository\UserRepository.java
+.\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+.\backend\src\main\java\PowerVisionAI\backend\service\JwtService.java
+.\backend\src\main\java\PowerVisionAI\backend\service\UserLoginService.java
+.\backend\src\main\java\PowerVisionAI\backend\service\UserRegistrationService.java
+
+========== BACKEND TEST FILES ==========
+.\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java
+.\backend\src\test\java\PowerVisionAI\backend\BackendApplicationTests.java
+.\backend\src\test\java\PowerVisionAI\backend\RegistrationControllerIntegrationTests.java
+
+========== ANGULAR TYPESCRIPT FILES ==========
+.\frontend\src\app\app.config.ts
+.\frontend\src\app\app.routes.ts
+.\frontend\src\app\app.spec.ts
+.\frontend\src\app\app.ts
+.\frontend\src\app\features\auth\login\login.component.ts
+.\frontend\src\app\features\auth\login\tool-scene\tool-scene.component.ts
+.\frontend\src\app\features\auth\services\auth.service.ts
+
+========== ANGULAR HTML FILES ==========
+.\frontend\src\app\app.html
+.\frontend\src\app\features\auth\login\login.component.html
+
+========== ANGULAR SCSS FILES ==========
+.\frontend\src\app\app.scss
+.\frontend\src\app\features\auth\login\login.component.scss
+.\frontend\src\app\features\auth\login\tool-scene\tool-scene.component.scss
+
+========== BACKEND API ANNOTATIONS ==========
+AuthController.java: @RequestMapping("/api/auth")
+AuthController.java: @PostMapping("/register")
+AuthController.java: @PostMapping("/login")
+AuthenticatedUserController.java: @RequestMapping("/api/auth")
+AuthenticatedUserController.java: @GetMapping("/me")
+
+========== SECURITY CONFIGURATION ==========
+.\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+.\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+.\backend\src\main\java\PowerVisionAI\backend\service\JwtService.java
+.\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+.\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+.\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+.\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+
+========== FRONTEND API REFERENCES ==========
+app.config.ts: import { provideHttpClient } from '@angular/common/http';
+app.config.ts: provideHttpClient(),
+auth.service.ts: import { HttpClient } from '@angular/common/http';
+auth.service.ts: private readonly http = inject(HttpClient);
+auth.service.ts: private readonly apiUrl = 'http://localhost:8080/api/auth';
+auth.service.ts: `${this.apiUrl}/login`,
+
+========== CONFIGURATION FILES ==========
+.\backend\pom.xml
+.\backend\src\main\resources\application.properties
+.\backend\src\test\resources\application-test.properties
+.\frontend\package.json
+
+========== EXISTING TEST FILE COUNT ==========
+Backend test files: 3
+Frontend test files: 1
+
+========== GIT STATUS ==========
+## develop...origin/develop
+?? application-startup-report.txt
+?? remaining-setup-report.txt
+?? setup-verification-report.txt
+

@@ -1,0 +1,14 @@
+POWERAI REMAINING SETUP - 12/05/2026 19:48:26
+FRONTEND INSTALL: PASSED
+FRONTEND BUILD: PASSED
+BACKEND TESTS PASSED: C:\Users\gowry\Desktop\PowerAI\backend
+PostgreSQL localhost:5432 reachable = True
+PostgreSQL service postgresql-x64-15: Running
+PostgreSQL service postgresql-x64-18: Running
+C:\Users\gowry\Desktop\PowerAI\backend\.env.example
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\resources\application-test.properties
+frontend : FOUND - 29 source files
+backend : FOUND - 29 source files
+docs : FOUND - 1 source files
+Git verification completed. No commit or push performed.

@@ -1,0 +1,188 @@
+﻿{
+  "info": {
+    "name": "Power Vision AI - Backend API Tests",
+    "description": "Automated authentication API tests for Power Vision AI",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if (!pm.collectionVariables.get('runId')) {",
+          "  const id = Date.now();",
+          "  pm.collectionVariables.set('runId', id);",
+          "  pm.collectionVariables.set('testUsername', 'qa_user_' + id);",
+          "  pm.collectionVariables.set('testEmail', 'qa_' + id + '@example.com');",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Register new user",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Register returns 201 Created', () => pm.response.to.have.status(201));",
+            "const data = pm.response.json();",
+            "pm.test('Registration response contains username', () => pm.expect(data.username).to.eql(pm.collectionVariables.get('testUsername')));",
+            "pm.test('Password is not exposed', () => { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "02 - Login with registered user",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Login returns 200 OK', () => pm.response.to.have.status(200));",
+            "const data = pm.response.json();",
+            "pm.test('JWT token exists', () => pm.expect(data.accessToken).to.be.a('string').and.not.empty);",
+            "pm.test('Token type is Bearer', () => pm.expect(data.tokenType).to.eql('Bearer'));",
+            "pm.collectionVariables.set('accessToken', data.accessToken);"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "03 - Get current user with JWT",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer {{accessToken}}"}],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Current user returns 200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Username matches registered user', () => pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get('testUsername')));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "04 - Login with incorrect password",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Wrong password returns 401', () => pm.response.to.have.status(401));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "05 - Protected endpoint without JWT",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "06 - Protected endpoint with invalid JWT",
+      "request": {
+        "method": "GET",
+        "header": [{"key":"Authorization","value":"Bearer invalid.jwt.token"}],
+        "url": "{{baseUrl}}/api/auth/me"
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Invalid JWT returns 401', () => pm.response.to.have.status(401));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "07 - Duplicate registration",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Duplicate registration returns 409', () => pm.response.to.have.status(409));"
+          ]
+        }
+      }]
+    },
+    {
+      "name": "08 - Invalid registration data",
+      "request": {
+        "method": "POST",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "url": "{{baseUrl}}/api/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+        }
+      },
+      "event": [{
+        "listen": "test",
+        "script": {
+          "type": "text/javascript",
+          "exec": [
+            "pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"
+          ]
+        }
+      }]
+    }
+  ]
+}

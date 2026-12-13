@@ -1,0 +1,45 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211200439
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 23680
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-FULL-QA-GIT-20261211-200439.txt
+
+1. PROJECT VALIDATION
+Remote: https://github.com/Darshika2027/Power-Vision-AI.git
+[PASS] Project and Git remote verified.
+
+2. PRODUCT SOURCE VALIDATION
+[FOUND] backend/src/main/java/PowerVisionAI/backend/config/SecurityConfig.java
+[FOUND] backend/src/main/java/PowerVisionAI/backend/product/entity/Product.java
+[FOUND] backend/src/main/java/PowerVisionAI/backend/product/repository/ProductRepository.java
+[FOUND] backend/src/main/java/PowerVisionAI/backend/product/dto/ProductRequest.java
+[FOUND] backend/src/main/java/PowerVisionAI/backend/product/dto/ProductResponse.java
+[FOUND] backend/src/main/java/PowerVisionAI/backend/product/service/ProductService.java
+[FOUND] backend/src/main/java/PowerVisionAI/backend/product/controller/ProductController.java
+[FOUND] frontend/src/app/products/products.component.ts
+[FOUND] frontend/src/app/products/products.component.html
+[FOUND] frontend/src/app/products/products.component.scss
+[FAIL] Required file missing: frontend/src/app/products/product.service.ts
+PS>TerminatingError(): "Required file missing: frontend/src/app/products/product.service.ts"
+
+[WORKFLOW STOPPED]
+Required file missing: frontend/src/app/products/product.service.ts
+Review report: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-FULL-QA-GIT-20261211-200439.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261211200440
+**********************

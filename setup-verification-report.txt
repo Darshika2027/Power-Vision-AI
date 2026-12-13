@@ -1,0 +1,11 @@
+POWERAI SETUP VERIFICATION - 12/05/2026 19:44:51
+Git verification completed.
+git : C:\Program Files\Git\cmd\git.exe
+node : C:\Program Files\nodejs\node.exe
+npm : C:\Program Files\nodejs\npm.ps1
+python : C:\Users\gowry\AppData\Local\Microsoft\WindowsApps\python.exe
+py : NOT FOUND
+java : C:\Program Files\Common Files\Oracle\Java\javapath\java.exe
+mvn : NOT FOUND
+Frontend package.json found.
+Frontend scripts: {"ng":"ng","start":"ng serve","build":"ng build","watch":"ng build --watch --configuration development","test":"ng test"}

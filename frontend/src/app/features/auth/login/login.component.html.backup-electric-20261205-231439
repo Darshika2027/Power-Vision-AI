@@ -1,0 +1,150 @@
+<div class="login-page">
+
+  <section class="hero-section">
+
+    <div class="industrial-art" aria-hidden="true">
+      <app-tool-scene></app-tool-scene>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">
+        INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
+      </span>
+
+      <h1 class="hero-title">
+        One platform.<br />
+        <span class="gradient-text">Infinite clarity.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Smarter sales, inventory visibility, predictive insights and an AI assistant
+        built for Power Vision Engineering.
+      </p>
+
+      <div class="badge-row">
+        <span class="pill-badge badge-purple">Secure Staff Access</span>
+        <span class="pill-badge badge-blue">Local Shop Network</span>
+        <span class="pill-badge badge-green">AI-assisted Operations</span>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="form-section">
+
+    <div class="login-card">
+
+      <!-- Animated signal effect on the right side -->
+      <div class="signal-emitter" aria-hidden="true">
+        <span class="signal-wave"></span>
+        <span class="signal-wave"></span>
+        <span class="signal-wave"></span>
+        <span class="signal-core"></span>
+      </div>
+
+      <div class="card-badge">
+        <span class="lock-icon">🔒</span>
+        STAFF SIGN IN
+      </div>
+
+      <h2 class="card-title">Welcome back</h2>
+
+      <p class="card-subtitle">
+        Access your shop's intelligent command centre.
+      </p>
+
+      <div
+        *ngIf="statusMessage"
+        class="auth-banner"
+        [class.success]="statusType === 'success'"
+        [class.error]="statusType === 'error'"
+        role="status"
+        aria-live="polite">
+        {{ statusMessage }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-group">
+          <label for="username">Work Email / Username</label>
+
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="name@company.com"
+            autocomplete="username"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="usernameControl.touched && usernameControl.invalid">
+            Enter a valid email address or username.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="password-wrapper">
+
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••••••••"
+              autocomplete="current-password"
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+          <small
+            class="field-error"
+            *ngIf="passwordControl.touched && passwordControl.invalid">
+            Password is required.
+          </small>
+        </div>
+
+        <div class="form-options">
+
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember device</span>
+          </label>
+
+          <a
+            href="#"
+            class="forgot-link"
+            (click)="onForgotPassword($event)">
+            Forgot password?
+          </a>
+
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="isLoading">
+
+          {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace →' }}
+
+        </button>
+
+      </form>
+
+      <div class="card-footer">
+        Your connection is protected by secure server-side authentication.
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

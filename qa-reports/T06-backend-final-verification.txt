@@ -1,0 +1,16 @@
+﻿POWER VISION AI - T06 BACKEND FINAL VERIFICATION
+Date: 2026-12-05 22:07:05
+
+JWT_SECRET: Temporary session-only secret configured
+JWT placeholder failure: False
+Backend port 8080 listening: False
+Spring Boot startup evidence: False
+HTTP result: NOT VERIFIED
+PostgreSQL TCP 5432: True
+Hikari pool startup evidence: False
+Database connection failure detected: True
+
+Startup log: C:\Users\gowry\Desktop\PowerAI\qa-reports\T06-backend-final-startup.log
+
+No application.properties or source files intentionally modified.
+No commit or push performed.

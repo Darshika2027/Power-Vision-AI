@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050a1a">
+<title>Power Vision – Staff Sign In</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/128/three.min.js"></script>
+
+<style>
+:root {
+  --bg:#050a1a;
+  --border:#1f4f86;
+  --white:#f4f7ff;
+  --muted:#9fb2d0;
+  --violet:#8b3dff;
+  --cyan:#06c4e8;
+  --blue:#5aa9ff;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html,body {width:100%;min-height:100%;overflow-x:hidden}
+body {
+  min-height:100vh;
+  font-family:Inter,sans-serif;
+  color:var(--white);
+  background:
+    radial-gradient(ellipse at 24% 8%,#0c2b4d 0%,transparent 43%),
+    radial-gradient(ellipse at 92% 90%,#1c1440 0%,transparent 42%),
+    var(--bg);
+}
+#glow {
+  position:fixed;width:500px;height:500px;left:30%;top:43%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle,rgba(255,190,74,.28),rgba(255,157,39,.10) 35%,transparent 70%);
+  filter:blur(20px);transition:opacity .8s;
+}
+#c {position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#cap {
+  position:fixed;left:50%;bottom:35px;transform:translateX(-50%);
+  z-index:3;color:rgba(207,224,255,.65);font-size:10px;
+  font-weight:700;letter-spacing:.30em;text-transform:uppercase;
+  white-space:nowrap;transition:opacity .6s;
+}
+#ui {
+  position:relative;z-index:4;min-height:100vh;
+  display:grid;grid-template-columns:1.1fr 1fr;
+  align-items:center;gap:55px;
+  padding:60px 6vw 75px 24vw;
+  opacity:0;visibility:hidden;transform:translateY(22px);
+  transition:opacity 1s ease,transform 1s ease,visibility 1s;
+}
+#ui.on {opacity:1;visibility:visible;transform:translateY(0)}
+.hero {max-width:590px}
+.eyebrow {
+  display:inline-flex;align-items:center;gap:10px;
+  color:#8ecfff;font-size:10px;font-weight:800;
+  letter-spacing:.20em;line-height:1.7;margin-bottom:27px;
+}
+.eyebrow:before {
+  content:"";width:24px;height:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  box-shadow:0 0 12px var(--cyan);
+}
+.hero h1 {
+  font-size:clamp(42px,4.2vw,68px);line-height:1.08;
+  font-weight:800;letter-spacing:-.065em;margin-bottom:24px;
+}
+.gradient-text {
+  display:block;
+  background:linear-gradient(100deg,#06c4e8,#5aa9ff 48%,#a66aff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead {
+  max-width:470px;color:var(--muted);font-size:15px;
+  line-height:1.9;margin-bottom:32px;
+}
+.chips {display:flex;flex-wrap:wrap;gap:10px}
+.chip {
+  border:1px solid rgba(91,153,218,.28);
+  background:rgba(13,37,70,.48);border-radius:30px;
+  padding:10px 13px;color:#c7d9f4;font-size:10px;font-weight:600;
+}
+.chip:before {content:"●";color:#06c4e8;margin-right:8px;font-size:9px}
+.card {
+  width:100%;max-width:548px;margin-left:auto;
+  padding:clamp(27px,3.2vw,43px);
+  border:1px solid rgba(83,151,219,.34);
+  border-radius:25px;
+  background:linear-gradient(145deg,rgba(16,41,79,.97),rgba(10,26,56,.97));
+  box-shadow:0 30px 90px rgba(0,0,0,.42),0 0 45px rgba(6,196,232,.07);
+  backdrop-filter:blur(20px);
+}
+.card-header {display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.lock {
+  width:39px;height:39px;border-radius:12px;
+  display:grid;place-items:center;
+  color:#6edfff;background:rgba(6,196,232,.12);
+  border:1px solid rgba(6,196,232,.28);font-size:18px;
+}
+.card-header span:last-child {
+  font-size:10px;font-weight:800;letter-spacing:.19em;color:#9ec8ef;
+}
+.card h2 {font-size:29px;letter-spacing:-.04em;margin-bottom:9px}
+.subtitle {font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:29px}
+.field {margin-bottom:19px}
+.field label {
+  display:block;font-size:11px;font-weight:700;
+  color:#c7d7ef;margin-bottom:9px;
+}
+.field input {
+  width:100%;height:51px;border-radius:11px;
+  border:1px solid rgba(95,145,200,.34);
+  background:rgba(3,13,31,.64);padding:0 15px;
+  color:white;font:500 13px Inter;outline:none;
+  transition:border .2s,box-shadow .2s;
+}
+.field input:focus {
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(6,196,232,.10);
+}
+.field input::placeholder {color:#7288a9}
+.form-row {
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin:6px 0 25px;font-size:11px;
+}
+.remember {display:flex;align-items:center;gap:9px;color:#c4d3e9}
+.remember input {accent-color:#06c4e8;width:14px;height:14px}
+a {color:#5aa9ff;text-decoration:none}
+a:hover {text-decoration:underline}
+.submit {
+  width:100%;height:53px;border:0;border-radius:12px;
+  background:linear-gradient(100deg,#087da9,#087fca 48%,#7844e9);
+  color:white;font:800 13px Inter;letter-spacing:.02em;
+  cursor:pointer;box-shadow:0 10px 30px rgba(19,111,194,.22);
+  transition:transform .2s,filter .2s;
+}
+.submit:hover {transform:translateY(-2px);filter:brightness(1.13)}
+.submit:active {transform:scale(.99)}
+.note {
+  margin-top:21px;padding:13px 14px;border-radius:10px;
+  border:1px solid rgba(93,142,197,.18);
+  background:rgba(3,13,31,.3);color:#8299b8;
+  font-size:10px;line-height:1.7;
+}
+#replay {
+  position:fixed;right:25px;bottom:25px;z-index:10;
+  padding:12px 17px;border-radius:30px;
+  border:1px solid rgba(94,159,220,.38);
+  color:#c6ddfa;background:rgba(10,27,53,.82);
+  font:600 11px Inter;cursor:pointer;
+  backdrop-filter:blur(12px);
+}
+#replay:hover {border-color:var(--cyan);color:white}
+@media(max-width:999px) {
+  #ui {
+    grid-template-columns:1fr;gap:28px;
+    padding:250px 24px 100px;
+    max-width:760px;margin:auto;
+  }
+  .hero {text-align:center;margin:auto}
+  .eyebrow {justify-content:center}
+  .lead {margin-left:auto;margin-right:auto}
+  .chips {justify-content:center}
+  .card {margin:auto}
+  #glow {width:360px;height:360px;top:130px;left:50%}
+}
+@media(max-width:520px) {
+  #ui {padding:220px 16px 100px;gap:23px}
+  .hero h1 {font-size:42px}
+  .lead {font-size:13px}
+  .card {padding:25px 21px;border-radius:20px}
+  .card h2 {font-size:25px}
+  #cap {font-size:8px;letter-spacing:.2em;bottom:17px}
+  #replay {right:13px;bottom:13px}
+}
+</style>
+</head>
+
+<body>
+<div id="glow"></div>
+<canvas id="c"></canvas>
+<div id="cap">Powering your shop…</div>
+
+<main id="ui">
+  <section class="hero">
+    <div class="eyebrow">INTRODUCING THE NEW BUSINESS OPERATING SYSTEM</div>
+    <h1>One platform.<span class="gradient-text">Infinite clarity.</span></h1>
+    <p class="lead">
+      Smarter sales, inventory visibility, predictive insights and an AI assistant built for Power Vision Engineering.
+    </p>
+    <div class="chips">
+      <span class="chip">Secure Staff Access</span>
+      <span class="chip">Local Shop Network</span>
+      <span class="chip">AI-assisted Operations</span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-header">
+      <span class="lock">♙</span>
+      <span>STAFF SIGN IN</span>
+    </div>
+    <h2>Welcome back</h2>
+    <p class="subtitle">Access your shop’s intelligent command centre.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Work Email / Username</label>
+        <input id="username" name="username" type="text"
+          placeholder="manager@powervision.local"
+          autocomplete="username" required>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password"
+          placeholder="Enter your password"
+          autocomplete="current-password" required>
+      </div>
+
+      <div class="form-row">
+        <label class="remember">
+          <input type="checkbox" checked>
+          Remember device
+        </label>
+        <a href="#" id="forgot">Forgot password?</a>
+      </div>
+
+      <button class="submit" type="submit">Enter Demo Workspace →</button>
+    </form>
+
+    <div class="note">
+      UI design preview only. This standalone demo does not authenticate users
+      or send passwords. Connect the form to Spring Security for real staff sign-in.
+    </div>
+  </section>
+</main>
+
+<button id="replay" type="button">↻ Replay intro</button>
+
+<script>
+(() => {
+  const ui = document.getElementById("ui");
+  const cap = document.getElementById("cap");
+  const glow = document.getElementById("glow");
+  const canvas = document.getElementById("c");
+  const replay = document.getElementById("replay");
+
+  let renderer, scene, camera, particleSystem, bulbGroup;
+  let positions, colors, globePoints, bulbPoints, scatterPoints;
+  let material, innerCore, bulbLight;
+  let startTime = 0;
+  let animationFrame = 0;
+  let webglReady = false;
+  let pixelRatio = Math.min(window.devicePixelRatio || 1, 1.7);
+
+  const COUNT = 9000;
+  const TAU = Math.PI * 2;
+  const rand = (a,b) => a + Math.random() * (b-a);
+  const smooth = (a,b,x) => {
+    const t = Math.max(0,Math.min(1,(x-a)/(b-a)));
+    return t*t*(3-2*t);
+  };
+
+  function createPoints() {
+    globePoints = new Float32Array(COUNT * 3);
+    bulbPoints = new Float32Array(COUNT * 3);
+    scatterPoints = new Float32Array(COUNT * 3);
+    positions = new Float32Array(COUNT * 3);
+    colors = new Float32Array(COUNT * 3);
+
+    for (let i=0;i<COUNT;i++) {
+      const y = rand(-1,1);
+      const angle = rand(0,TAU);
+      const r = Math.sqrt(1-y*y);
+      const x = Math.cos(angle)*r;
+      const z = Math.sin(angle)*r;
+
+      const radius = 2.05;
+      globePoints[i*3] = x*radius;
+      globePoints[i*3+1] = y*radius;
+      globePoints[i*3+2] = z*radius;
+
+      const globeLand =
+        (x > -.65 && x < .2 && y > -.1 && y < .8 && z > -.4) ||
+        (x > .15 && x < .85 && y > -.6 && y < .25 && z > -.5) ||
+        (x < -.45 && y < -.35 && z > .2);
+
+      const land = globeLand;
+      colors[i*3] = land ? .08 : .035;
+      colors[i*3+1] = land ? .8 : .3;
+      colors[i*3+2] = land ? .58 : .95;
+
+      // Light bulb silhouette: round glass head, narrowing neck and screw base.
+      const t = Math.random();
+      let bx, by, bz;
+      if (t < .72) {
+        const a = rand(0,TAU);
+        const h = rand(-.2,1.8);
+        const rr = Math.sqrt(Math.max(.02,1-Math.pow((h-.8)/1.15,2))) * .92;
+        bx = Math.cos(a)*rr;
+        by = h;
+        bz = Math.sin(a)*rr;
+      } else {
+        const a = rand(0,TAU);
+        const h = rand(-1.0,-.2);
+        const rr = .38 + (h+1)*.10;
+        bx = Math.cos(a)*rr;
+        by = h;
+        bz = Math.sin(a)*rr;
+      }
+      bulbPoints[i*3] = bx*1.85;
+      bulbPoints[i*3+1] = by*1.85;
+      bulbPoints[i*3+2] = bz*1.85;
+
+      scatterPoints[i*3] = rand(-7,7);
+      scatterPoints[i*3+1] = rand(-5,5);
+      scatterPoints[i*3+2] = rand(-5,5);
+
+      positions[i*3] = globePoints[i*3];
+      positions[i*3+1] = globePoints[i*3+1];
+      positions[i*3+2] = globePoints[i*3+2];
+    }
+  }
+
+  function makeBulb() {
+    bulbGroup = new THREE.Group();
+
+    const glassMaterial = new THREE.MeshPhysicalMaterial({
+      color:0xffe9bb,
+      emissive:0xffa928,
+      emissiveIntensity:.45,
+      transparent:true,
+      opacity:.19,
+      roughness:.12,
+      metalness:0,
+      transmission:.35
+    });
+
+    const profile = [
+      new THREE.Vector2(.27,-.92),
+      new THREE.Vector2(.36,-.75),
+      new THREE.Vector2(.39,-.48),
+      new THREE.Vector2(.53,-.22),
+      new THREE.Vector2(.83,.16),
+      new THREE.Vector2(.91,.55),
+      new THREE.Vector2(.79,.94),
+      new THREE.Vector2(.53,1.22),
+      new THREE.Vector2(0,1.3)
+    ];
+
+    const glass = new THREE.Mesh(
+      new THREE.LatheGeometry(profile,48),glassMaterial
+    );
+    bulbGroup.add(glass);
+
+    const metalMat = new THREE.MeshStandardMaterial({
+      color:0x8798ad,metalness:.85,roughness:.28
+    });
+    const metalDark = new THREE.MeshStandardMaterial({
+      color:0x53667f,metalness:.8,roughness:.35
+    });
+
+    for (let j=0;j<5;j++) {
+      const y = -.67 + j*.105;
+      const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(.34-j*.006,.045,8,48),
+        j%2 ? metalDark : metalMat
+      );
+      ring.rotation.x = Math.PI/2;
+      ring.position.y = y;
+      bulbGroup.add(ring);
+    }
+
+    const collar = new THREE.Mesh(
+      new THREE.CylinderGeometry(.34,.36,.15,40),
+      metalMat
+    );
+    collar.position.y=-.9;
+    bulbGroup.add(collar);
+
+    const tip = new THREE.Mesh(
+      new THREE.SphereGeometry(.16,24,16),metalMat
+    );
+    tip.position.y=-1.03;
+    bulbGroup.add(tip);
+
+    const wireMat = new THREE.MeshStandardMaterial({
+      color:0xffd68a,metalness:.7,roughness:.3
+    });
+
+    function wire(points) {
+      const curve = new THREE.CatmullRomCurve3(
+        points.map(p=>new THREE.Vector3(...p))
+      );
+      bulbGroup.add(new THREE.Mesh(
+        new THREE.TubeGeometry(curve,24,.018,8,false),wireMat
+      ));
+    }
+
+    wire([[-.2,-.68,0],[-.12,-.25,0],[-.16,.1,0],[-.25,.42,0]]);
+    wire([[.2,-.68,0],[.12,-.25,0],[.16,.1,0],[.25,.42,0]]);
+
+    const filament = new THREE.Mesh(
+      new THREE.TorusGeometry(.24,.025,8,48,Math.PI),
+      new THREE.MeshBasicMaterial({color:0xffdc80})
+    );
+    filament.position.y=.42;
+    filament.rotation.z=Math.PI;
+    bulbGroup.add(filament);
+
+    const core = new THREE.Mesh(
+      new THREE.SphereGeometry(.36,24,20),
+      new THREE.MeshBasicMaterial({
+        color:0xffc45b,transparent:true,opacity:.18
+      })
+    );
+    core.position.y=.47;
+    bulbGroup.add(core);
+
+    bulbLight = new THREE.PointLight(0xffb94d,0,8);
+    bulbLight.position.set(0,.45,.1);
+    bulbGroup.add(bulbLight);
+
+    bulbGroup.scale.setScalar(.001);
+    scene.add(bulbGroup);
+  }
+
+  function init() {
+    if (!window.THREE) throw new Error("Three.js CDN unavailable");
+
+    renderer = new THREE.WebGLRenderer({
+      canvas,alpha:true,antialias:true,powerPreference:"high-performance"
+    });
+    renderer.setPixelRatio(pixelRatio);
+    renderer.setSize(innerWidth,innerHeight,false);
+    renderer.outputEncoding = THREE.sRGBEncoding;
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.1,100);
+    camera.position.set(0,0,9);
+
+    createPoints();
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position",new THREE.BufferAttribute(positions,3));
+    geometry.setAttribute("color",new THREE.BufferAttribute(colors,3));
+
+    material = new THREE.PointsMaterial({
+      size:.027,
+      vertexColors:true,
+      transparent:true,
+      opacity:1,
+      blending:THREE.AdditiveBlending,
+      depthWrite:false,
+      sizeAttenuation:true
+    });
+
+    particleSystem = new THREE.Points(geometry,material);
+    scene.add(particleSystem);
+
+    innerCore = new THREE.Mesh(
+      new THREE.SphereGeometry(1.45,32,24),
+      new THREE.MeshBasicMaterial({
+        color:0x1c79b8,transparent:true,opacity:.08,
+        wireframe:true
+      })
+    );
+    scene.add(innerCore);
+
+    makeBulb();
+    webglReady = true;
+  }
+
+  function setParticlePhase(t) {
+    const globeEnd = smooth(2.5,4.2,t);
+    const scatter = smooth(3.5,5.1,t);
+    const reform = smooth(4.4,7.0,t);
+    const fadeParticles = smooth(7.0,8.4,t);
+
+    const pos = particleSystem.geometry.attributes.position.array;
+    const col = particleSystem.geometry.attributes.color.array;
+
+    for (let i=0;i<COUNT;i++) {
+      const k=i*3;
+      let x,y,z;
+
+      if (t<3.5) {
+        x=globePoints[k];
+        y=globePoints[k+1];
+        z=globePoints[k+2];
+      } else if (t<5.1) {
+        const s=scatter;
+        x=THREE.MathUtils.lerp(globePoints[k],scatterPoints[k],s);
+        y=THREE.MathUtils.lerp(globePoints[k+1],scatterPoints[k+1],s);
+        z=THREE.MathUtils.lerp(globePoints[k+2],scatterPoints[k+2],s);
+      } else {
+        const swirl=Math.sin(t*2+i*.018)*.045;
+        x=THREE.MathUtils.lerp(scatterPoints[k],bulbPoints[k],reform)+swirl;
+        y=THREE.MathUtils.lerp(scatterPoints[k+1],bulbPoints[k+1],reform);
+        z=THREE.MathUtils.lerp(scatterPoints[k+2],bulbPoints[k+2],reform)+swirl;
+      }
+
+      const scatterAlpha = t<3.5 ? 1 : t<5.1 ? 1 : 1;
+      const finalScale = t>7 ? 1-fadeParticles : 1;
+      pos[k]=x*finalScale;
+      pos[k+1]=y*finalScale;
+      pos[k+2]=z*finalScale;
+
+      const warm=smooth(4.5,7,t);
+      col[k]=THREE.MathUtils.lerp(.05,1,warm);
+      col[k+1]=THREE.MathUtils.lerp(.4,.58,warm);
+      col[k+2]=THREE.MathUtils.lerp(1,.18,warm);
+    }
+
+    particleSystem.geometry.attributes.position.needsUpdate=true;
+    particleSystem.geometry.attributes.color.needsUpdate=true;
+    material.opacity=t>7 ? 1-fadeParticles : 1;
+    innerCore.material.opacity=.09*(1-smooth(2.0,3.5,t));
+    particleSystem.rotation.y=t*.15;
+  }
+
+  function updateBulb(t) {
+    const appear=smooth(7.2,9.2,t);
+    const settle=smooth(8.7,10.8,t);
+    const mobile=innerWidth<1000;
+
+    bulbGroup.scale.setScalar(.001+appear*(mobile?.83:.98)*(1-settle*.35));
+    bulbGroup.rotation.y=t*.42;
+    bulbGroup.rotation.x=Math.sin(t*.5)*.06;
+    bulbLight.intensity=appear*(1+Math.sin(t*5)*.08)*2.8;
+
+    const targetX=mobile?0:-2.5;
+    const targetY=mobile?1.35:.0;
+
+    bulbGroup.position.x=THREE.MathUtils.lerp(0,targetX,settle);
+    bulbGroup.position.y=THREE.MathUtils.lerp(0,targetY,settle);
+
+    const projected=bulbGroup.position.clone().project(camera);
+    const sx=(projected.x*.5+.5)*innerWidth;
+    const sy=(-projected.y*.5+.5)*innerHeight;
+
+    glow.style.left=sx+"px";
+    glow.style.top=sy+"px";
+    glow.style.opacity=appear>.1?String(.9*appear):"0";
+  }
+
+  function animate(now) {
+    animationFrame=requestAnimationFrame(animate);
+    if (!webglReady) return;
+
+    const t=(now-startTime)/1000;
+    const elapsed=Math.min(t,11.3);
+
+    setParticlePhase(elapsed);
+    updateBulb(elapsed);
+
+    if (elapsed<3.8) {
+      particleSystem.rotation.y=elapsed*.2;
+      cap.textContent="Powering your shop…";
+    } else if (elapsed<5.2) {
+      cap.textContent="Connecting possibilities…";
+    } else if (elapsed<8.7) {
+      cap.textContent="Illuminating new ideas…";
+    } else {
+      cap.textContent="Power Vision Engineering";
+    }
+
+    if (elapsed>=10.8) {
+      ui.classList.add("on");
+      cap.style.opacity="0";
+    }
+
+    renderer.render(scene,camera);
+  }
+
+  function fallback() {
+    ui.classList.add("on");
+    cap.style.opacity="0";
+    glow.style.opacity="0";
+    console.warn("WebGL unavailable. Showing login UI without animation.");
+  }
+
+  function start() {
+    cancelAnimationFrame(animationFrame);
+    ui.classList.remove("on");
+    cap.style.opacity="1";
+    glow.style.opacity="0";
+
+    if (!webglReady) {
+      fallback();
+      return;
+    }
+
+    positions.set(globePoints);
+    particleSystem.geometry.attributes.position.needsUpdate=true;
+    material.opacity=1;
+    bulbGroup.scale.setScalar(.001);
+    bulbGroup.position.set(0,0,0);
+    bulbLight.intensity=0;
+    startTime=performance.now();
+    animationFrame=requestAnimationFrame(animate);
+  }
+
+  replay.addEventListener("click",start);
+
+  window.addEventListener("resize",()=>{
+    if (!webglReady) return;
+    camera.aspect=innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth,innerHeight,false);
+    renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));
+  });
+
+  document.getElementById("loginForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    alert("Demo UI only. Real authentication will be connected through Spring Security.");
+  });
+
+  document.getElementById("forgot").addEventListener("click",e=>{
+    e.preventDefault();
+    alert("Password recovery will be connected later.");
+  });
+
+  try {
+    init();
+    start();
+  } catch(error) {
+    console.error(error);
+    fallback();
+  }
+})();
+</script>
+</body>
+</html>

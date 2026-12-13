@@ -1,0 +1,299 @@
+﻿{
+    "info":  {
+                 "name":  "Power Vision AI - Backend API Tests",
+                 "description":  "Automated authentication API tests for Power Vision AI",
+                 "schema":  "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+             },
+    "event":  [
+                  {
+                      "listen":  "prerequest",
+                      "script":  {
+                                     "type":  "text/javascript",
+                                     "exec":  [
+                                                  "if (!pm.collectionVariables.get(\u0027runId\u0027)) {",
+                                                  "  const id = Date.now();",
+                                                  "  pm.collectionVariables.set(\u0027runId\u0027, id);",
+                                                  "  pm.collectionVariables.set(\u0027testUsername\u0027, \u0027qa_user_\u0027 + id);",
+                                                  "  pm.collectionVariables.set(\u0027testEmail\u0027, \u0027qa_\u0027 + id + \u0027@example.com\u0027);",
+                                                  "}"
+                                              ]
+                                 }
+                  }
+              ],
+    "item":  [
+                 {
+                     "name":  "01 - Register new user",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/register",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                                              },
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Register returns 201 Created\u0027, () =\u003e pm.response.to.have.status(201));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027Registration response contains username\u0027, () =\u003e pm.expect(data.username).to.eql(pm.collectionVariables.get(\u0027testUsername\u0027)));",
+                                                                   "pm.test(\u0027Password is not exposed\u0027, () =\u003e { pm.expect(data.password).to.be.undefined; pm.expect(data.passwordHash).to.be.undefined; });"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "02 - Login with registered user",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/login",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"TestPass123!\"\n}"
+                                              },
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Login returns 200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "var data = pm.response.json();",
+                                                                   "pm.test(\u0027JWT token exists\u0027, () =\u003e pm.expect(data.accessToken).to.be.a(\u0027string\u0027).and.not.empty);",
+                                                                   "pm.test(\u0027Token type is Bearer\u0027, () =\u003e pm.expect(data.tokenType).to.eql(\u0027Bearer\u0027));",
+                                                                   "pm.collectionVariables.set(\u0027accessToken\u0027, data.accessToken);"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "03 - Get current user with JWT",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/me",
+                                     "auth":  {
+                                                  "type":  "bearer",
+                                                  "bearer":  [
+                                                                 {
+                                                                     "key":  "token",
+                                                                     "value":  "{{accessToken}}",
+                                                                     "type":  "string"
+                                                                 }
+                                                             ]
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Current user returns 200 OK\u0027, () =\u003e pm.response.to.have.status(200));",
+                                                                   "pm.test(\u0027Username matches registered user\u0027, () =\u003e pm.expect(pm.response.json().username).to.eql(pm.collectionVariables.get(\u0027testUsername\u0027)));"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "04 - Login with incorrect password",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/login",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"username\": \"{{testUsername}}\",\n  \"password\": \"WrongPassword123!\"\n}"
+                                              },
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Wrong password returns 401\u0027, () =\u003e pm.response.to.have.status(401));"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "05 - Protected endpoint without JWT",
+                     "request":  {
+                                     "method":  "GET",
+                                     "url":  "{{baseUrl}}/api/auth/me",
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Missing token returns 401\u0027, () =\u003e pm.response.to.have.status(401));"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "06 - Protected endpoint with invalid JWT",
+                     "request":  {
+                                     "method":  "GET",
+                                     "header":  [
+
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/me",
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Invalid JWT returns 401\u0027, () =\u003e pm.response.to.have.status(401));"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "07 - Duplicate registration",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/register",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"fullName\": \"QA Automation User\",\n  \"username\": \"{{testUsername}}\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"TestPass123!\"\n}"
+                                              },
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Duplicate registration returns 409\u0027, () =\u003e pm.response.to.have.status(409));"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 },
+                 {
+                     "name":  "08 - Invalid registration data",
+                     "request":  {
+                                     "method":  "POST",
+                                     "header":  [
+                                                    {
+                                                        "key":  "Content-Type",
+                                                        "value":  "application/json"
+                                                    }
+                                                ],
+                                     "url":  "{{baseUrl}}/api/auth/register",
+                                     "body":  {
+                                                  "mode":  "raw",
+                                                  "raw":  "{\n  \"fullName\": \"\",\n  \"username\": \"ab\",\n  \"email\": \"invalid-email\",\n  \"password\": \"123\"\n}"
+                                              },
+                                     "auth":  {
+                                                  "type":  "noauth"
+                                              }
+                                 },
+                     "event":  [
+                                   {
+                                       "listen":  "test",
+                                       "script":  {
+                                                      "type":  "text/javascript",
+                                                      "exec":  [
+                                                                   "pm.test(\u0027Invalid registration returns 400\u0027, () =\u003e pm.response.to.have.status(400));"
+                                                               ]
+                                                  }
+                                   }
+                               ],
+                     "auth":  {
+                                  "type":  "noauth"
+                              }
+                 }
+             ],
+    "auth":  {
+                 "type":  "noauth"
+             },
+    "variable":  [
+                     null,
+                     {
+                         "key":  "accessToken",
+                         "value":  "",
+                         "type":  "string"
+                     }
+                 ]
+}
