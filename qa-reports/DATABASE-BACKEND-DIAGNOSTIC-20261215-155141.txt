@@ -1,0 +1,799 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261215155141
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 24676
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\DATABASE-BACKEND-DIAGNOSTIC-20261215-155141.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>try {
+    Write-Host "`n========================================" -ForegroundColor Cyan
+    Write-Host " POWER VISION AI - DATABASE + BACKEND QA"
+    Write-Host "========================================" -ForegroundColor Cyan
+
+    if (!(Test-Path $Backend)) {
+        throw "Backend folder not found: $Backend"
+    }
+
+    # 1. PostgreSQL service
+    Write-Host "`n[1] POSTGRESQL SERVICES" -ForegroundColor Cyan
+
+    $pgServices = Get-Service -ErrorAction SilentlyContinue |
+        Where-Object {
+            $_.Name -match "postgres" -or
+            $_.DisplayName -match "postgres"
+        }
+
+    if ($pgServices) {
+        $pgServices | Format-Table Name, Status, DisplayName -AutoSize
+    }
+    else {
+        Write-Host "No PostgreSQL Windows service detected." -ForegroundColor Yellow
+    }
+
+    # 2. PostgreSQL port
+    Write-Host "`n[2] POSTGRESQL PORT 5432" -ForegroundColor Cyan
+
+    $pgPort = Test-NetConnection localhost -Port 5432 `
+        -WarningAction SilentlyContinue
+
+    Write-Host "Port 5432 reachable: $($pgPort.TcpTestSucceeded)"
+
+    # 3. Configuration files
+    Write-Host "`n[3] SPRING CONFIGURATION FILES" -ForegroundColor Cyan
+
+    $configs = Get-ChildItem $Backend -Recurse -File -ErrorAction SilentlyContinue |
+        Where-Object {
+            $_.FullName -notmatch "\\target\\|\\node_modules\\" -and
+            $_.Name -match "^application.*\.(properties|yml|yaml)$"
+        }
+
+    if (!$configs) {
+        Write-Host "No application.properties/yml files found." -ForegroundColor Yellow
+    }
+
+    foreach ($file in $configs) {
+        Write-Host "`nFILE: $($file.FullName)" -ForegroundColor Yellow
+
+        $lines = Get-Content $file.FullName
+
+        for ($i = 0; $i -lt $lines.Count; $i++) {
+            $line = $lines[$i]
+
+            if ($line -match "datasource|jdbc:|database-platform|profiles.active|hibernate.dialect") {
+                if ($line -match "password|secret") {
+                    $line = ($line -replace "[:=].*$", "=[HIDDEN]")
+                }
+
+                Write-Host ("Line {0}: {1}" -f ($i + 1), $line)
+            }
+        }
+    }
+
+    # 4. Environment variables
+    Write-Host "`n[4] ENVIRONMENT VARIABLES" -ForegroundColor Cyan
+
+    $envNames = @(
+        "SPRING_DATASOURCE_URL",
+        "SPRING_DATASOURCE_USERNAME",
+        "SPRING_DATASOURCE_PASSWORD",
+        "SPRING_PROFILES_ACTIVE"
+    )
+
+    foreach ($name in $envNames) {
+        $value = [Environment]::GetEnvironmentVariable($name)
+
+        if ($name -match "PASSWORD") {
+            $value = if ($value) { "[SET - HIDDEN]" } else { "[NOT SET]" }
+        }
+        elseif ($name -match "USERNAME") {
+            $value = if ($value) { "[SET]" } else { "[NOT SET]" }
+        }
+        elseif (!$value) {
+            $value = "[NOT SET]"
+        }
+
+        Write-Host "${name}: $value"
+    }
+
+    # 5. Example env file
+    Write-Host "`n[5] EXAMPLE CONFIGURATION" -ForegroundColor Cyan
+
+    $example = Join-Path $Backend ".env.example"
+
+    if (Test-Path $example) {
+        Get-Content $example |
+            ForEach-Object {
+                if ($_ -match "PASSWORD|SECRET") {
+                    ($_ -replace "=.*$", "=[HIDDEN]")
+                }
+                elseif ($_ -match "DATABASE|DB_HOST|DB_PORT|DB_NAME|USERNAME") {
+                    $_
+                }
+            }
+    }
+    else {
+        Write-Host ".env.example not found."
+    }
+
+    # 6. PostgreSQL command line tools
+    Write-Host "`n[6] POSTGRESQL CLIENT TOOLS" -ForegroundColor Cyan
+
+    $psql = Get-Command psql -ErrorAction SilentlyContinue
+
+    if ($psql) {
+        Write-Host "psql found: $($psql.Source)"
+    }
+    else {
+        Write-Host "psql command not installed or not in PATH." -ForegroundColor Yellow
+    }
+
+    # 7. Existing backend process
+    Write-Host "`n[7] EXISTING BACKEND PORT 8080" -ForegroundColor Cyan
+
+    $apiPort = Test-NetConnection localhost -Port 8080 `
+        -WarningAction SilentlyContinue
+
+    Write-Host "Port 8080 reachable: $($apiPort.TcpTestSucceeded)"
+
+    # 8. Maven wrapper
+    Write-Host "`n[8] MAVEN WRAPPER" -ForegroundColor Cyan
+
+    $mvnw = Join-Path $Backend "mvnw.cmd"
+
+    if (Test-Path $mvnw) {
+        Write-Host "Maven wrapper found."
+    }
+    else {
+        Write-Host "Maven wrapper NOT found." -ForegroundColor Red
+    }
+
+    # 9. Final diagnosis
+    Write-Host "`n========================================" -ForegroundColor Cyan
+    Write-Host " DIAGNOSTIC SUMMARY"
+    Write-Host "========================================" -ForegroundColor Cyan
+
+    if ($pgPort.TcpTestSucceeded) {
+        Write-Host "PostgreSQL port: AVAILABLE" -ForegroundColor Green
+    }
+    else {
+        Write-Host "PostgreSQL port: NOT AVAILABLE" -ForegroundColor Red
+    }
+
+    if ($apiPort.TcpTestSucceeded) {
+        Write-Host "Backend port: ALREADY RESPONDING" -ForegroundColor Green
+    }
+    else {
+        Write-Host "Backend port: NOT RESPONDING" -ForegroundColor Yellow
+    }
+
+    Write-Host "`nReport saved: $Report" -ForegroundColor Green
+
+    Write-Host "`nNo database credentials changed."
+    Write-Host "No source files modified."
+    Write-Host "No commit or push performed."
+
+}
+catch {
+    Write-Host "`nDIAGNOSTIC ERROR: $($_.Exception.Message)" -ForegroundColor Red
+}
+
+========================================
+ POWER VISION AI - DATABASE + BACKEND QA
+========================================
+
+[1] POSTGRESQL SERVICES
+
+Name               Status DisplayName
+----               ------ -----------
+postgresql-x64-15 Running postgresql-x64-15 - PostgreSQL Server 15
+postgresql-x64-18 Running postgresql-x64-18 - PostgreSQL Server 18
+
+
+
+[2] POSTGRESQL PORT 5432
+Port 5432 reachable: True
+
+[3] SPRING CONFIGURATION FILES
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties
+Line 3: spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+Line 4: spring.datasource.username=${DB_USERNAME:postgres}
+Line 5: spring.datasource.password=[HIDDEN]
+Line 6: spring.datasource.driver-class-name=org.postgresql.Driver
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\resources\application-test.properties
+Line 1: spring.datasource.url=jdbc:h2:mem:powervision_test_db;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+Line 2: spring.datasource.driver-class-name=org.h2.Driver
+Line 3: spring.datasource.username=sa
+Line 4: spring.datasource.password=[HIDDEN]
+Line 6: spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+
+[4] ENVIRONMENT VARIABLES
+SPRING_DATASOURCE_URL: [NOT SET]
+SPRING_DATASOURCE_USERNAME: [NOT SET]
+SPRING_DATASOURCE_PASSWORD: [NOT SET]
+SPRING_PROFILES_ACTIVE: [NOT SET]
+
+[5] EXAMPLE CONFIGURATION
+DB_USERNAME=postgres
+DB_PASSWORD=[HIDDEN]
+
+[6] POSTGRESQL CLIENT TOOLS
+psql command not installed or not in PATH.
+
+[7] EXISTING BACKEND PORT 8080
+Port 8080 reachable: False
+
+[8] MAVEN WRAPPER
+Maven wrapper found.
+
+========================================
+ DIAGNOSTIC SUMMARY
+========================================
+PostgreSQL port: AVAILABLE
+Backend port: NOT RESPONDING
+
+Report saved: C:\Users\gowry\Desktop\PowerAI\qa-reports\DATABASE-BACKEND-DIAGNOSTIC-20261215-155141.txt
+
+No database credentials changed.
+No source files modified.
+No commit or push performed.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>finally {
+    Stop-Transcript
+}
+finally : The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable program. 
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ finally {
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (finally:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+finally : The term 'finally' is not recognized as the name of a cmdlet, function, script file, or operable
+program. Check the spelling of the name, or if a path was included, verify that the path is correct and try
+again.
+At line:1 char:1
++ finally {
++ ~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (finally:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`nDIAGNOSTIC FINISHED." -ForegroundColor Green
+
+DIAGNOSTIC FINISHED.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Send me the complete PowerShell output." -ForegroundColor Yellow
+Send me the complete PowerShell output.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$ErrorActionPreference = "Continue"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Backend = "C:\Users\gowry\Desktop\PowerAI\backend"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Config = Join-Path $Backend "src\main\resources\application.properties"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Example = Join-Path $Backend ".env.example"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 1. APPLICATION DATABASE SETTINGS =====" -ForegroundColor Cyan
+
+===== 1. APPLICATION DATABASE SETTINGS =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (Test-Path $Config) {
+    Get-Content $Config | ForEach-Object {
+        if ($_ -match "^\s*spring\.datasource\.password") {
+            $_ -replace "=.*$", "=[HIDDEN]"
+        }
+        elseif ($_ -match "^\s*spring\.datasource\.|^\s*spring\.jpa\.") {
+            $_
+        }
+    }
+}
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=[HIDDEN]
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 2. DB ENVIRONMENT VARIABLES =====" -ForegroundColor Cyan
+
+===== 2. DB ENVIRONMENT VARIABLES =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($name in @("DB_URL", "DB_USERNAME", "DB_PASSWORD")) {
+    $value = [Environment]::GetEnvironmentVariable($name)
+
+    if ($name -eq "DB_PASSWORD") {
+        $display = if ($value) { "[SET - HIDDEN]" } else { "[NOT SET]" }
+    }
+    elseif ($name -eq "DB_USERNAME") {
+        $display = if ($value) { $value } else { "[NOT SET]" }
+    }
+    else {
+        $display = if ($value) { $value } else { "[NOT SET - DEFAULT MAY APPLY]" }
+    }
+
+    Write-Host "${name}: $display"
+}
+DB_URL: [NOT SET - DEFAULT MAY APPLY]
+DB_USERNAME: [NOT SET]
+DB_PASSWORD: [NOT SET]
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 3. EXAMPLE DB CONFIGURATION =====" -ForegroundColor Cyan
+
+===== 3. EXAMPLE DB CONFIGURATION =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (Test-Path $Example) {
+    Get-Content $Example | ForEach-Object {
+        if ($_ -match "PASSWORD|SECRET") {
+            $_ -replace "=.*$", "=[HIDDEN]"
+        }
+        elseif ($_ -match "DB_URL|DB_USERNAME|DB_HOST|DB_PORT|DB_NAME") {
+            $_
+        }
+    }
+}
+DB_URL=jdbc:postgresql://localhost:5432/powervision_ai_db
+DB_USERNAME=postgres
+DB_PASSWORD=[HIDDEN]
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 4. PROCESS LISTENING ON PORT 5432 =====" -ForegroundColor Cyan
+
+===== 4. PROCESS LISTENING ON PORT 5432 =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$listeners = Get-NetTCPConnection -LocalPort 5432 -State Listen -ErrorAction SilentlyContinue
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($listener in $listeners) {
+    $process = Get-Process -Id $listener.OwningProcess -ErrorAction SilentlyContinue
+    Write-Host "PID: $($listener.OwningProcess) | Process: $($process.ProcessName)"
+}
+PID: 7464 | Process: postgres
+PID: 7464 | Process: postgres
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 5. DATABASE CONFIGURATION CHECK COMPLETE =====" -ForegroundColor Green
+
+===== 5. DATABASE CONFIGURATION CHECK COMPLETE =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No files modified. No passwords displayed."
+No files modified. No passwords displayed.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$ErrorActionPreference = "Continue"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Backend = "C:\Users\gowry\Desktop\PowerAI\backend"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Config = Join-Path $Backend "src\main\resources\application.properties"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 1. DATABASE PASSWORD CONFIGURATION =====" -ForegroundColor Cyan
+
+===== 1. DATABASE PASSWORD CONFIGURATION =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$lines = Get-Content $Config
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($line in $lines) {
+    if ($line -match "^\s*spring\.datasource\.password\s*=") {
+        $parts = $line -split "=", 2
+        $value = $parts[1].Trim()
+
+        if ($value -match '^\$\{([^}:]+)(?::([^}]*))?\}$') {
+            $variable = $Matches[1]
+            $hasDefault = $Matches[2] -ne $null
+
+            Write-Host "Password uses environment placeholder: $variable"
+            Write-Host "Default value exists: $hasDefault"
+            Write-Host "Actual password: [HIDDEN]"
+        }
+        elseif ($value -match '^\$\{') {
+            Write-Host "Password uses a complex placeholder. Value hidden."
+        }
+        else {
+            Write-Host "Password is configured directly in properties."
+            Write-Host "Actual password: [HIDDEN]"
+        }
+    }
+}
+Password uses environment placeholder: DB_PASSWORD
+Default value exists: False
+Actual password: [HIDDEN]
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 2. POSTGRESQL SERVICE DETAILS =====" -ForegroundColor Cyan
+
+===== 2. POSTGRESQL SERVICE DETAILS =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Get-CimInstance Win32_Service |
+    Where-Object {
+        $_.Name -match "postgres"
+    } |
+    Select-Object Name, State, ProcessId, PathName |
+    Format-List
+
+
+Name      : postgresql-x64-15
+State     : Running
+ProcessId : 5288
+PathName  : "C:\Program Files\PostgreSQL\15\bin\pg_ctl.exe" runservice -N "postgresql-x64-15" -D "C:\Program
+            Files\PostgreSQL\15\data" -w
+
+Name      : postgresql-x64-18
+State     : Running
+ProcessId : 5360
+PathName  : "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" runservice -N "postgresql-x64-18" -D "C:\Program
+            Files\PostgreSQL\18\data" -w
+
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 3. PORT 5432 OWNER =====" -ForegroundColor Cyan
+
+===== 3. PORT 5432 OWNER =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$listeners = Get-NetTCPConnection -LocalPort 5432 -State Listen -ErrorAction SilentlyContinue
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($listener in ($listeners | Select-Object -Unique OwningProcess)) {
+    $proc = Get-CimInstance Win32_Process `
+        -Filter "ProcessId = $($listener.OwningProcess)" `
+        -ErrorAction SilentlyContinue
+
+    Write-Host "PID: $($listener.OwningProcess)"
+    Write-Host "Executable: $($proc.ExecutablePath)"
+}
+PID: 7464
+Executable:
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 4. DATABASE NAME CONFIGURATION =====" -ForegroundColor Cyan
+
+===== 4. DATABASE NAME CONFIGURATION =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Get-Content $Config |
+    Where-Object {
+        $_ -match "datasource.url|datasource.username|jpa.hibernate.ddl-auto|jpa.database-platform"
+    }
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.jpa.hibernate.ddl-auto=update
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== CHECK COMPLETE =====" -ForegroundColor Green
+
+===== CHECK COMPLETE =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No files modified. No credentials displayed."
+No files modified. No credentials displayed.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$ErrorActionPreference = "Continue"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Database = "powervision_ai_db"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Username = "postgres"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$HostName = "localhost"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Port = 5432
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 1. POSTGRESQL PROCESS DETAILS =====" -ForegroundColor Cyan
+
+===== 1. POSTGRESQL PROCESS DETAILS =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$processes = Get-CimInstance Win32_Process |
+    Where-Object { $_.Name -eq "postgres.exe" }
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$processes |
+    Select-Object ProcessId, ParentProcessId, ExecutablePath, CommandLine |
+    Format-List
+
+
+ProcessId       : 7192
+ParentProcessId : 5288
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7464
+ParentProcessId : 5360
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7952
+ParentProcessId : 7192
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7976
+ParentProcessId : 7192
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7992
+ParentProcessId : 7192
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7216
+ParentProcessId : 7192
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7220
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7240
+ParentProcessId : 7192
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7288
+ParentProcessId : 7192
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7368
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 6640
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7536
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7620
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 7760
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 8620
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 8628
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+ProcessId       : 8636
+ParentProcessId : 7464
+ExecutablePath  :
+CommandLine     :
+
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 2. POSTGRESQL CLIENT DISCOVERY =====" -ForegroundColor Cyan
+
+===== 2. POSTGRESQL CLIENT DISCOVERY =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$clientPaths = @(
+    "C:\Program Files\PostgreSQL\18\bin\psql.exe",
+    "C:\Program Files\PostgreSQL\15\bin\psql.exe"
+)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$psql = $clientPaths | Where-Object { Test-Path $_ } | Select-Object -First 1
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (!$psql) {
+    Write-Host "psql.exe not found in PostgreSQL 15/18 folders." -ForegroundColor Red
+    Write-Host "Database connection test cannot continue."
+    return
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Using PostgreSQL client: $psql" -ForegroundColor Green
+Using PostgreSQL client: C:\Program Files\PostgreSQL\18\bin\psql.exe
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 3. POSTGRESQL READINESS =====" -ForegroundColor Cyan
+
+===== 3. POSTGRESQL READINESS =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$pgReady = Join-Path (Split-Path $psql) "pg_isready.exe"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (Test-Path $pgReady) {
+    & $pgReady -h $HostName -p $Port -U $Username
+    Write-Host "pg_isready exit code: $LASTEXITCODE"
+}
+
+pg_isready exit code: 0
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 4. DATABASE CONNECTION TEST =====" -ForegroundColor Cyan
+
+===== 4. DATABASE CONNECTION TEST =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Database: $Database"
+Database: powervision_ai_db
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Host: $HostName"
+Host: localhost
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Port: $Port"
+Port: 5432
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Username: $Username"
+Username: postgres
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`nEnter the PostgreSQL password when prompted."
+
+Enter the PostgreSQL password when prompted.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Password input will be hidden." -ForegroundColor Yellow
+Password input will be hidden.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>& $psql -h $HostName -p $Port -U $Username -d $Database -W -c "SELECT current_database() AS database, current_user AS username, version() AS server_version;"
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$connectionResult = $LASTEXITCODE
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== 5. CONNECTION RESULT =====" -ForegroundColor Cyan
+
+===== 5. CONNECTION RESULT =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if ($connectionResult -eq 0) {
+    Write-Host "DATABASE CONNECTION SUCCESSFUL." -ForegroundColor Green
+}
+DATABASE CONNECTION SUCCESSFUL.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>else {
+    Write-Host "DATABASE CONNECTION FAILED. Exit code: $connectionResult" -ForegroundColor Red
+}
+else : The term 'else' is not recognized as the name of a cmdlet, function, script file, or operable program. Check the 
+spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ else {
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+else : The term 'else' is not recognized as the name of a cmdlet, function, script file, or operable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+At line:1 char:1
++ else {
++ ~~~~
+    + CategoryInfo          : ObjectNotFound: (else:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`nNo database data modified."
+
+No database data modified.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No source files modified."
+No source files modified.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No commit or push performed."
+No commit or push performed.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$ErrorActionPreference = "Stop"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Backend = "C:\Users\gowry\Desktop\PowerAI\backend"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Config = Join-Path $Backend "src\main\resources\application.properties"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== POWER VISION AI BACKEND STARTUP =====" -ForegroundColor Cyan
+
+===== POWER VISION AI BACKEND STARTUP =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (!(Test-Path $Config)) {
+    throw "application.properties not found."
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$passwordLine = Get-Content $Config |
+    Where-Object { $_ -match '^\s*spring\.datasource\.password\s*=' } |
+    Select-Object -First 1
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (!$passwordLine -or $passwordLine -notmatch '\$\{DB_PASSWORD(?::[^}]*)?\}') {
+    Write-Host "DB_PASSWORD placeholder not confirmed." -ForegroundColor Red
+    Write-Host "Do not start yet. Check the datasource password property."
+    return
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Database password placeholder verified." -ForegroundColor Green
+Database password placeholder verified.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$securePassword = Read-Host "Enter PostgreSQL password" -AsSecureString
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$pointer = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>try {
+    $plainPassword = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($pointer)
+
+    $env:DB_URL = "jdbc:postgresql://localhost:5432/powervision_ai_db"
+    $env:DB_USERNAME = "postgres"
+    $env:DB_PASSWORD = $plainPassword
+
+    Remove-Variable plainPassword -ErrorAction SilentlyContinue
+
+    Write-Host "`nDatabase environment configured." -ForegroundColor Green
+    Write-Host "Starting Spring Boot..." -ForegroundColor Cyan
+
+    Set-Location $Backend
+    & .\mvnw.cmd spring-boot:run
+}
+finally {
+    [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($pointer)
+
+    Remove-Item Env:DB_PASSWORD -ErrorAction SilentlyContinue
+    Remove-Item Env:DB_URL -ErrorAction SilentlyContinue
+    Remove-Item Env:DB_USERNAME -ErrorAction SilentlyContinue
+
+    Write-Host "`nDatabase environment variables cleared from this PowerShell session." -ForegroundColor Yellow
+}
+
+Database environment configured.
+Starting Spring Boot...
+
+
+Database environment variables cleared from this PowerShell session.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B

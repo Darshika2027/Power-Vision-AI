@@ -1,0 +1,119 @@
+﻿POWER VISION AI - BACKEND IMPROVEMENTS
+Date: 12/17/2026 22:37:38
+Backup: C:\Users\gowry\Desktop\PowerAI\backend-backups\backend-improvements-20261217-223728
+
+Supplier database search: Implemented
+Global exception handler: Implemented
+Maven clean verify exit code: 1
+
+===== MAVEN OUTPUT =====
+[INFO] Scanning for projects...
+[INFO] Loaded 24928 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< com.powervision:backend >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ backend ---
+[INFO] Deleting C:\Users\gowry\Desktop\PowerAI\backend\target
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:C:\\Users\\gowry\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.15\\org.jacoco.agent-0.8.15-runtime.jar=destfile=C:\\Users\\gowry\\Desktop\\PowerAI\\backend\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 28 source files with javac [debug parameters release 25] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[1,1] illegal character: '\ufeff'
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[1,10] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[3,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[5,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[6,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[7,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[8,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[9,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[10,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[11,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[12,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[13,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[15,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[16,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[17,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[18,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[1,1] illegal character: '\ufeff'
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[1,10] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[3,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[5,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[6,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[7,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[8,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[10,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[1,1] illegal character: '\ufeff'
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[1,10] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[3,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[4,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[5,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[6,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[8,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[9,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[10,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[11,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[13,1] class, interface, annotation type, enum, record, method or field expected
+[INFO] 35 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[ERROR] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.378 s
+[INFO] Finished at: 2026-12-17T22:37:38+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.16.0:compile (default-compile) on project backend: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[1,1] illegal character: '\ufeff'
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[1,10] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[3,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[5,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[6,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[7,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[8,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[9,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[10,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[11,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[12,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[13,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[15,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[16,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[17,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/exception/GlobalExceptionHandler.java:[18,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[1,1] illegal character: '\ufeff'
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[1,10] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[3,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[5,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[6,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[7,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[8,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/repository/SupplierRepository.java:[10,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[1,1] illegal character: '\ufeff'
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[1,10] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[3,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[4,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[5,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[6,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[8,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[9,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[10,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[11,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] /C:/Users/gowry/Desktop/PowerAI/backend/src/main/java/PowerVisionAI/backend/supplier/service/SupplierService.java:[13,1] class, interface, annotation type, enum, record, method or field expected
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

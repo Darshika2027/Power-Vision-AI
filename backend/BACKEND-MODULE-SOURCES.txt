@@ -1,0 +1,928 @@
+﻿
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\controller\ProductController.java =====
+package PowerVisionAI.backend.product.controller;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.service.ProductService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<ProductResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String category,
+        @RequestParam(required = false) Boolean active
+    ) {
+        return service.getAll(search, category, active);
+    }
+
+    @GetMapping("/{id}")
+    public ProductResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponse create(
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\dto\ProductRequest.java =====
+package PowerVisionAI.backend.product.dto;
+
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+
+public record ProductRequest(
+
+    @NotBlank
+    @Size(max = 150)
+    String name,
+
+    @NotBlank
+    @Size(max = 60)
+    String sku,
+
+    @NotBlank
+    @Size(max = 80)
+    String category,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal cost,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal selling,
+
+    @NotNull
+    @Min(0)
+    Integer stock,
+
+    Boolean active,
+
+    @Size(max = 30)
+    String icon
+) {}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\dto\ProductResponse.java =====
+package PowerVisionAI.backend.product.dto;
+
+import PowerVisionAI.backend.product.entity.Product;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record ProductResponse(
+    Long id,
+    String name,
+    String sku,
+    String category,
+    BigDecimal cost,
+    BigDecimal selling,
+    Integer stock,
+    boolean active,
+    String icon,
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt
+) {
+    public static ProductResponse from(Product p) {
+        return new ProductResponse(
+            p.getId(),
+            p.getName(),
+            p.getSku(),
+            p.getCategory(),
+            p.getCost(),
+            p.getSelling(),
+            p.getStock(),
+            p.isActive(),
+            p.getIcon(),
+            p.getCreatedAt(),
+            p.getUpdatedAt()
+        );
+    }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\entity\Product.java =====
+package PowerVisionAI.backend.product.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(
+    name = "products",
+    uniqueConstraints = @UniqueConstraint(
+        name = "uk_products_sku",
+        columnNames = "sku"
+    )
+)
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(nullable = false, length = 60)
+    private String sku;
+
+    @Column(nullable = false, length = 80)
+    private String category;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal cost;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal selling;
+
+    @Column(nullable = false)
+    private Integer stock;
+
+    @Column(nullable = false)
+    private boolean active = true;
+
+    @Column(length = 30)
+    private String icon;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    public Product() {}
+
+    @PrePersist
+    void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getSku() { return sku; }
+    public String getCategory() { return category; }
+    public BigDecimal getCost() { return cost; }
+    public BigDecimal getSelling() { return selling; }
+    public Integer getStock() { return stock; }
+    public boolean isActive() { return active; }
+    public String getIcon() { return icon; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public void setName(String name) { this.name = name; }
+    public void setSku(String sku) { this.sku = sku; }
+    public void setCategory(String category) { this.category = category; }
+    public void setCost(BigDecimal cost) { this.cost = cost; }
+    public void setSelling(BigDecimal selling) { this.selling = selling; }
+    public void setStock(Integer stock) { this.stock = stock; }
+    public void setActive(boolean active) { this.active = active; }
+    public void setIcon(String icon) { this.icon = icon; }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\repository\ProductRepository.java =====
+package PowerVisionAI.backend.product.repository;
+
+import PowerVisionAI.backend.product.entity.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface ProductRepository extends JpaRepository<Product, Long> {
+
+    boolean existsBySkuIgnoreCase(String sku);
+
+    boolean existsBySkuIgnoreCaseAndIdNot(String sku, Long id);
+
+    @Query("""
+        SELECT p FROM Product p
+        WHERE
+        (
+            LOWER(p.name) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(p.sku) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(p.category) LIKE LOWER(CONCAT('%', :search, '%')))
+        AND (:category IS NULL OR p.category = :category)
+        AND (:active IS NULL OR p.active = :active)
+        ORDER BY p.id DESC
+    """)
+    List<Product> searchProducts(
+        @Param("search") String search,
+        @Param("category") String category,
+        @Param("active") Boolean active
+    );
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\service\ProductService.java =====
+package PowerVisionAI.backend.product.service;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.entity.Product;
+import PowerVisionAI.backend.product.repository.ProductRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+@Transactional
+public class ProductService {
+
+    private final ProductRepository repository;
+
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getAll(
+        String search,
+        String category,
+        Boolean active
+    ) {
+        String cleanSearch =
+            search == null || search.isBlank() ? "" : search.trim();
+
+        String cleanCategory =
+            category == null || category.isBlank()
+                || category.equalsIgnoreCase("All Categories")
+                ? null : category.trim();
+
+        return repository.searchProducts(
+            cleanSearch,
+            cleanCategory,
+            active
+        ).stream().map(ProductResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ProductResponse getById(Long id) {
+        return ProductResponse.from(findProduct(id));
+    }
+
+    public ProductResponse create(ProductRequest request) {
+        validateSku(request.sku(), null);
+
+        Product product = new Product();
+        apply(product, request);
+
+        return ProductResponse.from(repository.save(product));
+    }
+
+    public ProductResponse update(Long id, ProductRequest request) {
+        Product product = findProduct(id);
+        validateSku(request.sku(), id);
+        apply(product, request);
+
+        return ProductResponse.from(repository.save(product));
+    }
+
+    public void delete(Long id) {
+        Product product = findProduct(id);
+        repository.delete(product);
+    }
+
+    private Product findProduct(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Product not found."
+            ));
+    }
+
+    private void validateSku(String sku, Long id) {
+        boolean exists = id == null
+            ? repository.existsBySkuIgnoreCase(sku)
+            : repository.existsBySkuIgnoreCaseAndIdNot(sku, id);
+
+        if (exists) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "A product with this SKU already exists."
+            );
+        }
+    }
+
+    private void apply(Product product, ProductRequest request) {
+        product.setName(request.name().trim());
+        product.setSku(request.sku().trim());
+        product.setCategory(request.category().trim());
+        product.setCost(request.cost());
+        product.setSelling(request.selling());
+        product.setStock(request.stock());
+        product.setActive(request.active() == null || request.active());
+        product.setIcon(request.icon());
+    }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\controller\SupplierController.java =====
+package PowerVisionAI.backend.supplier.controller;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.service.SupplierService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/suppliers")
+public class SupplierController {
+
+    private final SupplierService service;
+
+    public SupplierController(SupplierService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<SupplierResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String status
+    ) {
+        return service.getAll(search, status);
+    }
+
+    @GetMapping("/{id}")
+    public SupplierResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public SupplierResponse create(
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public SupplierResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public SupplierResponse changeStatus(
+        @PathVariable Long id,
+        @RequestBody Map<String, String> body
+    ) {
+        return service.changeStatus(id, body.get("status"));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierRequest.java =====
+package PowerVisionAI.backend.supplier.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public class SupplierRequest {
+
+    @NotBlank(message = "Supplier name is required")
+    @Size(max = 150)
+    private String name;
+
+    @NotBlank(message = "Location is required")
+    @Size(max = 100)
+    private String location;
+
+    @NotBlank(message = "Telephone is required")
+    @Size(max = 30)
+    private String telephone;
+
+    @Email(message = "Invalid email address")
+    @Size(max = 150)
+    private String email;
+
+    @Size(max = 500)
+    private String address;
+
+    @Min(value = 0, message = "Products cannot be negative")
+    private Integer products = 0;
+
+    @Pattern(regexp = "Active|Inactive",
+        message = "Status must be Active or Inactive")
+    private String status = "Active";
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierResponse.java =====
+package PowerVisionAI.backend.supplier.dto;
+
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import java.time.LocalDateTime;
+
+public class SupplierResponse {
+
+    private Long id;
+    private String name;
+    private String location;
+    private String telephone;
+    private String email;
+    private String address;
+    private Integer products;
+    private String status;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public SupplierResponse(Supplier supplier) {
+        this.id = supplier.getId();
+        this.name = supplier.getName();
+        this.location = supplier.getLocation();
+        this.telephone = supplier.getTelephone();
+        this.email = supplier.getEmail();
+        this.address = supplier.getAddress();
+        this.products = supplier.getProducts();
+        this.status = supplier.getStatus();
+        this.createdAt = supplier.getCreatedAt();
+        this.updatedAt = supplier.getUpdatedAt();
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getLocation() { return location; }
+    public String getTelephone() { return telephone; }
+    public String getEmail() { return email; }
+    public String getAddress() { return address; }
+    public Integer getProducts() { return products; }
+    public String getStatus() { return status; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\entity\Supplier.java =====
+package PowerVisionAI.backend.supplier.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "suppliers")
+public class Supplier {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(nullable = false, length = 100)
+    private String location;
+
+    @Column(nullable = false, length = 30)
+    private String telephone;
+
+    @Column(length = 150)
+    private String email;
+
+    @Column(length = 500)
+    private String address;
+
+    @Column(nullable = false)
+    private Integer products = 0;
+
+    @Column(nullable = false, length = 20)
+    private String status = "Active";
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+        if (products == null) products = 0;
+        if (status == null) status = "Active";
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\repository\SupplierRepository.java =====
+package PowerVisionAI.backend.supplier.repository;
+
+import PowerVisionAI.backend.supplier.entity.Supplier;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface SupplierRepository extends JpaRepository<Supplier, Long> {
+
+    @Query("""
+        SELECT s FROM Supplier s
+        WHERE
+        (
+            :search = '' OR
+            LOWER(s.name) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(s.location) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(COALESCE(s.telephone, '')) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(COALESCE(s.email, '')) LIKE LOWER(CONCAT('%', :search, '%'))
+        )
+        AND (:status IS NULL OR LOWER(s.status) = LOWER(:status))
+        ORDER BY s.id DESC
+    """)
+    List<Supplier> searchSuppliers(
+        @Param("search") String search,
+        @Param("status") String status
+    );
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\service\SupplierService.java =====
+package PowerVisionAI.backend.supplier.service;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import PowerVisionAI.backend.supplier.repository.SupplierRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+@Transactional
+public class SupplierService {
+
+    private final SupplierRepository repository;
+
+    public SupplierService(SupplierRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<SupplierResponse> getAll(
+        String search,
+        String status
+    ) {
+        String cleanSearch =
+            search == null || search.isBlank() ? "" : search.trim();
+
+        String cleanStatus =
+            status == null || status.isBlank()
+                || status.equalsIgnoreCase("All Status")
+                ? null : status.trim();
+
+        return repository.searchSuppliers(
+            cleanSearch,
+            cleanStatus
+        ).stream()
+            .map(SupplierResponse::new)
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public SupplierResponse getById(Long id) {
+        return new SupplierResponse(findSupplier(id));
+    }
+
+    public SupplierResponse create(SupplierRequest request) {
+        Supplier supplier = new Supplier();
+        applyRequest(supplier, request);
+        supplier.setStatus("Active");
+
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse update(Long id, SupplierRequest request) {
+        Supplier supplier = findSupplier(id);
+        applyRequest(supplier, request);
+
+        if (request.getStatus() != null) {
+            supplier.setStatus(request.getStatus());
+        }
+
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse changeStatus(Long id, String status) {
+        if (!"Active".equals(status) && !"Inactive".equals(status)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Status must be Active or Inactive"
+            );
+        }
+
+        Supplier supplier = findSupplier(id);
+        supplier.setStatus(status);
+
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public void delete(Long id) {
+        Supplier supplier = findSupplier(id);
+        repository.delete(supplier);
+    }
+
+    private Supplier findSupplier(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Supplier not found: " + id
+            ));
+    }
+
+    private void applyRequest(
+        Supplier supplier,
+        SupplierRequest request
+    ) {
+        supplier.setName(request.getName().trim());
+        supplier.setLocation(request.getLocation().trim());
+        supplier.setTelephone(request.getTelephone().trim());
+        supplier.setEmail(clean(request.getEmail()));
+        supplier.setAddress(clean(request.getAddress()));
+
+        supplier.setProducts(
+            request.getProducts() == null ? 0 : request.getProducts()
+        );
+    }
+
+    private String clean(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+}
+
+
+===== C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\exception\GlobalExceptionHandler.java =====
+package PowerVisionAI.backend.exception;
+
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    private Map<String, Object> errorBody(
+        HttpStatus status,
+        String message,
+        String path
+    ) {
+        Map<String, Object> body = new LinkedHashMap<>();
+
+        body.put("timestamp", LocalDateTime.now());
+        body.put("status", status.value());
+        body.put("error", status.getReasonPhrase());
+        body.put("message", message);
+        body.put("path", path);
+
+        return body;
+    }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, Object>> handleResponseStatus(
+        ResponseStatusException exception,
+        HttpServletRequest request
+    ) {
+        HttpStatus status = HttpStatus.valueOf(
+            exception.getStatusCode().value()
+        );
+
+        return ResponseEntity.status(status).body(
+            errorBody(
+                status,
+                exception.getReason() == null
+                    ? status.getReasonPhrase()
+                    : exception.getReason(),
+                request.getRequestURI()
+            )
+        );
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> handleValidation(
+        MethodArgumentNotValidException exception,
+        HttpServletRequest request
+    ) {
+        Map<String, String> fieldErrors = exception.getBindingResult()
+            .getFieldErrors()
+            .stream()
+            .collect(Collectors.toMap(
+                FieldError::getField,
+                error -> error.getDefaultMessage() == null
+                    ? "Invalid value"
+                    : error.getDefaultMessage(),
+                (first, second) -> first,
+                LinkedHashMap::new
+            ));
+
+        Map<String, Object> body = errorBody(
+            HttpStatus.BAD_REQUEST,
+            "Validation failed.",
+            request.getRequestURI()
+        );
+
+        body.put("details", fieldErrors);
+
+        return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, Object>> handleInvalidBody(
+        HttpMessageNotReadableException exception,
+        HttpServletRequest request
+    ) {
+        return ResponseEntity.badRequest().body(
+            errorBody(
+                HttpStatus.BAD_REQUEST,
+                "Invalid or missing request body.",
+                request.getRequestURI()
+            )
+        );
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<Map<String, Object>> handleDataIntegrity(
+        DataIntegrityViolationException exception,
+        HttpServletRequest request
+    ) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(
+            errorBody(
+                HttpStatus.CONFLICT,
+                "The operation conflicts with existing database data.",
+                request.getRequestURI()
+            )
+        );
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<Map<String, Object>> handleIllegalArgument(
+        IllegalArgumentException exception,
+        HttpServletRequest request
+    ) {
+        return ResponseEntity.badRequest().body(
+            errorBody(
+                HttpStatus.BAD_REQUEST,
+                exception.getMessage() == null
+                    ? "Invalid request."
+                    : exception.getMessage(),
+                request.getRequestURI()
+            )
+        );
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>> handleGeneral(
+        Exception exception,
+        HttpServletRequest request
+    ) {
+        return ResponseEntity.internalServerError().body(
+            errorBody(
+                HttpStatus.INTERNAL_SERVER_ERROR,
+                "An unexpected server error occurred.",
+                request.getRequestURI()
+            )
+        );
+    }
+}
+

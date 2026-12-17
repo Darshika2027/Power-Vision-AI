@@ -1,0 +1,83 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261215115746
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 32564
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+==================================================
+ POWER VISION AI - SPRINT 1 COMPLETE QA
+==================================================
+
+===== GIT SAFETY =====
+Current branch: sprint-1-qa-testing
+WARNING: Uncommitted files exist.
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+
+QA EXECUTION ERROR: Commit or safely stash existing changes before QA.
+
+===== TEST DATA CLEANUP =====
+
+==================================================
+ FINAL SPRINT 1 QA SUMMARY
+==================================================
+
+Total tests  : 0
+Passed       : 0
+Failed       : 0
+
+===== DETAILED TEST RESULTS =====
+
+===== SAVING FINAL REPORT =====
+Add-Content : The process cannot access the file 
+'C:\Users\gowry\Desktop\PowerAI\qa-reports\SPRINT1-COMPLETE-QA-20261215-115746.txt' because it is being used by another 
+process.
+At line:669 char:9
++         Add-Content -Path $Report
++         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\gowry\...1215-115746.txt:String) [Add-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.AddContentCommand
+Add-Content : The process cannot access the file
+'C:\Users\gowry\Desktop\PowerAI\qa-reports\SPRINT1-COMPLETE-QA-20261215-115746.txt' because it is being used by
+another process.
+At line:669 char:9
++         Add-Content -Path $Report
++         ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\gowry\...1215-115746.txt:String) [Add-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.AddContentCommand
+
+Add-Content : The process cannot access the file 
+'C:\Users\gowry\Desktop\PowerAI\qa-reports\SPRINT1-COMPLETE-QA-20261215-115746.txt' because it is being used by another 
+process.
+At line:689 char:6
++ "@ | Add-Content -Path $Report
++      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\gowry\...1215-115746.txt:String) [Add-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.AddContentCommand
+Add-Content : The process cannot access the file
+'C:\Users\gowry\Desktop\PowerAI\qa-reports\SPRINT1-COMPLETE-QA-20261215-115746.txt' because it is being used by
+another process.
+At line:689 char:6
++ "@ | Add-Content -Path $Report
++      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\gowry\...1215-115746.txt:String) [Add-Content], IOException
+    + FullyQualifiedErrorId : GetContentWriterIOError,Microsoft.PowerShell.Commands.AddContentCommand
+
+Report: C:\Users\gowry\Desktop\PowerAI\qa-reports\SPRINT1-COMPLETE-QA-20261215-115746.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261215115746
+**********************

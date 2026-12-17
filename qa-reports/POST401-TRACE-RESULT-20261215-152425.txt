@@ -1,0 +1,58 @@
+﻿POWER VISION AI - POST 401 DIAGNOSTIC REPORT
+Date: 12/15/2026 15:27:16
+Branch: sprint-1-qa-testing
+Backend: C:\Users\gowry\Desktop\PowerAI\backend
+TRACE Log: C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-TRACE-20261215-152425.log
+
+===== API TEST RESULTS =====
+PASS | Backend project validation | C:\Users\gowry\Desktop\PowerAI\backend
+PASS | Port 8080 availability | Port available for diagnostic startup
+PASS | TRACE runner created | C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-TRACE-RUNNER-20261215-152425.cmd
+PASS | Backend process launched | PID 11068
+FAIL | Backend startup | Port 8080 did not start within 90 seconds
+PASS | Backend startup | Port 8080 listening
+FAIL | Authentication login | Unable to connect to the remote server
+WARN | GET Auth Me | HTTP 0 - Cannot send a content-body with this verb-type.
+WARN | GET Products | HTTP 0 - Cannot send a content-body with this verb-type.
+WARN | GET Suppliers | HTTP 0 - Cannot send a content-body with this verb-type.
+WARN | POST Products Empty JSON | HTTP 0 - Unable to connect to the remote server
+WARN | POST Suppliers Empty JSON | HTTP 0 - Unable to connect to the remote server
+WARN | OPTIONS Products CORS | HTTP 0 - Unable to connect to the remote server
+
+===== POST RESULT INTERPRETATION =====
+
+===== SECURITY TRACE MATCHES =====
+
+===== GIT STATUS =====
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-ACTUAL-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/BACKEND-SECURITY-SOURCE-REVIEW.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145740.txt
+?? qa-reports/POST-401-RECHECK-20261215-145314.txt
+?? qa-reports/POST-401-RESULT-20261215-145216.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POST401-DIAGNOSTIC-20261215-150112.txt
+?? qa-reports/POST401-TRACE-20261215-150353.log.err
+?? qa-reports/POST401-TRACE-RESULT-20261215-150353.txt
+?? qa-reports/POST401-TRACE-RUNNER-20261215-152425.cmd
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+
+HEAD: 629ed53
+Branch: sprint-1-qa-testing
+
+Backend process is intentionally left running.
+No source files were modified by this diagnostic script.
+No Git commit or push was performed.
+Credentials and JWT were not written to the report.

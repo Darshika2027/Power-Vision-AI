@@ -1,0 +1,449 @@
+POWER VISION AI - POST 401 SOURCE INSPECTION
+Generated: 12/15/2026 14:04:30
+
+=================================================
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+=================================================
+package PowerVisionAI.backend.security;
+
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+import PowerVisionAI.backend.service.JwtService;
+
+import io.jsonwebtoken.JwtException;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+
+    public JwtAuthenticationFilter(
+        JwtService jwtService,
+        UserRepository userRepository
+    ) {
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain filterChain
+) throws ServletException, IOException {
+
+    String authorizationHeader =
+            request.getHeader(HttpHeaders.AUTHORIZATION);
+
+    if (authorizationHeader == null
+            || !authorizationHeader.startsWith("Bearer ")) {
+        filterChain.doFilter(request, response);
+        return;
+    }
+
+[REDACTED - POSSIBLE SECRET]
+
+    try {
+        if (token.isBlank()) {
+            unauthorized(response);
+            return;
+        }
+
+        String username = jwtService.extractUsername(token);
+
+        if (username == null || username.isBlank()) {
+            unauthorized(response);
+            return;
+        }
+
+        User user = userRepository
+                .findByUsernameIgnoreCase(username)
+                .filter(User::isEnabled)
+                .orElse(null);
+
+        if (user == null ||
+                !jwtService.isTokenValid(token, user.getUsername())) {
+            unauthorized(response);
+            return;
+        }
+
+        if (SecurityContextHolder.getContext()
+                .getAuthentication() == null) {
+
+            UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                            user.getUsername(),
+                            null,
+                            List.of()
+                    );
+
+            SecurityContextHolder.getContext()
+                    .setAuthentication(authentication);
+        }
+
+    } catch (JwtException | IllegalArgumentException exception) {
+        unauthorized(response);
+        return;
+    }
+
+    filterChain.doFilter(request, response);
+}
+
+    private void unauthorized(HttpServletResponse response)
+        throws IOException {
+
+        SecurityContextHolder.clearContext();
+
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        response.getWriter().write(
+            "{\"message\":\"Invalid or expired bearer token.\"}"
+        );
+    }
+}
+
+=================================================
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\service\JwtService.java
+=================================================
+package PowerVisionAI.backend.service;
+
+import PowerVisionAI.backend.entity.User;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.time.Instant;
+import java.util.Date;
+
+@Service
+public class JwtService {
+
+    private final SecretKey signingKey;
+    private final long expirationMillis;
+
+    public JwtService(
+        @Value("${app.jwt.secret}") String base64Secret,
+        @Value("${app.jwt.expiration-ms:900000}") long expirationMillis
+    ) {
+        byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
+
+        if (keyBytes.length < 32) {
+            throw new IllegalArgumentException(
+                "JWT secret must contain at least 256 bits."
+            );
+        }
+
+        if (expirationMillis <= 0) {
+            throw new IllegalArgumentException(
+                "JWT expiration must be greater than zero."
+            );
+        }
+
+        this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+        this.expirationMillis = expirationMillis;
+    }
+
+    public String generateToken(User user) {
+
+        Instant issuedAt = Instant.now();
+        Instant expiresAt = issuedAt.plusMillis(expirationMillis);
+
+        return Jwts.builder()
+            .subject(user.getUsername())
+            .claim("userId", user.getId())
+            .claim("email", user.getEmail())
+            .issuedAt(Date.from(issuedAt))
+            .expiration(Date.from(expiresAt))
+            .signWith(signingKey)
+            .compact();
+    }
+
+    public String extractUsername(String token) {
+        return parseClaims(token).getSubject();
+    }
+
+    public boolean isTokenValid(String token, String expectedUsername) {
+
+        try {
+            Claims claims = parseClaims(token);
+
+            return claims.getSubject() != null
+                && claims.getSubject().equals(expectedUsername)
+                && claims.getExpiration() != null
+                && claims.getExpiration().after(new Date());
+
+        } catch (JwtException | IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
+    private Claims parseClaims(String token) {
+
+        return Jwts.parser()
+            .verifyWith(signingKey)
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
+    }
+
+    public long getExpirationSeconds() {
+        return expirationMillis / 1000;
+    }
+}
+
+=================================================
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+=================================================
+package PowerVisionAI.backend.config;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
+import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(
+        JwtAuthenticationFilter jwtAuthenticationFilter
+    ) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+        JwtAuthenticationFilter filter
+    ) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+            new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://127.0.0.1:4200"
+        ));
+
+        configuration.setAllowedMethods(List.of(
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of(
+            "Authorization",
+            "Content-Type",
+            "Accept"
+        ));
+
+        configuration.setAllowCredentials(false);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+        HttpSecurity http
+    ) throws Exception {
+
+        http
+            .cors(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable())
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                )
+            )
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/login",
+                    "/api/auth/register"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+                .requestMatchers("/api/products/**").authenticated()
+                .requestMatchers("/api/suppliers/**").authenticated()
+                .anyRequest().denyAll()
+            )
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
+
+=================================================
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\dto\ProductRequest.java
+=================================================
+package PowerVisionAI.backend.product.dto;
+
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+
+public record ProductRequest(
+
+    @NotBlank
+    @Size(max = 150)
+    String name,
+
+    @NotBlank
+    @Size(max = 60)
+    String sku,
+
+    @NotBlank
+    @Size(max = 80)
+    String category,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal cost,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal selling,
+
+    @NotNull
+    @Min(0)
+    Integer stock,
+
+    Boolean active,
+
+    @Size(max = 30)
+    String icon
+) {}
+
+=================================================
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierRequest.java
+=================================================
+package PowerVisionAI.backend.supplier.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public class SupplierRequest {
+
+    @NotBlank(message = "Supplier name is required")
+    @Size(max = 150)
+    private String name;
+
+    @NotBlank(message = "Location is required")
+    @Size(max = 100)
+    private String location;
+
+    @NotBlank(message = "Telephone is required")
+    @Size(max = 30)
+    private String telephone;
+
+    @Email(message = "Invalid email address")
+    @Size(max = 150)
+    private String email;
+
+    @Size(max = 500)
+    private String address;
+
+    @Min(value = 0, message = "Products cannot be negative")
+    private Integer products = 0;
+
+    @Pattern(regexp = "Active|Inactive",
+        message = "Status must be Active or Inactive")
+    private String status = "Active";
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+}

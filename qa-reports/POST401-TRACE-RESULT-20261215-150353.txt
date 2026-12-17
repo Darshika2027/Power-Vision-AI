@@ -1,0 +1,253 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261215150353
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 24676
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-TRACE-RESULT-20261215-150353.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== POWER VISION AI POST 401 TRACE =====" -ForegroundColor Cyan
+
+===== POWER VISION AI POST 401 TRACE =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS># 1. Identify current backend process
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Connections = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Pids = @($Connections | Select-Object -ExpandProperty OwningProcess -Unique)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if ($Pids.Count -eq 0) {
+    Write-Host "Backend is not running on port 8080." -ForegroundColor Red
+    Stop-Transcript
+    return
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Backend PID(s): $($Pids -join ', ')"
+Backend PID(s): 5256
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($ProcessId in $Pids) {
+    Get-CimInstance Win32_Process -Filter "ProcessId=$ProcessId" |
+        Select-Object ProcessId, Name, CommandLine
+}
+
+ProcessId Name     CommandLine
+--------- ----     -----------
+     5256 java.exe "C:\Program Files\Java\jdk-25\bin\java.exe" -XX:TieredStopAtLevel=1 -cp @C:\Users\gowry\Ap...
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`nIMPORTANT: Existing backend will be stopped and restarted with TRACE logging." -ForegroundColor Yellow
+
+IMPORTANT: Existing backend will be stopped and restarted with TRACE logging.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Confirm = Read-Host "Type YES to continue"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if ($Confirm -ne "YES") {
+    Write-Host "Cancelled. No changes made."
+    Stop-Transcript
+    return
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS># 2. Stop existing backend
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($ProcessId in $Pids) {
+    Stop-Process -Id $ProcessId -Force -ErrorAction SilentlyContinue
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Start-Sleep -Seconds 3
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS># 3. Start backend with security trace logging
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Arguments = @(
+    "/c",
+    "cd /d `"$Backend`" && .\mvnw.cmd spring-boot:run",
+    "--",
+    "--logging.level.org.springframework.security=TRACE",
+    "--logging.level.PowerVisionAI.backend.security=TRACE"
+)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Process = Start-Process `
+    -FilePath "cmd.exe" `
+    -ArgumentList $Arguments `
+    -RedirectStandardOutput $Log `
+    -RedirectStandardError "$Log.err" `
+    -PassThru `
+    -WindowStyle Hidden
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Backend startup process: $($Process.Id)"
+Backend startup process: 32432
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS># 4. Wait for backend
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Ready = $false
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>for ($i = 0; $i -lt 60; $i++) {
+    Start-Sleep -Seconds 2
+    try {
+        $null = Invoke-WebRequest `
+            -Uri "http://localhost:8080" `
+            -UseBasicParsing `
+            -TimeoutSec 2
+        $Ready = $true
+        break
+    } catch {
+        if ($_.Exception.Response) {
+            $Ready = $true
+            break
+        }
+    }
+}
+PS>TerminatingError(Invoke-WebRequest): "The operation has timed out."
+PS>TerminatingError(Invoke-WebRequest): "The operation has timed out."
+PS>TerminatingError(Invoke-WebRequest): "The operation has timed out."
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+]633;D;1]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (-not $Ready) {
+    Write-Host "Backend did not become ready. Check log." -ForegroundColor Red
+} else {
+    Write-Host "Backend is responding." -ForegroundColor Green
+}
+Backend did not become ready. Check log.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS># 5. Login and reproduce POST issue
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Email = Read-Host "Enter login email/username"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$SecurePassword = Read-Host "Enter password" -AsSecureString
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$BSTR = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($SecurePassword)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>try {
+    $Password = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($BSTR)
+
+    $Body = @{
+        username = $Email
+        password = $Password
+    } | ConvertTo-Json
+
+    $Login = Invoke-RestMethod `
+        -Uri "http://localhost:8080/api/auth/login" `
+        -Method POST `
+        -ContentType "application/json" `
+        -Body $Body
+
+    $Token = $Login.token
+    if (-not $Token) { $Token = $Login.accessToken }
+
+    if (-not $Token) {
+        Write-Host "Login succeeded but token field was not recognized." -ForegroundColor Red
+    } else {
+        $Headers = @{ Authorization = "Bearer $Token" }
+
+        foreach ($Path in @("/api/auth/me", "/api/products", "/api/suppliers")) {
+            try {
+                $R = Invoke-WebRequest -Uri "http://localhost:8080$Path" `
+                    -Headers $Headers -Method GET -UseBasicParsing
+                Write-Host "GET $Path : $([int]$R.StatusCode)"
+            } catch {
+                Write-Host "GET $Path : $($_.Exception.Response.StatusCode.value__)"
+            }
+        }
+
+        foreach ($Path in @("/api/products", "/api/suppliers")) {
+            try {
+                $R = Invoke-WebRequest -Uri "http://localhost:8080$Path" `
+                    -Headers $Headers -Method POST `
+                    -ContentType "application/json" -Body "{}" -UseBasicParsing
+                Write-Host "POST $Path : $([int]$R.StatusCode)"
+            } catch {
+                Write-Host "POST $Path : $($_.Exception.Response.StatusCode.value__)"
+            }
+        }
+    }
+} catch {
+    Write-Host "API test error: $($_.Exception.Message)" -ForegroundColor Red
+} finally {
+    if ($BSTR -ne [IntPtr]::Zero) {
+        [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($BSTR)
+    }
+    $Password = $null
+    $Token = $null
+    $Headers = $null
+}
+PS>TerminatingError(Invoke-RestMethod): "Unable to connect to the remote server"
+API test error: Unable to connect to the remote server
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Start-Sleep -Seconds 3
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n===== SECURITY TRACE MATCHES =====" -ForegroundColor Cyan
+
+===== SECURITY TRACE MATCHES =====
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (Test-Path $Log) {
+    Select-String -Path $Log -Pattern `
+        "JWT CHECK|JWT AUTHENTICATED|JWT USER REJECTED|JWT PROCESSING FAILED|POST|Access Denied|Denied|Forbidden|Unauthorized" |
+        Select-Object -Last 100
+}
+
+qa-reports\POST401-TRACE-20261215-150353.log:14:[ERROR] Unknown lifecycle phase
+"--logging.level.org.springframework.security=TRACE". You must specify a valid lifecycle phase or a goal in the
+format <plugin-prefix>:<goal> or <plugin-group-id>:<plugin-artifact-id>[:<plugin-version>]:<goal>. Available
+lifecycle phases are: pre-clean, clean, post-clean, validate, initialize, generate-sources, process-sources,
+generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources,
+generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package,
+package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy, pre-site,
+site, post-site, site-deploy. -> [Help 1]
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`nRESULT REPORT: $Report"
+
+RESULT REPORT: C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-TRACE-RESULT-20261215-150353.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "BACKEND LOG: $Log"
+BACKEND LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-TRACE-20261215-150353.log
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "ERROR LOG: $Log.err"
+ERROR LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-TRACE-20261215-150353.log.err
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No Java source files were modified."
+No Java source files were modified.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No Git commit or push was performed."
+No Git commit or push was performed.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261215150508
+**********************

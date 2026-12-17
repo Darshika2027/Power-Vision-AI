@@ -1,0 +1,245 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261215145607
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 24676
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>try {
+    Write-Host "`n===== POWER VISION AI POST 401 DIAGNOSTIC =====" -ForegroundColor Cyan
+
+    Set-Location $Backend
+
+    Write-Host "`n[1] MAVEN BACKEND TESTS" -ForegroundColor Yellow
+    & .\mvnw.cmd clean test
+    $MavenExit = $LASTEXITCODE
+    Write-Host "MAVEN EXIT CODE: $MavenExit"
+
+    Write-Host "`n[2] BACKEND SOURCE CHECK" -ForegroundColor Yellow
+
+    $SourceFiles = @(
+        "src/main/java/PowerVisionAI/backend/config/SecurityConfig.java",
+        "src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java",
+        "src/main/java/PowerVisionAI/backend/service/JwtService.java"
+    )
+
+    foreach ($File in $SourceFiles) {
+        if (Test-Path $File) {
+            Write-Host "`n--- $File ---"
+            Select-String -Path $File `
+                -Pattern "requestMatchers|hasRole|hasAuthority|permitAll|authenticated|csrf|Bearer |SecurityContext|setAuthentication|doFilterInternal|shouldNotFilter|POST" `
+                -Context 1,2
+        }
+        else {
+            Write-Host "SOURCE FILE NOT FOUND: $File" -ForegroundColor Red
+        }
+    }
+
+    Write-Host "`n[3] API AUTHENTICATION AND POST TESTS" -ForegroundColor Yellow
+
+    if ([string]::IsNullOrWhiteSpace($Token)) {
+        Write-Host "JWT TOKEN NOT FOUND IN THIS POWERSHELL SESSION." -ForegroundColor Red
+        Write-Host "API tests skipped. Do not paste your token into the report."
+    }
+    else {
+        $Client = [System.Net.Http.HttpClient]::new()
+        $Client.BaseAddress = [uri]"http://localhost:8080"
+        $Client.DefaultRequestHeaders.Authorization =
+            [System.Net.Http.Headers.AuthenticationHeaderValue]::new("Bearer", $Token)
+
+        $Checks = @(
+            @{ Name = "GET Auth Me"; Method = "GET"; Path = "/api/auth/me"; Body = $null },
+            @{ Name = "GET Products"; Method = "GET"; Path = "/api/products"; Body = $null },
+            @{ Name = "GET Suppliers"; Method = "GET"; Path = "/api/suppliers"; Body = $null },
+            @{ Name = "POST Products"; Method = "POST"; Path = "/api/products"; Body = "{}" },
+            @{ Name = "POST Suppliers"; Method = "POST"; Path = "/api/suppliers"; Body = "{}" }
+        )
+
+        foreach ($Check in $Checks) {
+            $Request = [System.Net.Http.HttpRequestMessage]::new(
+                [System.Net.Http.HttpMethod]::new($Check.Method),
+                $Check.Path
+            )
+
+            if ($null -ne $Check.Body) {
+                $Request.Content = [System.Net.Http.StringContent]::new(
+                    $Check.Body,
+                    [System.Text.Encoding]::UTF8,
+                    "application/json"
+                )
+            }
+
+            try {
+                $Response = $Client.SendAsync($Request).GetAwaiter().GetResult()
+                $BodyText = $Response.Content.ReadAsStringAsync().GetAwaiter().GetResult()
+                $Status = [int]$Response.StatusCode
+
+                Write-Host "$($Check.Name) : HTTP $Status"
+                if ($BodyText) { Write-Host $BodyText }
+            }
+            catch {
+                Write-Host "$($Check.Name) : REQUEST ERROR - $($_.Exception.Message)" -ForegroundColor Red
+            }
+            finally {
+                $Request.Dispose()
+            }
+        }
+
+        $Client.Dispose()
+    }
+
+    Write-Host "`n[4] GIT STATUS" -ForegroundColor Yellow
+    git status --short
+
+    Write-Host "`n===== DIAGNOSTIC COMPLETED =====" -ForegroundColor Green
+    Write-Host "MAVEN EXIT CODE: $MavenExit"
+    Write-Host "REPORT: $Report"
+}
+finally {
+    Stop-Transcript
+}
+
+===== POWER VISION AI POST 401 DIAGNOSTIC =====
+
+[1] MAVEN BACKEND TESTS
+
+MAVEN EXIT CODE: 0
+
+[2] BACKEND SOURCE CHECK
+
+--- src/main/java/PowerVisionAI/backend/config/SecurityConfig.java ---
+
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:59:            "GET",
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:60:            "POST",
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:61:            "PUT",
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:62:            "PATCH",
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:90:            .cors(Customizer.withDefaults())
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:91:            .csrf(csrf -> csrf.disable())
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:92:            .formLogin(form ->
+form.disable())
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:93:            .httpBasic(basic ->
+basic.disable())
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:104:            .authorizeHttpRequests(auth ->
+auth
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:105:
+.requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:106:                .requestMatchers(
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:107:                    HttpMethod.POST,
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:108:                    "/api/auth/login",
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:109:                    "/api/auth/register"
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:110:                ).permitAll()
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:111:                .requestMatchers(
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:112:                    HttpMethod.GET,
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:113:                    "/api/auth/me"
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:114:                ).authenticated()
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:115:
+.requestMatchers("/api/products/**").authenticated()
+> src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:116:
+.requestMatchers("/api/suppliers/**").authenticated()
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:117:                .anyRequest().denyAll()
+  src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:118:            )
+
+--- src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java ---
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:20:import
+org.springframework.security.core.Authentication;
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:21:import
+org.springframework.security.core.context.SecurityContextHolder;
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:22:import
+org.springframework.stereotype.Component;
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:23:import
+org.springframework.web.filter.OncePerRequestFilter;
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:45:    @Override
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:46:    protected void
+doFilterInternal(
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:47:            HttpServletRequest
+request,
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:48:            HttpServletResponse
+response,
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:65:        if (authorizationHeader
+== null
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:66:                ||
+!authorizationHeader.startsWith("Bearer ")) {
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:67:
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:68:            log.warn(
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:69:                    "JWT SKIPPED
+| Method={} | URI={} | Reason=Missing bearer header",
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:70:                    method,
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:71:                    uri
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:134:
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:135:            if
+(SecurityContextHolder.getContext()
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:136:
+.getAuthentication() == null) {
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:137:
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:144:
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:145:
+SecurityContextHolder.getContext()
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:146:
+.setAuthentication(authentication);
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:147:            }
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:148:
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:149:            Authentication
+authentication =
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:150:
+SecurityContextHolder.getContext().getAuthentication();
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:151:
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:152:            log.info(
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:153:                    "JWT
+AUTHENTICATED | Method={} | URI={} | Authenticated={} | Authorities={}",
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:154:                    method,
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:155:                    uri,
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:156:
+authentication != null && authentication.isAuthenticated(),
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:157:
+authentication != null
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:158:                            ?
+authentication.getAuthorities().size()
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:180:
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:181:
+SecurityContextHolder.clearContext();
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:182:
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:183:
+response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:187:
+response.getWriter().write(
+> src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:188:
+"{\"message\":\"Invalid or expired bearer token.\"}"
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:189:        );
+  src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java:190:    }
+
+--- src/main/java/PowerVisionAI/backend/service/JwtService.java ---
+
+[3] API AUTHENTICATION AND POST TESTS
+GET Auth Me : HTTP 200
+{"username":"Darshika Rathnadivakara"}
+GET Products : HTTP 200
+[]
+GET Suppliers : HTTP 200
+[{"address":"Colombo, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test1@example.com","id":4,"location":"Colombo","name":"Test Electrical Supplier","products":25,"status":"Active","telephone":"0771234567","updatedAt":"2026-12-12T10:45:34.674948"},{"address":"Kandy, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test2@example.com","id":5,"location":"Kandy","name":"Test Power Tools Supplier","products":40,"status":"Active","telephone":"0712345678","updatedAt":"2026-12-12T10:45:34.674948"},{"address":"Matale, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test3@example.com","id":6,"location":"Matale","name":"Test Wiring Supplier","products":15,"status":"Inactive","telephone":"0761234567","updatedAt":"2026-12-12T10:45:34.674948"}]
+POST Products : HTTP 401
+POST Suppliers : HTTP 401
+
+[4] GIT STATUS
+
+
+===== DIAGNOSTIC COMPLETED =====
+MAVEN EXIT CODE: 0
+REPORT: C:\Users\gowry\Desktop\PowerAI\qa-reports\POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261215145711
+**********************

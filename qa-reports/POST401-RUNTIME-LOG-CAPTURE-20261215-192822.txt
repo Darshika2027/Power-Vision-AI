@@ -1,0 +1,8 @@
+﻿=================================================
+POWER VISION AI - POST 401 RUNTIME LOG CAPTURE
+Date: 12/15/2026 19:28:22
+=================================================
+
+[1] BACKEND STATUS
+
+ERROR: Backend is not listening on port 8080. Start backend first.

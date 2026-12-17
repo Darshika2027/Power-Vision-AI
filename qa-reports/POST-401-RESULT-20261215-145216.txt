@@ -1,0 +1,27 @@
+POWER VISION AI - POST 401 VERIFICATION
+Generated: 12/15/2026 14:52:17
+Login: HTTP 200; JWT token received.
+
+TEST: GET Products with JWT
+STATUS: 0
+RESPONSE: Cannot send a content-body with this verb-type.
+
+TEST: GET Suppliers with JWT
+STATUS: 0
+RESPONSE: Cannot send a content-body with this verb-type.
+
+TEST: POST Products with JWT and empty JSON
+STATUS: 401
+RESPONSE: 
+
+TEST: POST Suppliers with JWT and empty JSON
+STATUS: 401
+RESPONSE: 
+
+TEST: POST Products without JWT
+STATUS: 401
+RESPONSE: 
+
+TEST: POST Suppliers without JWT
+STATUS: 401
+RESPONSE: 

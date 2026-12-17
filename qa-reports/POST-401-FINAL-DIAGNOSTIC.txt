@@ -1,0 +1,41 @@
+﻿
+
+Test     : GET Auth Me
+Actual   : 200
+Expected : 200
+Result   : PASS
+Response : {"username":"Darshika Rathnadivakara"}
+
+Test     : GET Products
+Actual   : 200
+Expected : 200
+Result   : PASS
+Response : []
+
+Test     : GET Suppliers
+Actual   : 200
+Expected : 200
+Result   : PASS
+Response : [{"address":"Colombo, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test1@example.com"
+           ,"id":4,"location":"Colombo","name":"Test Electrical Supplier","products":25,"status":"Active","telep
+           hone":"0771234567","updatedAt":"2026-12-12T10:45:34.674948"},{"address":"Kandy, Sri Lanka","createdAt
+           ":"2026-12-12T10:45:34.674948","email":"test2@example.com","id":5,"location":"Kandy","name":"Test 
+           Power Tools Supplier","products":40,"status":"Active","telephone":"0712345678","updatedAt":"2026-12-1
+           2T10:45:34.674948"},{"address":"Matale, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"
+           test3@example.com","id":6,"location":"Matale","name":"Test Wiring Supplier","products":15,"status":"I
+           nactive","telephone":"0761234567","updatedAt":"2026-12-12T10:45:34.674948"}]
+
+Test     : EMPTY POST Products
+Actual   : 401
+Expected : 400
+Result   : FAIL
+Response : 
+
+Test     : EMPTY POST Suppliers
+Actual   : 401
+Expected : 400
+Result   : FAIL
+Response : 
+
+
+

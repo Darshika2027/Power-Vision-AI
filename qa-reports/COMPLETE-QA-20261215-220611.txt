@@ -1,0 +1,90 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261215220611
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 11700
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+============================================
+ POWER VISION AI - COMPLETE QA EXECUTION
+============================================
+Project: C:\Users\gowry\Desktop\PowerAI
+Report : C:\Users\gowry\Desktop\PowerAI\qa-reports\COMPLETE-QA-20261215-220611.txt
+
+[1/9] PROJECT STRUCTURE
+[PASS] Project folders : Backend and frontend found
+
+[2/9] BACKEND MAVEN TESTS
+
+[PASS] Maven tests : Maven test lifecycle successful
+
+[3/9] BACKEND SOURCE INSPECTION
+[PASS] Backend source files : All required files found
+
+[4/9] BACKEND API TESTS
+[FAIL] Backend port 8080 : Backend is not running
+[SKIP] Backend API tests : Start backend first
+
+[5/9] POSTGRESQL CHECK
+[PASS] PostgreSQL service : PostgreSQL 18 running
+[PASS] PostgreSQL CLI : psql.exe found
+
+[6/9] ANGULAR PRODUCTION BUILD
+
+[PASS] Angular build : Production build successful
+
+[7/9] FRONTEND SERVER CHECK
+[WARN] Frontend port 4200 : Frontend is not running
+
+[8/9] E2E TEST CONFIGURATION
+[WARN] E2E configuration : No test:e2e script configured
+[PASS] Automation files : 202 matching files found; execution not confirmed
+
+[9/9] GIT SAFETY CHECK
+[PASS] Git repository : Repository detected
+
+===== GIT STATUS =====
+
+
+============================================
+ FINAL QA SUMMARY
+============================================
+
+Test                 Status Details
+----                 ------ -------
+Project folders      PASS   Backend and frontend found
+Maven tests          PASS   Maven test lifecycle successful
+Backend source files PASS   All required files found
+Backend port 8080    FAIL   Backend is not running
+Backend API tests    SKIP   Start backend first
+PostgreSQL service   PASS   PostgreSQL 18 running
+PostgreSQL CLI       PASS   psql.exe found
+Angular build        PASS   Production build successful
+Frontend port 4200   WARN   Frontend is not running
+E2E configuration    WARN   No test:e2e script configured
+Automation files     PASS   202 matching files found; execution not confirmed
+Git repository       PASS   Repository detected
+
+
+PASS : 8
+FAIL : 1
+WARN : 2
+SKIP : 1
+
+Report: C:\Users\gowry\Desktop\PowerAI\qa-reports\COMPLETE-QA-20261215-220611.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261215220729
+**********************

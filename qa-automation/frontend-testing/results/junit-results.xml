@@ -1,0 +1,34 @@
+<testsuites id="" name="" tests="15" failures="0" skipped="0" errors="0" time="18.248574">
+<testsuite name="frontend.spec.js" timestamp="2026-12-17T16:06:22.611Z" hostname="chromium" tests="15" failures="0" skipped="0" time="16.11" errors="0">
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-001: Angular application loads" classname="frontend.spec.js" time="2.441">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-002: Login page loads" classname="frontend.spec.js" time="1.118">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-003: Login form has identifier and password fields" classname="frontend.spec.js" time="1.119">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-004: Products route responds" classname="frontend.spec.js" time="1.072">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-005: Product Catalogue UI is visible" classname="frontend.spec.js" time="1.036">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-006: Product search input is available" classname="frontend.spec.js" time="0.935">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-007: Product filters are available" classname="frontend.spec.js" time="0.777">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-008: Product page has no horizontal overflow on desktop" classname="frontend.spec.js" time="0.682">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-009: Supplier route responds" classname="frontend.spec.js" time="0.728">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-010: Supplier Management UI is visible" classname="frontend.spec.js" time="0.7">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-011: Product page works on tablet viewport" classname="frontend.spec.js" time="0.684">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-012: Product page works on mobile viewport" classname="frontend.spec.js" time="0.565">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-013: Supplier page works on mobile viewport" classname="frontend.spec.js" time="0.601">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-014: No uncaught JavaScript errors on login page" classname="frontend.spec.js" time="1.857">
+</testcase>
+<testcase name="POWER VISION AI - FRONTEND TESTS › TC-FE-015: Product page has no uncaught JavaScript errors" classname="frontend.spec.js" time="1.795">
+</testcase>
+</testsuite>
+</testsuites>

@@ -1,0 +1,38 @@
+﻿============================================================
+POWER VISION AI - JWT DIAGNOSTIC REPORT
+============================================================
+
+Date       : 12/15/2026 13:52:52
+Branch     : sprint-1-qa-testing
+
+Total      : 11
+Passed     : 11
+Failed     : 0
+
+RESULTS
+------------------------------------------------------------
+
+Test                   Status Details                       
+----                   ------ -------                       
+Git branch             PASSED sprint-1-qa-testing           
+Backend availability   PASSED localhost:8080                
+Login API              PASSED HTTP 200; accessToken received
+JWT subject            PASSED Subject exists                
+JWT expiration         PASSED Token is not expired          
+Authorization header   PASSED Bearer header constructed     
+GET auth/me            PASSED HTTP 200                      
+GET products           PASSED HTTP 200                      
+GET suppliers          PASSED HTTP 200                      
+Missing token security PASSED HTTP 401                      
+Invalid token security PASSED HTTP 401                      
+
+
+
+
+JWT SUBJECT PRESENT : True
+JWT EXPIRATION      : 12/15/2026 08:37:46 +00:00
+
+IMPORTANT:
+The JWT itself and the login password are not included.
+
+============================================================

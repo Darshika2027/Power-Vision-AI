@@ -1,0 +1,3288 @@
+﻿POWER VISION AI - COMPLETE BACKEND SOURCE COLLECTION
+
+
+==================================================
+PROJECT INFORMATION
+==================================================
+Project: Power Vision AI
+Root: C:\Users\gowry\Desktop\PowerAI
+Date: 12/15/2026 14:31:17
+Computer: RATHNADIVAKARA
+
+
+==================================================
+GIT BRANCH
+==================================================
+sprint-1-qa-testing
+
+
+
+==================================================
+GIT STATUS
+==================================================
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+
+
+
+==================================================
+GIT DIFF SUMMARY
+==================================================
+ .../backend/security/JwtAuthenticationFilter.java  | 187 +++++++++++++++------
+ 1 file changed, 132 insertions(+), 55 deletions(-)
+
+
+
+==================================================
+BACKEND FILE STRUCTURE
+==================================================
+backend\.env.example
+backend\.gitattributes
+backend\.gitignore
+backend\mvnw
+backend\mvnw.cmd
+backend\pom.xml
+backend\.mvn\wrapper\maven-wrapper.properties
+backend\src\main\java\PowerVisionAI\backend\BackendApplication.java
+backend\src\main\java\PowerVisionAI\backend\config\PasswordConfig.java
+backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java.backup-20261212-084712
+backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java.before-patch-cors-20261212-093008.bak
+backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginRequest.java
+backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginResponse.java
+backend\src\main\java\PowerVisionAI\backend\dto\auth\RegistrationRequest.java
+backend\src\main\java\PowerVisionAI\backend\dto\auth\RegistrationResponse.java
+backend\src\main\java\PowerVisionAI\backend\entity\User.java
+backend\src\main\java\PowerVisionAI\backend\product\controller\ProductController.java
+backend\src\main\java\PowerVisionAI\backend\product\dto\ProductRequest.java
+backend\src\main\java\PowerVisionAI\backend\product\dto\ProductResponse.java
+backend\src\main\java\PowerVisionAI\backend\product\entity\Product.java
+backend\src\main\java\PowerVisionAI\backend\product\entity\Product.java.backup-20261211-200037
+backend\src\main\java\PowerVisionAI\backend\product\repository\ProductRepository.java
+backend\src\main\java\PowerVisionAI\backend\product\service\ProductService.java
+backend\src\main\java\PowerVisionAI\backend\repository\UserRepository.java
+backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java.backup-POST401
+backend\src\main\java\PowerVisionAI\backend\service\JwtService.java
+backend\src\main\java\PowerVisionAI\backend\service\UserLoginService.java
+backend\src\main\java\PowerVisionAI\backend\service\UserRegistrationService.java
+backend\src\main\java\PowerVisionAI\backend\supplier\controller\SupplierController.java
+backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierRequest.java
+backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierResponse.java
+backend\src\main\java\PowerVisionAI\backend\supplier\entity\Supplier.java
+backend\src\main\java\PowerVisionAI\backend\supplier\repository\SupplierRepository.java
+backend\src\main\java\PowerVisionAI\backend\supplier\service\SupplierService.java
+backend\src\main\resources\application.properties
+backend\src\main\resources\application.properties.backup-20261201-230002
+backend\src\main\resources\application.properties.backup-20261201-230014
+backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java
+backend\src\test\java\PowerVisionAI\backend\BackendApplicationTests.java
+backend\src\test\java\PowerVisionAI\backend\RegistrationControllerIntegrationTests.java
+backend\src\test\java\PowerVisionAI\backend\service\UserLoginServiceUnitTests.java
+backend\src\test\java\PowerVisionAI\backend\service\UserRegistrationServiceUnitTests.java
+backend\src\test\resources\application-test.properties
+
+
+==================================================
+MAIN JAVA SOURCE FILES
+==================================================
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\BackendApplication.java
+--------------------------------------------------
+package PowerVisionAI.backend;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class BackendApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(BackendApplication.class, args);
+	}
+
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\config\PasswordConfig.java
+--------------------------------------------------
+package PowerVisionAI.backend.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class PasswordConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12);
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+--------------------------------------------------
+package PowerVisionAI.backend.config;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
+import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(
+        JwtAuthenticationFilter jwtAuthenticationFilter
+    ) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+        JwtAuthenticationFilter filter
+    ) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+            new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://127.0.0.1:4200"
+        ));
+
+        configuration.setAllowedMethods(List.of(
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE",
+            "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of(
+            "Authorization",
+            "Content-Type",
+            "Accept"
+        ));
+
+        configuration.setAllowCredentials(false);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+        HttpSecurity http
+    ) throws Exception {
+
+        http
+            .cors(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable())
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                )
+            )
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/login",
+                    "/api/auth/register"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+                .requestMatchers("/api/products/**").authenticated()
+                .requestMatchers("/api/suppliers/**").authenticated()
+                .anyRequest().denyAll()
+            )
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+--------------------------------------------------
+package PowerVisionAI.backend.controller;
+
+import PowerVisionAI.backend.dto.auth.LoginRequest;
+import PowerVisionAI.backend.dto.auth.LoginResponse;
+import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+import PowerVisionAI.backend.service.UserLoginService;
+import PowerVisionAI.backend.service.UserRegistrationService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final UserLoginService userLoginService;
+    private final UserRegistrationService userRegistrationService;
+
+    public AuthController(
+        UserLoginService userLoginService,
+        UserRegistrationService userRegistrationService
+    ) {
+        this.userLoginService = userLoginService;
+        this.userRegistrationService = userRegistrationService;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(
+        @Valid @RequestBody RegistrationRequest request
+    ) {
+        try {
+            RegistrationResponse response =
+                userRegistrationService.register(request);
+
+            return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(Map.of("message", exception.getMessage()));
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(
+        @Valid @RequestBody LoginRequest request
+    ) {
+        try {
+            LoginResponse response = userLoginService.login(
+                request.username(),
+                request.password()
+            );
+
+            return ResponseEntity.ok(response);
+
+        } catch (BadCredentialsException exception) {
+            return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of(
+                    "message",
+                    "Invalid username/email or password."
+                ));
+        }
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+--------------------------------------------------
+package PowerVisionAI.backend.controller;
+
+import org.springframework.security.core.Authentication;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthenticatedUserController {
+
+    @GetMapping("/me")
+    public Map<String, String> getCurrentUser(
+        Authentication authentication
+    ) {
+        return Map.of(
+            "username",
+            authentication.getName()
+        );
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginRequest.java
+--------------------------------------------------
+package PowerVisionAI.backend.dto.auth;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+
+    @NotBlank(message = "Username or email is required.")
+    String username,
+
+    @NotBlank(message = "Password is required.")
+    String password
+
+) {
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginResponse.java
+--------------------------------------------------
+package PowerVisionAI.backend.dto.auth;
+
+public record LoginResponse(
+    Long id,
+    String fullName,
+    String username,
+    String email,
+    String accessToken,
+    String tokenType,
+    long expiresInSeconds
+) {
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\dto\auth\RegistrationRequest.java
+--------------------------------------------------
+package PowerVisionAI.backend.dto.auth;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record RegistrationRequest(
+
+    @NotBlank(message = "Full name is required")
+    @Size(max = 120, message = "Full name must not exceed 120 characters")
+    String fullName,
+
+    @NotBlank(message = "Username is required")
+    @Size(min = 3, max = 50, message = "Username must be between 3 and 50 characters")
+    String username,
+
+    @NotBlank(message = "Email is required")
+    @Email(message = "Please provide a valid email address")
+    @Size(max = 150, message = "Email must not exceed 150 characters")
+    String email,
+
+    @NotBlank(message = "Password is required")
+    @Size(min = 6, max = 72, message = "Password must be between 6 and 72 characters")
+    String password
+
+) {}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\dto\auth\RegistrationResponse.java
+--------------------------------------------------
+package PowerVisionAI.backend.dto.auth;
+
+public record RegistrationResponse(
+    Long id,
+    String fullName,
+    String username,
+    String email,
+    boolean enabled
+) {}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\entity\User.java
+--------------------------------------------------
+package PowerVisionAI.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(
+    name = "users",
+    uniqueConstraints = {
+        @UniqueConstraint(name = "uk_users_username", columnNames = "username"),
+        @UniqueConstraint(name = "uk_users_email", columnNames = "email")
+    }
+)
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "full_name", nullable = false, length = 120)
+    private String fullName;
+
+    @Column(nullable = false, length = 50)
+    private String username;
+
+    @Column(nullable = false, length = 150)
+    private String email;
+
+    @Column(name = "password_hash", nullable = false, length = 255)
+    private String passwordHash;
+
+    @Column(nullable = false)
+    private boolean enabled = true;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    protected User() {
+    }
+
+    public User(String fullName, String username, String email, String passwordHash) {
+        this.fullName = fullName;
+        this.username = username;
+        this.email = email;
+        this.passwordHash = passwordHash;
+        this.enabled = true;
+    }
+
+    @PrePersist
+    protected void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        this.createdAt = now;
+        this.updatedAt = now;
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        this.updatedAt = LocalDateTime.now();
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
+    }
+
+    public boolean isEnabled() {
+        return enabled;
+    }
+
+    public void setEnabled(boolean enabled) {
+        this.enabled = enabled;
+    }
+
+    public LocalDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public LocalDateTime getUpdatedAt() {
+        return updatedAt;
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\product\controller\ProductController.java
+--------------------------------------------------
+package PowerVisionAI.backend.product.controller;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.service.ProductService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<ProductResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String category,
+        @RequestParam(required = false) Boolean active
+    ) {
+        return service.getAll(search, category, active);
+    }
+
+    @GetMapping("/{id}")
+    public ProductResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponse create(
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\product\dto\ProductRequest.java
+--------------------------------------------------
+package PowerVisionAI.backend.product.dto;
+
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+
+public record ProductRequest(
+
+    @NotBlank
+    @Size(max = 150)
+    String name,
+
+    @NotBlank
+    @Size(max = 60)
+    String sku,
+
+    @NotBlank
+    @Size(max = 80)
+    String category,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal cost,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal selling,
+
+    @NotNull
+    @Min(0)
+    Integer stock,
+
+    Boolean active,
+
+    @Size(max = 30)
+    String icon
+) {}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\product\dto\ProductResponse.java
+--------------------------------------------------
+package PowerVisionAI.backend.product.dto;
+
+import PowerVisionAI.backend.product.entity.Product;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+public record ProductResponse(
+    Long id,
+    String name,
+    String sku,
+    String category,
+    BigDecimal cost,
+    BigDecimal selling,
+    Integer stock,
+    boolean active,
+    String icon,
+    LocalDateTime createdAt,
+    LocalDateTime updatedAt
+) {
+    public static ProductResponse from(Product p) {
+        return new ProductResponse(
+            p.getId(),
+            p.getName(),
+            p.getSku(),
+            p.getCategory(),
+            p.getCost(),
+            p.getSelling(),
+            p.getStock(),
+            p.isActive(),
+            p.getIcon(),
+            p.getCreatedAt(),
+            p.getUpdatedAt()
+        );
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\product\entity\Product.java
+--------------------------------------------------
+package PowerVisionAI.backend.product.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(
+    name = "products",
+    uniqueConstraints = @UniqueConstraint(
+        name = "uk_products_sku",
+        columnNames = "sku"
+    )
+)
+public class Product {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(nullable = false, length = 60)
+    private String sku;
+
+    @Column(nullable = false, length = 80)
+    private String category;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal cost;
+
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal selling;
+
+    @Column(nullable = false)
+    private Integer stock;
+
+    @Column(nullable = false)
+    private boolean active = true;
+
+    @Column(length = 30)
+    private String icon;
+
+    @Column(name = "created_at", nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", nullable = false)
+    private LocalDateTime updatedAt;
+
+    public Product() {}
+
+    @PrePersist
+    void onCreate() {
+        LocalDateTime now = LocalDateTime.now();
+        createdAt = now;
+        updatedAt = now;
+    }
+
+    @PreUpdate
+    void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getSku() { return sku; }
+    public String getCategory() { return category; }
+    public BigDecimal getCost() { return cost; }
+    public BigDecimal getSelling() { return selling; }
+    public Integer getStock() { return stock; }
+    public boolean isActive() { return active; }
+    public String getIcon() { return icon; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+
+    public void setName(String name) { this.name = name; }
+    public void setSku(String sku) { this.sku = sku; }
+    public void setCategory(String category) { this.category = category; }
+    public void setCost(BigDecimal cost) { this.cost = cost; }
+    public void setSelling(BigDecimal selling) { this.selling = selling; }
+    public void setStock(Integer stock) { this.stock = stock; }
+    public void setActive(boolean active) { this.active = active; }
+    public void setIcon(String icon) { this.icon = icon; }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\product\repository\ProductRepository.java
+--------------------------------------------------
+package PowerVisionAI.backend.product.repository;
+
+import PowerVisionAI.backend.product.entity.Product;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+
+import java.util.List;
+
+public interface ProductRepository extends JpaRepository<Product, Long> {
+
+    boolean existsBySkuIgnoreCase(String sku);
+
+    boolean existsBySkuIgnoreCaseAndIdNot(String sku, Long id);
+
+    @Query("""
+        SELECT p FROM Product p
+        WHERE
+        (
+            LOWER(p.name) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(p.sku) LIKE LOWER(CONCAT('%', :search, '%')) OR
+            LOWER(p.category) LIKE LOWER(CONCAT('%', :search, '%')))
+        AND (:category IS NULL OR p.category = :category)
+        AND (:active IS NULL OR p.active = :active)
+        ORDER BY p.id DESC
+    """)
+    List<Product> searchProducts(
+        @Param("search") String search,
+        @Param("category") String category,
+        @Param("active") Boolean active
+    );
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\product\service\ProductService.java
+--------------------------------------------------
+package PowerVisionAI.backend.product.service;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.entity.Product;
+import PowerVisionAI.backend.product.repository.ProductRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+@Transactional
+public class ProductService {
+
+    private final ProductRepository repository;
+
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getAll(
+        String search,
+        String category,
+        Boolean active
+    ) {
+        String cleanSearch =
+            search == null || search.isBlank() ? "" : search.trim();
+
+        String cleanCategory =
+            category == null || category.isBlank()
+                || category.equalsIgnoreCase("All Categories")
+                ? null : category.trim();
+
+        return repository.searchProducts(
+            cleanSearch,
+            cleanCategory,
+            active
+        ).stream().map(ProductResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ProductResponse getById(Long id) {
+        return ProductResponse.from(findProduct(id));
+    }
+
+    public ProductResponse create(ProductRequest request) {
+        validateSku(request.sku(), null);
+
+        Product product = new Product();
+        apply(product, request);
+
+        return ProductResponse.from(repository.save(product));
+    }
+
+    public ProductResponse update(Long id, ProductRequest request) {
+        Product product = findProduct(id);
+        validateSku(request.sku(), id);
+        apply(product, request);
+
+        return ProductResponse.from(repository.save(product));
+    }
+
+    public void delete(Long id) {
+        Product product = findProduct(id);
+        repository.delete(product);
+    }
+
+    private Product findProduct(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Product not found."
+            ));
+    }
+
+    private void validateSku(String sku, Long id) {
+        boolean exists = id == null
+            ? repository.existsBySkuIgnoreCase(sku)
+            : repository.existsBySkuIgnoreCaseAndIdNot(sku, id);
+
+        if (exists) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "A product with this SKU already exists."
+            );
+        }
+    }
+
+    private void apply(Product product, ProductRequest request) {
+        product.setName(request.name().trim());
+        product.setSku(request.sku().trim());
+        product.setCategory(request.category().trim());
+        product.setCost(request.cost());
+        product.setSelling(request.selling());
+        product.setStock(request.stock());
+        product.setActive(request.active() == null || request.active());
+        product.setIcon(request.icon());
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\repository\UserRepository.java
+--------------------------------------------------
+package PowerVisionAI.backend.repository;
+
+import PowerVisionAI.backend.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Optional;
+
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    Optional<User> findByUsernameIgnoreCase(String username);
+
+    Optional<User> findByEmailIgnoreCase(String email);
+
+    Optional<User> findByUsernameIgnoreCaseOrEmailIgnoreCase(
+        String username,
+        String email
+    );
+
+    boolean existsByUsernameIgnoreCase(String username);
+
+    boolean existsByEmailIgnoreCase(String email);
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+--------------------------------------------------
+
+package PowerVisionAI.backend.security;
+
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+import PowerVisionAI.backend.service.JwtService;
+
+import io.jsonwebtoken.JwtException;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(JwtAuthenticationFilter.class);
+
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+
+    public JwtAuthenticationFilter(
+            JwtService jwtService,
+            UserRepository userRepository
+    ) {
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+
+        String method = request.getMethod();
+        String uri = request.getRequestURI();
+
+        String authorizationHeader =
+                request.getHeader(HttpHeaders.AUTHORIZATION);
+
+        log.info(
+                "JWT CHECK | Method={} | URI={} | AuthorizationHeaderPresent={}",
+                method,
+                uri,
+                authorizationHeader != null
+        );
+
+        if (authorizationHeader == null
+                || !authorizationHeader.startsWith("Bearer ")) {
+
+            log.warn(
+[REDACTED SENSITIVE CONFIGURATION]
+                    method,
+                    uri
+            );
+
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+[REDACTED SENSITIVE CONFIGURATION]
+
+        try {
+
+            if (token.isBlank()) {
+                log.warn("JWT REJECTED | Reason=Empty token");
+                unauthorized(response);
+                return;
+            }
+
+            String username = jwtService.extractUsername(token);
+
+            if (username == null || username.isBlank()) {
+                log.warn("JWT REJECTED | Reason=Empty username");
+                unauthorized(response);
+                return;
+            }
+
+            log.info(
+                    "JWT SUBJECT EXTRACTED | Method={} | URI={}",
+                    method,
+                    uri
+            );
+
+            User user = userRepository
+                    .findByUsernameIgnoreCase(username)
+                    .filter(User::isEnabled)
+                    .orElse(null);
+
+            if (user == null) {
+                log.warn(
+                        "JWT USER REJECTED | Method={} | URI={} | UserFound=false",
+                        method,
+                        uri
+                );
+
+                unauthorized(response);
+                return;
+            }
+
+            boolean valid = jwtService.isTokenValid(
+                    token,
+                    user.getUsername()
+            );
+
+            log.info(
+                    "JWT VALIDATION | Method={} | URI={} | UserFound=true | TokenValid={}",
+                    method,
+                    uri,
+                    valid
+            );
+
+            if (!valid) {
+                unauthorized(response);
+                return;
+            }
+
+            if (SecurityContextHolder.getContext()
+                    .getAuthentication() == null) {
+
+                UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                user.getUsername(),
+                                null,
+                                List.of()
+                        );
+
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+            }
+
+            Authentication authentication =
+                    SecurityContextHolder.getContext().getAuthentication();
+
+            log.info(
+                    "JWT AUTHENTICATED | Method={} | URI={} | Authenticated={} | Authorities={}",
+                    method,
+                    uri,
+                    authentication != null && authentication.isAuthenticated(),
+                    authentication != null
+                            ? authentication.getAuthorities().size()
+                            : 0
+            );
+
+        } catch (JwtException | IllegalArgumentException exception) {
+
+            log.error(
+                    "JWT PROCESSING FAILED | Method={} | URI={} | ExceptionType={}",
+                    method,
+                    uri,
+                    exception.getClass().getSimpleName()
+            );
+
+            unauthorized(response);
+            return;
+        }
+
+        filterChain.doFilter(request, response);
+    }
+
+    private void unauthorized(HttpServletResponse response)
+            throws IOException {
+
+        SecurityContextHolder.clearContext();
+
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        response.getWriter().write(
+[REDACTED SENSITIVE CONFIGURATION]
+        );
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\service\JwtService.java
+--------------------------------------------------
+package PowerVisionAI.backend.service;
+
+import PowerVisionAI.backend.entity.User;
+
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.time.Instant;
+import java.util.Date;
+
+@Service
+public class JwtService {
+
+    private final SecretKey signingKey;
+    private final long expirationMillis;
+
+    public JwtService(
+        @Value("${app.jwt.secret}") String base64Secret,
+        @Value("${app.jwt.expiration-ms:900000}") long expirationMillis
+    ) {
+        byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
+
+        if (keyBytes.length < 32) {
+            throw new IllegalArgumentException(
+                "JWT secret must contain at least 256 bits."
+            );
+        }
+
+        if (expirationMillis <= 0) {
+            throw new IllegalArgumentException(
+                "JWT expiration must be greater than zero."
+            );
+        }
+
+        this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+        this.expirationMillis = expirationMillis;
+    }
+
+    public String generateToken(User user) {
+
+        Instant issuedAt = Instant.now();
+        Instant expiresAt = issuedAt.plusMillis(expirationMillis);
+
+        return Jwts.builder()
+            .subject(user.getUsername())
+            .claim("userId", user.getId())
+            .claim("email", user.getEmail())
+            .issuedAt(Date.from(issuedAt))
+            .expiration(Date.from(expiresAt))
+            .signWith(signingKey)
+            .compact();
+    }
+
+    public String extractUsername(String token) {
+        return parseClaims(token).getSubject();
+    }
+
+    public boolean isTokenValid(String token, String expectedUsername) {
+
+        try {
+            Claims claims = parseClaims(token);
+
+            return claims.getSubject() != null
+                && claims.getSubject().equals(expectedUsername)
+                && claims.getExpiration() != null
+                && claims.getExpiration().after(new Date());
+
+        } catch (JwtException | IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
+    private Claims parseClaims(String token) {
+
+        return Jwts.parser()
+            .verifyWith(signingKey)
+            .build()
+            .parseSignedClaims(token)
+            .getPayload();
+    }
+
+    public long getExpirationSeconds() {
+        return expirationMillis / 1000;
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\service\UserLoginService.java
+--------------------------------------------------
+package PowerVisionAI.backend.service;
+
+import PowerVisionAI.backend.dto.auth.LoginResponse;
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class UserLoginService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
+
+    public UserLoginService(
+        UserRepository userRepository,
+        PasswordEncoder passwordEncoder,
+        JwtService jwtService
+    ) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.jwtService = jwtService;
+    }
+
+    @Transactional(readOnly = true)
+    public LoginResponse login(String usernameOrEmail, String rawPassword) {
+
+        if (usernameOrEmail == null || usernameOrEmail.isBlank()
+[REDACTED SENSITIVE CONFIGURATION]
+            throw new BadCredentialsException(
+                "Invalid username/email or password."
+            );
+        }
+
+        String identifier = usernameOrEmail.trim();
+
+        User user = userRepository
+            .findByUsernameIgnoreCaseOrEmailIgnoreCase(identifier, identifier)
+            .orElseThrow(() -> new BadCredentialsException(
+                "Invalid username/email or password."
+            ));
+
+        if (!user.isEnabled() || !passwordEncoder.matches(
+                rawPassword,
+                user.getPasswordHash()
+        )) {
+            throw new BadCredentialsException(
+                "Invalid username/email or password."
+            );
+        }
+
+[REDACTED SENSITIVE CONFIGURATION]
+
+        return new LoginResponse(
+            user.getId(),
+            user.getFullName(),
+            user.getUsername(),
+            user.getEmail(),
+            accessToken,
+            "Bearer",
+            jwtService.getExpirationSeconds()
+        );
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\service\UserRegistrationService.java
+--------------------------------------------------
+package PowerVisionAI.backend.service;
+
+import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Locale;
+
+@Service
+public class UserRegistrationService {
+
+    private final UserRepository userRepository;
+    private final PasswordEncoder passwordEncoder;
+
+    public UserRegistrationService(
+        UserRepository userRepository,
+        PasswordEncoder passwordEncoder
+    ) {
+        this.userRepository = userRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
+
+    @Transactional
+    public RegistrationResponse register(RegistrationRequest request) {
+
+        String fullName = request.fullName().trim();
+        String username = request.username().trim();
+        String email = request.email().trim().toLowerCase(Locale.ROOT);
+
+        if (userRepository.existsByUsernameIgnoreCase(username)) {
+            throw new IllegalArgumentException("Username is already registered");
+        }
+
+        if (userRepository.existsByEmailIgnoreCase(email)) {
+            throw new IllegalArgumentException("Email is already registered");
+        }
+
+[REDACTED SENSITIVE CONFIGURATION]
+
+        User user = new User(
+            fullName,
+            username,
+            email,
+            hashedPassword
+        );
+
+        User savedUser = userRepository.save(user);
+
+        return new RegistrationResponse(
+            savedUser.getId(),
+            savedUser.getFullName(),
+            savedUser.getUsername(),
+            savedUser.getEmail(),
+            savedUser.isEnabled()
+        );
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\supplier\controller\SupplierController.java
+--------------------------------------------------
+package PowerVisionAI.backend.supplier.controller;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.service.SupplierService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/suppliers")
+public class SupplierController {
+
+    private final SupplierService service;
+
+    public SupplierController(SupplierService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<SupplierResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String status
+    ) {
+        return service.getAll(search, status);
+    }
+
+    @GetMapping("/{id}")
+    public SupplierResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public SupplierResponse create(
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public SupplierResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public SupplierResponse changeStatus(
+        @PathVariable Long id,
+        @RequestBody Map<String, String> body
+    ) {
+        return service.changeStatus(id, body.get("status"));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierRequest.java
+--------------------------------------------------
+package PowerVisionAI.backend.supplier.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public class SupplierRequest {
+
+    @NotBlank(message = "Supplier name is required")
+    @Size(max = 150)
+    private String name;
+
+    @NotBlank(message = "Location is required")
+    @Size(max = 100)
+    private String location;
+
+    @NotBlank(message = "Telephone is required")
+    @Size(max = 30)
+    private String telephone;
+
+    @Email(message = "Invalid email address")
+    @Size(max = 150)
+    private String email;
+
+    @Size(max = 500)
+    private String address;
+
+    @Min(value = 0, message = "Products cannot be negative")
+    private Integer products = 0;
+
+    @Pattern(regexp = "Active|Inactive",
+        message = "Status must be Active or Inactive")
+    private String status = "Active";
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierResponse.java
+--------------------------------------------------
+package PowerVisionAI.backend.supplier.dto;
+
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import java.time.LocalDateTime;
+
+public class SupplierResponse {
+
+    private Long id;
+    private String name;
+    private String location;
+    private String telephone;
+    private String email;
+    private String address;
+    private Integer products;
+    private String status;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+
+    public SupplierResponse(Supplier supplier) {
+        this.id = supplier.getId();
+        this.name = supplier.getName();
+        this.location = supplier.getLocation();
+        this.telephone = supplier.getTelephone();
+        this.email = supplier.getEmail();
+        this.address = supplier.getAddress();
+        this.products = supplier.getProducts();
+        this.status = supplier.getStatus();
+        this.createdAt = supplier.getCreatedAt();
+        this.updatedAt = supplier.getUpdatedAt();
+    }
+
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getLocation() { return location; }
+    public String getTelephone() { return telephone; }
+    public String getEmail() { return email; }
+    public String getAddress() { return address; }
+    public Integer getProducts() { return products; }
+    public String getStatus() { return status; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\supplier\entity\Supplier.java
+--------------------------------------------------
+package PowerVisionAI.backend.supplier.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+@Table(name = "suppliers")
+public class Supplier {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 150)
+    private String name;
+
+    @Column(nullable = false, length = 100)
+    private String location;
+
+    @Column(nullable = false, length = 30)
+    private String telephone;
+
+    @Column(length = 150)
+    private String email;
+
+    @Column(length = 500)
+    private String address;
+
+    @Column(nullable = false)
+    private Integer products = 0;
+
+    @Column(nullable = false, length = 20)
+    private String status = "Active";
+
+    @Column(nullable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = createdAt;
+        if (products == null) products = 0;
+        if (status == null) status = "Active";
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public LocalDateTime getUpdatedAt() { return updatedAt; }
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\supplier\repository\SupplierRepository.java
+--------------------------------------------------
+package PowerVisionAI.backend.supplier.repository;
+
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface SupplierRepository extends JpaRepository<Supplier, Long> {
+}
+
+
+FILE: backend\src\main\java\PowerVisionAI\backend\supplier\service\SupplierService.java
+--------------------------------------------------
+package PowerVisionAI.backend.supplier.service;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.entity.Supplier;
+import PowerVisionAI.backend.supplier.repository.SupplierRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+import java.util.Locale;
+
+@Service
+@Transactional
+public class SupplierService {
+
+    private final SupplierRepository repository;
+
+    public SupplierService(SupplierRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<SupplierResponse> getAll(
+        String search,
+        String status
+    ) {
+        return repository.findAll().stream()
+            .filter(s -> search == null || search.isBlank()
+                || s.getName().toLowerCase(Locale.ROOT)
+                    .contains(search.trim().toLowerCase(Locale.ROOT))
+                || s.getLocation().toLowerCase(Locale.ROOT)
+                    .contains(search.trim().toLowerCase(Locale.ROOT)))
+            .filter(s -> status == null || status.isBlank()
+                || status.equalsIgnoreCase("All Status")
+                || s.getStatus().equalsIgnoreCase(status))
+            .map(SupplierResponse::new)
+            .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public SupplierResponse getById(Long id) {
+        return new SupplierResponse(findSupplier(id));
+    }
+
+    public SupplierResponse create(SupplierRequest request) {
+        Supplier supplier = new Supplier();
+        applyRequest(supplier, request);
+        supplier.setStatus("Active");
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse update(Long id, SupplierRequest request) {
+        Supplier supplier = findSupplier(id);
+        applyRequest(supplier, request);
+
+        if (request.getStatus() != null) {
+            supplier.setStatus(request.getStatus());
+        }
+
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public SupplierResponse changeStatus(Long id, String status) {
+        if (!"Active".equals(status) && !"Inactive".equals(status)) {
+            throw new ResponseStatusException(
+                HttpStatus.BAD_REQUEST,
+                "Status must be Active or Inactive"
+            );
+        }
+
+        Supplier supplier = findSupplier(id);
+        supplier.setStatus(status);
+        return new SupplierResponse(repository.save(supplier));
+    }
+
+    public void delete(Long id) {
+        Supplier supplier = findSupplier(id);
+        repository.delete(supplier);
+    }
+
+    private Supplier findSupplier(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Supplier not found: " + id
+            ));
+    }
+
+    private void applyRequest(Supplier supplier, SupplierRequest request) {
+        supplier.setName(request.getName().trim());
+        supplier.setLocation(request.getLocation().trim());
+        supplier.setTelephone(request.getTelephone().trim());
+        supplier.setEmail(clean(request.getEmail()));
+        supplier.setAddress(clean(request.getAddress()));
+        supplier.setProducts(
+            request.getProducts() == null ? 0 : request.getProducts()
+        );
+    }
+
+    private String clean(String value) {
+        return value == null || value.isBlank() ? null : value.trim();
+    }
+}
+
+
+==================================================
+JAVA TEST FILES
+==================================================
+
+
+FILE: backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java
+--------------------------------------------------
+package PowerVisionAI.backend;
+
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+import PowerVisionAI.backend.service.JwtService;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+
+import org.springframework.http.MediaType;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.web.servlet.MockMvc;
+
+import javax.crypto.SecretKey;
+
+import java.time.Instant;
+import java.util.Date;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@ActiveProfiles("test")
+@AutoConfigureMockMvc
+class AuthControllerIntegrationTests {
+
+    private static final String TEST_USERNAME = "login_test_user";
+    private static final String TEST_EMAIL = "login-test@example.com";
+[REDACTED SENSITIVE CONFIGURATION]
+
+[REDACTED SENSITIVE CONFIGURATION]
+        "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=";
+
+    @DynamicPropertySource
+    static void jwtProperties(DynamicPropertyRegistry registry) {
+        registry.add("app.jwt.secret", () -> TEST_JWT_SECRET);
+        registry.add("app.jwt.expiration-ms", () -> "900000");
+    }
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JwtService jwtService;
+
+    private User testUser;
+
+    @BeforeEach
+    void createTestUser() {
+
+        userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+            .ifPresent(userRepository::delete);
+
+        testUser = new User(
+            "Login Test User",
+            TEST_USERNAME,
+            TEST_EMAIL,
+            passwordEncoder.encode(TEST_PASSWORD)
+        );
+
+        testUser = userRepository.save(testUser);
+    }
+
+    @AfterEach
+    void removeTestUser() {
+        userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+            .ifPresent(userRepository::delete);
+    }
+
+    @Test
+    void shouldLoginWithUsernameAndReturnJwt() throws Exception {
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "login_test_user",
+                      "password": "TestPass123!"
+                    }
+                    """))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+            .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+            .andExpect(jsonPath("$.fullName").value("Login Test User"))
+            .andExpect(jsonPath("$.accessToken").isNotEmpty())
+            .andExpect(jsonPath("$.tokenType").value("Bearer"))
+            .andExpect(jsonPath("$.expiresInSeconds").value(900))
+            .andExpect(jsonPath("$.passwordHash").doesNotExist());
+    }
+
+    @Test
+    void shouldLoginWithEmail() throws Exception {
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "login-test@example.com",
+                      "password": "TestPass123!"
+                    }
+                    """))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+            .andExpect(jsonPath("$.accessToken").isNotEmpty());
+    }
+
+    @Test
+    void shouldRejectIncorrectPassword() throws Exception {
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "login_test_user",
+                      "password": "WrongPassword123!"
+                    }
+                    """))
+            .andExpect(status().isUnauthorized())
+            .andExpect(jsonPath("$.message").value(
+                "Invalid username/email or password."
+            ));
+    }
+
+    @Test
+    void shouldRejectUnknownUsername() throws Exception {
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "unknown_user",
+                      "password": "TestPass123!"
+                    }
+                    """))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void shouldRejectDisabledUser() throws Exception {
+
+        testUser.setEnabled(false);
+        userRepository.save(testUser);
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "login_test_user",
+                      "password": "TestPass123!"
+                    }
+                    """))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void shouldRejectBlankCredentials() throws Exception {
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "",
+                      "password": ""
+                    }
+                    """))
+            .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldAllowProtectedEndpointWithValidToken() throws Exception {
+
+[REDACTED SENSITIVE CONFIGURATION]
+
+        mockMvc.perform(get("/api/auth/me")
+                .header("Authorization", "Bearer " + token))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.username").value(TEST_USERNAME));
+    }
+
+    @Test
+    void shouldRejectProtectedEndpointWithoutToken() throws Exception {
+
+        mockMvc.perform(get("/api/auth/me"))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void shouldRejectInvalidToken() throws Exception {
+
+        mockMvc.perform(get("/api/auth/me")
+[REDACTED SENSITIVE CONFIGURATION]
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void shouldRejectExpiredToken() throws Exception {
+
+        SecretKey key = Keys.hmacShaKeyFor(
+            Decoders.BASE64.decode(TEST_JWT_SECRET)
+        );
+
+        Instant now = Instant.now();
+
+[REDACTED SENSITIVE CONFIGURATION]
+            .subject(TEST_USERNAME)
+            .issuedAt(Date.from(now.minusSeconds(120)))
+            .expiration(Date.from(now.minusSeconds(60)))
+            .signWith(key)
+            .compact();
+
+        mockMvc.perform(get("/api/auth/me")
+                .header("Authorization", "Bearer " + expiredToken))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void shouldRejectTokenForDisabledUser() throws Exception {
+
+[REDACTED SENSITIVE CONFIGURATION]
+
+        testUser.setEnabled(false);
+        userRepository.save(testUser);
+
+        mockMvc.perform(get("/api/auth/me")
+                .header("Authorization", "Bearer " + token))
+            .andExpect(status().isUnauthorized());
+    }
+}
+
+
+FILE: backend\src\test\java\PowerVisionAI\backend\BackendApplicationTests.java
+--------------------------------------------------
+package PowerVisionAI.backend;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+
+@SpringBootTest
+@ActiveProfiles("test")
+class BackendApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+
+FILE: backend\src\test\java\PowerVisionAI\backend\RegistrationControllerIntegrationTests.java
+--------------------------------------------------
+package PowerVisionAI.backend;
+
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.http.MediaType;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+@SpringBootTest
+@ActiveProfiles("test")
+@AutoConfigureMockMvc
+class RegistrationControllerIntegrationTests {
+
+    private static final String TEST_USERNAME = "register_test_user";
+    private static final String TEST_EMAIL = "register-test@example.com";
+[REDACTED SENSITIVE CONFIGURATION]
+
+    @Autowired
+    private MockMvc mockMvc;
+
+    @Autowired
+    private UserRepository userRepository;
+
+    @BeforeEach
+    void cleanBeforeTest() {
+        userRepository.findByEmailIgnoreCase(TEST_EMAIL)
+            .ifPresent(userRepository::delete);
+        userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+            .ifPresent(userRepository::delete);
+    }
+
+    @AfterEach
+    void cleanAfterTest() {
+        userRepository.findByEmailIgnoreCase(TEST_EMAIL)
+            .ifPresent(userRepository::delete);
+        userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+            .ifPresent(userRepository::delete);
+    }
+
+    private String validRequest() {
+        return """
+            {
+              "fullName": "Registration Test User",
+              "username": "register_test_user",
+              "email": "register-test@example.com",
+              "password": "RegisterPass123!"
+            }
+            """;
+    }
+
+    @Test
+    void shouldRegisterNewUser() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validRequest()))
+            .andExpect(status().isCreated())
+            .andExpect(jsonPath("$.id").isNumber())
+            .andExpect(jsonPath("$.fullName").value("Registration Test User"))
+            .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+            .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+            .andExpect(jsonPath("$.enabled").value(true))
+            .andExpect(jsonPath("$.password").doesNotExist())
+            .andExpect(jsonPath("$.passwordHash").doesNotExist());
+    }
+
+    @Test
+    void shouldRejectDuplicateEmail() throws Exception {
+        userRepository.save(new User(
+            "Existing User",
+            "existing_email_user",
+            TEST_EMAIL,
+            "not-a-real-password-hash"
+        ));
+
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validRequest()))
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.message").value(
+                "Email is already registered"
+            ));
+    }
+
+    @Test
+    void shouldRejectDuplicateUsername() throws Exception {
+        userRepository.save(new User(
+            "Existing User",
+            TEST_USERNAME,
+            "existing-user@example.com",
+            "not-a-real-password-hash"
+        ));
+
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validRequest()))
+            .andExpect(status().isConflict())
+            .andExpect(jsonPath("$.message").value(
+                "Username is already registered"
+            ));
+    }
+
+    @Test
+    void shouldRejectInvalidRegistrationData() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "fullName": "",
+                      "username": "ab",
+                      "email": "invalid-email",
+                      "password": "123"
+                    }
+                    """))
+            .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldAllowNewUserToLoginAfterRegistration() throws Exception {
+        mockMvc.perform(post("/api/auth/register")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(validRequest()))
+            .andExpect(status().isCreated());
+
+        mockMvc.perform(post("/api/auth/login")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("""
+                    {
+                      "username": "register_test_user",
+                      "password": "RegisterPass123!"
+                    }
+                    """))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+            .andExpect(jsonPath("$.accessToken").isNotEmpty());
+    }
+}
+
+
+FILE: backend\src\test\java\PowerVisionAI\backend\service\UserLoginServiceUnitTests.java
+--------------------------------------------------
+package PowerVisionAI.backend.service;
+
+import PowerVisionAI.backend.dto.auth.LoginResponse;
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class UserLoginServiceUnitTests {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @Mock
+    private JwtService jwtService;
+
+    @InjectMocks
+    private UserLoginService service;
+
+    private User createUser() {
+        return new User(
+            "Test User",
+            "test_user",
+            "test@example.com",
+            "hashed-password"
+        );
+    }
+
+    @Test
+    void shouldLoginSuccessfully() {
+
+        User user = createUser();
+
+        when(userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(
+            "test_user", "test_user"
+        )).thenReturn(Optional.of(user));
+
+        when(passwordEncoder.matches(
+            "TestPass123!", "hashed-password"
+        )).thenReturn(true);
+
+        when(jwtService.generateToken(user)).thenReturn("test.jwt.token");
+        when(jwtService.getExpirationSeconds()).thenReturn(900L);
+
+        LoginResponse response = service.login(
+            "test_user", "TestPass123!"
+        );
+
+        assertEquals("test_user", response.username());
+        assertEquals("test@example.com", response.email());
+        assertEquals("test.jwt.token", response.accessToken());
+        assertEquals("Bearer", response.tokenType());
+        assertEquals(900L, response.expiresInSeconds());
+
+        verify(jwtService).generateToken(user);
+    }
+
+    @Test
+    void shouldRejectWrongPassword() {
+
+        User user = createUser();
+
+        when(userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(
+            "test_user", "test_user"
+        )).thenReturn(Optional.of(user));
+
+        when(passwordEncoder.matches(
+            "WrongPassword", "hashed-password"
+        )).thenReturn(false);
+
+        assertThrows(
+            BadCredentialsException.class,
+            () -> service.login("test_user", "WrongPassword")
+        );
+
+        verify(jwtService, never()).generateToken(any());
+    }
+
+    @Test
+    void shouldRejectUnknownUser() {
+
+        when(userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(
+            "unknown", "unknown"
+        )).thenReturn(Optional.empty());
+
+        assertThrows(
+            BadCredentialsException.class,
+            () -> service.login("unknown", "TestPass123!")
+        );
+    }
+
+    @Test
+    void shouldRejectDisabledUser() {
+
+        User user = createUser();
+        user.setEnabled(false);
+
+        when(userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(
+            "test_user", "test_user"
+        )).thenReturn(Optional.of(user));
+
+        assertThrows(
+            BadCredentialsException.class,
+            () -> service.login("test_user", "TestPass123!")
+        );
+
+        verify(passwordEncoder, never()).matches(any(), any());
+    }
+
+    @Test
+    void shouldRejectBlankUsername() {
+
+        assertThrows(
+            BadCredentialsException.class,
+            () -> service.login("", "TestPass123!")
+        );
+
+        verifyNoInteractions(userRepository);
+    }
+
+    @Test
+    void shouldRejectBlankPassword() {
+
+        assertThrows(
+            BadCredentialsException.class,
+            () -> service.login("test_user", "")
+        );
+
+        verifyNoInteractions(userRepository);
+    }
+
+    @Test
+    void shouldLoginWithEmailCaseInsensitively() {
+
+        User user = createUser();
+
+        when(userRepository.findByUsernameIgnoreCaseOrEmailIgnoreCase(
+            "TEST@EXAMPLE.COM", "TEST@EXAMPLE.COM"
+        )).thenReturn(Optional.of(user));
+
+        when(passwordEncoder.matches(
+            "TestPass123!", "hashed-password"
+        )).thenReturn(true);
+
+        when(jwtService.generateToken(user)).thenReturn("test.jwt.token");
+        when(jwtService.getExpirationSeconds()).thenReturn(900L);
+
+        LoginResponse response = service.login(
+            "TEST@EXAMPLE.COM", "TestPass123!"
+        );
+
+        assertEquals("test_user", response.username());
+        assertNotNull(response.accessToken());
+    }
+}
+
+
+FILE: backend\src\test\java\PowerVisionAI\backend\service\UserRegistrationServiceUnitTests.java
+--------------------------------------------------
+package PowerVisionAI.backend.service;
+
+import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
+@ExtendWith(MockitoExtension.class)
+class UserRegistrationServiceUnitTests {
+
+    @Mock
+    private UserRepository userRepository;
+
+    @Mock
+    private PasswordEncoder passwordEncoder;
+
+    @InjectMocks
+    private UserRegistrationService service;
+
+    private RegistrationRequest validRequest() {
+        return new RegistrationRequest(
+            "Test User",
+            "test_user",
+            "TEST@example.com",
+            "TestPass123!"
+        );
+    }
+
+    @Test
+    void shouldRegisterNewUser() {
+
+        when(userRepository.existsByUsernameIgnoreCase("test_user"))
+            .thenReturn(false);
+
+        when(userRepository.existsByEmailIgnoreCase("test@example.com"))
+            .thenReturn(false);
+
+        when(passwordEncoder.encode("TestPass123!"))
+            .thenReturn("hashed-password");
+
+        when(userRepository.save(any(User.class)))
+            .thenAnswer(invocation -> invocation.getArgument(0));
+
+        RegistrationResponse response = service.register(validRequest());
+
+        assertEquals("Test User", response.fullName());
+        assertEquals("test_user", response.username());
+        assertEquals("test@example.com", response.email());
+        assertTrue(response.enabled());
+
+        verify(userRepository).save(any(User.class));
+        verify(passwordEncoder).encode("TestPass123!");
+    }
+
+    @Test
+    void shouldRejectDuplicateUsername() {
+
+        when(userRepository.existsByUsernameIgnoreCase("test_user"))
+            .thenReturn(true);
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.register(validRequest())
+        );
+
+        verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    void shouldRejectDuplicateEmail() {
+
+        when(userRepository.existsByUsernameIgnoreCase("test_user"))
+            .thenReturn(false);
+
+        when(userRepository.existsByEmailIgnoreCase("test@example.com"))
+            .thenReturn(true);
+
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> service.register(validRequest())
+        );
+
+        verify(userRepository, never()).save(any(User.class));
+    }
+
+    @Test
+    void shouldEncodePasswordBeforeSaving() {
+
+        when(userRepository.existsByUsernameIgnoreCase("test_user"))
+            .thenReturn(false);
+
+        when(userRepository.existsByEmailIgnoreCase("test@example.com"))
+            .thenReturn(false);
+
+        when(passwordEncoder.encode("TestPass123!"))
+            .thenReturn("secure-hash");
+
+        when(userRepository.save(any(User.class)))
+            .thenAnswer(invocation -> {
+                User user = invocation.getArgument(0);
+                assertEquals("secure-hash", user.getPasswordHash());
+                return user;
+            });
+
+        service.register(validRequest());
+
+        verify(passwordEncoder).encode("TestPass123!");
+    }
+}
+
+
+==================================================
+BUILD CONFIGURATION
+==================================================
+
+
+FILE: backend\pom.xml
+--------------------------------------------------
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.2.0</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.powervision</groupId>
+	<artifactId>backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>25</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>                <dependency>
+                    <groupId>io.jsonwebtoken</groupId>
+                    <artifactId>jjwt-api</artifactId>
+                    <version>0.12.6</version>
+                </dependency>
+                <dependency>
+                    <groupId>io.jsonwebtoken</groupId>
+                    <artifactId>jjwt-impl</artifactId>
+                    <version>0.12.6</version>
+                    <scope>runtime</scope>
+                </dependency>
+                <dependency>
+                    <groupId>io.jsonwebtoken</groupId>
+                    <artifactId>jjwt-jackson</artifactId>
+                    <version>0.12.6</version>
+                    <scope>runtime</scope>
+                </dependency>
+
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	                <dependency>
+                    <groupId>com.h2database</groupId>
+                    <artifactId>h2</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>0.8.15</version>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+	</build>
+
+</project>
+
+
+FILE: backend\mvnw.cmd
+--------------------------------------------------
+<# : batch portion
+@REM ----------------------------------------------------------------------------
+@REM Licensed to the Apache Software Foundation (ASF) under one
+@REM or more contributor license agreements.  See the NOTICE file
+@REM distributed with this work for additional information
+@REM regarding copyright ownership.  The ASF licenses this file
+@REM to you under the Apache License, Version 2.0 (the
+@REM "License"); you may not use this file except in compliance
+@REM with the License.  You may obtain a copy of the License at
+@REM
+@REM    http://www.apache.org/licenses/LICENSE-2.0
+@REM
+@REM Unless required by applicable law or agreed to in writing,
+@REM software distributed under the License is distributed on an
+@REM "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+@REM KIND, either express or implied.  See the License for the
+@REM specific language governing permissions and limitations
+@REM under the License.
+@REM ----------------------------------------------------------------------------
+
+@REM ----------------------------------------------------------------------------
+@REM Apache Maven Wrapper startup batch script, version 3.3.4
+@REM
+@REM Optional ENV vars
+@REM   MVNW_REPOURL - repo url base for downloading maven distribution
+@REM   MVNW_USERNAME/MVNW_PASSWORD - user and password for downloading maven
+@REM   MVNW_VERBOSE - true: enable verbose log; others: silence the output
+@REM ----------------------------------------------------------------------------
+
+@IF "%__MVNW_ARG0_NAME__%"=="" (SET __MVNW_ARG0_NAME__=%~nx0)
+@SET __MVNW_CMD__=
+@SET __MVNW_ERROR__=
+@SET __MVNW_PSMODULEP_SAVE=%PSModulePath%
+@SET PSModulePath=
+@FOR /F "usebackq tokens=1* delims==" %%A IN (`powershell -noprofile "& {$scriptDir='%~dp0'; $script='%__MVNW_ARG0_NAME__%'; icm -ScriptBlock ([Scriptblock]::Create((Get-Content -Raw '%~f0'))) -NoNewScope}"`) DO @(
+  IF "%%A"=="MVN_CMD" (set __MVNW_CMD__=%%B) ELSE IF "%%B"=="" (echo %%A) ELSE (echo %%A=%%B)
+)
+@SET PSModulePath=%__MVNW_PSMODULEP_SAVE%
+@SET __MVNW_PSMODULEP_SAVE=
+@SET __MVNW_ARG0_NAME__=
+@SET MVNW_USERNAME=
+[REDACTED SENSITIVE CONFIGURATION]
+@IF NOT "%__MVNW_CMD__%"=="" ("%__MVNW_CMD__%" %*)
+@echo Cannot start maven from wrapper >&2 && exit /b 1
+@GOTO :EOF
+: end batch / begin powershell #>
+
+$ErrorActionPreference = "Stop"
+if ($env:MVNW_VERBOSE -eq "true") {
+  $VerbosePreference = "Continue"
+}
+
+# calculate distributionUrl, requires .mvn/wrapper/maven-wrapper.properties
+$distributionUrl = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionUrl
+if (!$distributionUrl) {
+  Write-Error "cannot read distributionUrl property in $scriptDir/.mvn/wrapper/maven-wrapper.properties"
+}
+
+switch -wildcard -casesensitive ( $($distributionUrl -replace '^.*/','') ) {
+  "maven-mvnd-*" {
+    $USE_MVND = $true
+    $distributionUrl = $distributionUrl -replace '-bin\.[^.]*$',"-windows-amd64.zip"
+    $MVN_CMD = "mvnd.cmd"
+    break
+  }
+  default {
+    $USE_MVND = $false
+    $MVN_CMD = $script -replace '^mvnw','mvn'
+    break
+  }
+}
+
+# apply MVNW_REPOURL and calculate MAVEN_HOME
+# maven home pattern: ~/.m2/wrapper/dists/{apache-maven-<version>,maven-mvnd-<version>-<platform>}/<hash>
+if ($env:MVNW_REPOURL) {
+  $MVNW_REPO_PATTERN = if ($USE_MVND -eq $False) { "/org/apache/maven/" } else { "/maven/mvnd/" }
+  $distributionUrl = "$env:MVNW_REPOURL$MVNW_REPO_PATTERN$($distributionUrl -replace "^.*$MVNW_REPO_PATTERN",'')"
+}
+$distributionUrlName = $distributionUrl -replace '^.*/',''
+$distributionUrlNameMain = $distributionUrlName -replace '\.[^.]*$','' -replace '-bin$',''
+
+$MAVEN_M2_PATH = "$HOME/.m2"
+if ($env:MAVEN_USER_HOME) {
+  $MAVEN_M2_PATH = "$env:MAVEN_USER_HOME"
+}
+
+if (-not (Test-Path -Path $MAVEN_M2_PATH)) {
+    New-Item -Path $MAVEN_M2_PATH -ItemType Directory | Out-Null
+}
+
+$MAVEN_WRAPPER_DISTS = $null
+if ((Get-Item $MAVEN_M2_PATH).Target[0] -eq $null) {
+  $MAVEN_WRAPPER_DISTS = "$MAVEN_M2_PATH/wrapper/dists"
+} else {
+  $MAVEN_WRAPPER_DISTS = (Get-Item $MAVEN_M2_PATH).Target[0] + "/wrapper/dists"
+}
+
+$MAVEN_HOME_PARENT = "$MAVEN_WRAPPER_DISTS/$distributionUrlNameMain"
+$MAVEN_HOME_NAME = ([System.Security.Cryptography.SHA256]::Create().ComputeHash([byte[]][char[]]$distributionUrl) | ForEach-Object {$_.ToString("x2")}) -join ''
+$MAVEN_HOME = "$MAVEN_HOME_PARENT/$MAVEN_HOME_NAME"
+
+if (Test-Path -Path "$MAVEN_HOME" -PathType Container) {
+  Write-Verbose "found existing MAVEN_HOME at $MAVEN_HOME"
+  Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+  exit $?
+}
+
+if (! $distributionUrlNameMain -or ($distributionUrlName -eq $distributionUrlNameMain)) {
+  Write-Error "distributionUrl is not valid, must end with *-bin.zip, but found $distributionUrl"
+}
+
+# prepare tmp dir
+$TMP_DOWNLOAD_DIR_HOLDER = New-TemporaryFile
+$TMP_DOWNLOAD_DIR = New-Item -Itemtype Directory -Path "$TMP_DOWNLOAD_DIR_HOLDER.dir"
+$TMP_DOWNLOAD_DIR_HOLDER.Delete() | Out-Null
+trap {
+  if ($TMP_DOWNLOAD_DIR.Exists) {
+    try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+    catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+  }
+}
+
+New-Item -Itemtype Directory -Path "$MAVEN_HOME_PARENT" -Force | Out-Null
+
+# Download and Install Apache Maven
+Write-Verbose "Couldn't find MAVEN_HOME, downloading and installing it ..."
+Write-Verbose "Downloading from: $distributionUrl"
+Write-Verbose "Downloading to: $TMP_DOWNLOAD_DIR/$distributionUrlName"
+
+$webclient = New-Object System.Net.WebClient
+if ($env:MVNW_USERNAME -and $env:MVNW_PASSWORD) {
+  $webclient.Credentials = New-Object System.Net.NetworkCredential($env:MVNW_USERNAME, $env:MVNW_PASSWORD)
+}
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$webclient.DownloadFile($distributionUrl, "$TMP_DOWNLOAD_DIR/$distributionUrlName") | Out-Null
+
+# If specified, validate the SHA-256 sum of the Maven distribution zip file
+$distributionSha256Sum = (Get-Content -Raw "$scriptDir/.mvn/wrapper/maven-wrapper.properties" | ConvertFrom-StringData).distributionSha256Sum
+if ($distributionSha256Sum) {
+  if ($USE_MVND) {
+    Write-Error "Checksum validation is not supported for maven-mvnd. `nPlease disable validation by removing 'distributionSha256Sum' from your maven-wrapper.properties."
+  }
+  Import-Module $PSHOME\Modules\Microsoft.PowerShell.Utility -Function Get-FileHash
+  if ((Get-FileHash "$TMP_DOWNLOAD_DIR/$distributionUrlName" -Algorithm SHA256).Hash.ToLower() -ne $distributionSha256Sum) {
+    Write-Error "Error: Failed to validate Maven distribution SHA-256, your Maven distribution might be compromised. If you updated your Maven version, you need to update the specified distributionSha256Sum property."
+  }
+}
+
+# unzip and move
+Expand-Archive "$TMP_DOWNLOAD_DIR/$distributionUrlName" -DestinationPath "$TMP_DOWNLOAD_DIR" | Out-Null
+
+# Find the actual extracted directory name (handles snapshots where filename != directory name)
+$actualDistributionDir = ""
+
+# First try the expected directory name (for regular distributions)
+$expectedPath = Join-Path "$TMP_DOWNLOAD_DIR" "$distributionUrlNameMain"
+$expectedMvnPath = Join-Path "$expectedPath" "bin/$MVN_CMD"
+if ((Test-Path -Path $expectedPath -PathType Container) -and (Test-Path -Path $expectedMvnPath -PathType Leaf)) {
+  $actualDistributionDir = $distributionUrlNameMain
+}
+
+# If not found, search for any directory with the Maven executable (for snapshots)
+if (!$actualDistributionDir) {
+  Get-ChildItem -Path "$TMP_DOWNLOAD_DIR" -Directory | ForEach-Object {
+    $testPath = Join-Path $_.FullName "bin/$MVN_CMD"
+    if (Test-Path -Path $testPath -PathType Leaf) {
+      $actualDistributionDir = $_.Name
+    }
+  }
+}
+
+if (!$actualDistributionDir) {
+  Write-Error "Could not find Maven distribution directory in extracted archive"
+}
+
+Write-Verbose "Found extracted Maven distribution directory: $actualDistributionDir"
+Rename-Item -Path "$TMP_DOWNLOAD_DIR/$actualDistributionDir" -NewName $MAVEN_HOME_NAME | Out-Null
+try {
+  Move-Item -Path "$TMP_DOWNLOAD_DIR/$MAVEN_HOME_NAME" -Destination $MAVEN_HOME_PARENT | Out-Null
+} catch {
+  if (! (Test-Path -Path "$MAVEN_HOME" -PathType Container)) {
+    Write-Error "fail to move MAVEN_HOME"
+  }
+} finally {
+  try { Remove-Item $TMP_DOWNLOAD_DIR -Recurse -Force | Out-Null }
+  catch { Write-Warning "Cannot remove $TMP_DOWNLOAD_DIR" }
+}
+
+Write-Output "MVN_CMD=$MAVEN_HOME/bin/$MVN_CMD"
+
+
+FILE: backend\.mvn\wrapper\maven-wrapper.properties
+--------------------------------------------------
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.2/apache-maven-3.10.2-bin.zip
+
+
+==================================================
+APPLICATION CONFIGURATION
+==================================================
+
+
+FILE: backend\src\main\resources\application.properties
+--------------------------------------------------
+spring.application.name=powervision-ai
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+[REDACTED SENSITIVE CONFIGURATION]
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT configuration
+[REDACTED SENSITIVE CONFIGURATION]
+app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+
+==================================================
+EXISTING QA REPORT FILE NAMES
+==================================================
+POST-401-RUNTIME-FINAL.txt
+BACKEND-POST-401-LOGS.txt
+POST-401-FINAL-DIAGNOSTIC.txt
+POST-401-SOURCE-INSPECTION.txt
+JWT-DIAGNOSTIC-20261215-135358.txt
+JWT-DIAGNOSTIC-20261215-135229.txt
+SPRINT1-FINAL-QA-20261215-124843.txt
+SPRINT1-REMAINING-QA-20261215-121644.txt
+SPRINT1-TRANSCRIPT-20261215-121644.txt
+SPRINT1-COMPLETE-QA-20261215-115746.txt
+COMPLETE-BACKEND-API-QA-20261213-195353.txt
+SUPPLIER-401-COMPLETE-20261212-091709.txt
+SUPPLIER-CRUD-FIXED-20261212-090946.txt
+SUPPLIER-CRUD-FINAL-20261212-090841.txt
+SUPPLIER-API-TEST-20261212-090634.txt
+JWT-BACKEND-STARTUP-20261212-090046.txt
+SUPPLIER-INTEGRATION-20261212-084956.txt
+SUPPLIER-BACKEND-COMPLETE-20261212-084712.txt
+SUPPLIER-BACKEND-FINAL-20261212-084501.txt
+SUPPLIER-UI-QA-20261212-083424.txt
+
+
+==================================================
+MAVEN CLEAN TEST
+==================================================
+[INFO] Scanning for projects...
+[INFO] Loaded 24895 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< com.powervision:backend >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ backend ---
+[INFO] Deleting C:\Users\gowry\Desktop\PowerAI\backend\target
+[INFO] 
+[INFO] --- jacoco:0.8.15:prepare-agent (default) @ backend ---
+[INFO] argLine set to -javaagent:C:\\Users\\gowry\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.15\\org.jacoco.agent-0.8.15-runtime.jar=destfile=C:\\Users\\gowry\\Desktop\\PowerAI\\backend\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ backend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 27 source files with javac [debug parameters release 25] to target\classes
+mvnw.cmd : WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+At line:2 char:20
++     $MavenOutput = & .\mvnw.cmd clean test 2>&1
++                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: sun.misc.Unsafe::objectFieldOffset has been called by lombok.permit.Permit
+WARNING: Please consider reporting this to the maintainers of class lombok.permit.Permit
+WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ backend ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 25] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running PowerVisionAI.backend.AuthControllerIntegrationTests
+14:31:42.081 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [PowerVisionAI.backend.AuthControllerIntegrationTests]: AuthControllerIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+14:31:42.518 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration PowerVisionAI.backend.BackendApplication for test class PowerVisionAI.backend.AuthControllerIntegrationTests
+14:31:43.267 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-15T14:31:44.165+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.AuthControllerIntegrationTests       : Starting AuthControllerIntegrationTests using Java 25.0.1 with PID 23836 (started by gowry in C:\Users\gowry\Desktop\PowerAI\backend)
+2026-12-15T14:31:44.171+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.AuthControllerIntegrationTests       : The following 1 profile is active: "test"
+2026-12-15T14:31:46.098+05:30  INFO 23836 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15T14:31:46.273+05:30  INFO 23836 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 153 ms. Found 3 JPA repository interfaces.
+2026-12-15T14:31:47.588+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-15T14:31:47.835+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-15T14:31:49.565+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15T14:31:49.677+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-15T14:31:50.458+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:powervision_test_db user=SA
+2026-12-15T14:31:50.464+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-15T14:31:50.548+05:30  WARN 23836 --- [powervision-ai] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-15T14:31:50.624+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:powervision_test_db]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: POWERVISION_TEST_DB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15T14:31:53.775+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15T14:31:53.905+05:30  INFO 23836 --- [powervision-ai] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15T14:31:54.111+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-15T14:31:56.620+05:30  WARN 23836 --- [powervision-ai] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-15T14:31:56.956+05:30  WARN 23836 --- [powervision-ai] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 0114365c-3364-474f-9cad-ac8cf44728fe
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-15T14:31:56.980+05:30  INFO 23836 --- [powervision-ai] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-15T14:31:58.291+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-15T14:31:58.292+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-15T14:31:58.300+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 6 ms
+2026-12-15T14:31:58.503+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.AuthControllerIntegrationTests       : Started AuthControllerIntegrationTests in 15.28 seconds (process running for 19.501)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: 
+https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (C:\Users\gowry\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T14:32:00.201+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=false
+2026-12-15T14:32:00.202+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=GET | URI=/api/auth/me | Reason=Missing bearer header
+2026-12-15T14:32:01.026+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=true
+2026-12-15T14:32:01.172+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=GET | URI=/api/auth/me
+2026-12-15T14:32:01.179+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT USER REJECTED | Method=GET | URI=/api/auth/me | UserFound=false
+2026-12-15T14:32:01.524+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=true
+2026-12-15T14:32:01.527+05:30 ERROR 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT PROCESSING FAILED | Method=GET | URI=/api/auth/me | ExceptionType=MalformedJwtException
+2026-12-15T14:32:01.845+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=true
+2026-12-15T14:32:01.849+05:30 ERROR 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT PROCESSING FAILED | Method=GET | URI=/api/auth/me | ExceptionType=ExpiredJwtException
+2026-12-15T14:32:02.183+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=true
+2026-12-15T14:32:02.185+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=GET | URI=/api/auth/me
+2026-12-15T14:32:02.192+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT VALIDATION | Method=GET | URI=/api/auth/me | UserFound=true | TokenValid=true
+2026-12-15T14:32:02.196+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT AUTHENTICATED | Method=GET | URI=/api/auth/me | Authenticated=true | Authorities=0
+2026-12-15T14:32:02.809+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:02.810+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:03.749+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:03.750+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:04.109+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:04.111+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:04.743+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:04.744+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:05.376+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:05.378+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:05.731+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:05.732+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:05.755+05:30  WARN 23836 --- [powervision-ai] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> PowerVisionAI.backend.controller.AuthController.login(PowerVisionAI.backend.dto.auth.LoginRequest) with 2 errors: [Field error in object 'loginRequest' on field 'username': rejected value []; codes [NotBlank.loginRequest.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.username,username]; arguments []; default message [username]]; default message [Username or email is required.]] [Field error in object 'loginRequest' on field 'password': rejected value []; codes [NotBlank.loginRequest.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.password,password]; arguments []; default message [password]]; default message [Password is required.]] ]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 24.42 s -- in PowerVisionAI.backend.AuthControllerIntegrationTests
+[INFO] Running PowerVisionAI.backend.BackendApplicationTests
+2026-12-15T14:32:05.783+05:30  INFO 23836 --- [powervision-ai] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [PowerVisionAI.backend.BackendApplicationTests]: BackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T14:32:05.788+05:30  INFO 23836 --- [powervision-ai] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration PowerVisionAI.backend.BackendApplication for test class PowerVisionAI.backend.BackendApplicationTests
+2026-12-15T14:32:05.800+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-15T14:32:05.874+05:30  INFO 23836 --- [powervision-ai] [           main] P.backend.BackendApplicationTests        : Starting BackendApplicationTests using Java 25.0.1 with PID 23836 (started by gowry in C:\Users\gowry\Desktop\PowerAI\backend)
+2026-12-15T14:32:05.876+05:30  INFO 23836 --- [powervision-ai] [           main] P.backend.BackendApplicationTests        : The following 1 profile is active: "test"
+2026-12-15T14:32:06.261+05:30  INFO 23836 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15T14:32:06.298+05:30  INFO 23836 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 31 ms. Found 3 JPA repository interfaces.
+2026-12-15T14:32:06.457+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-15T14:32:06.506+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15T14:32:06.509+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-15T14:32:06.513+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:powervision_test_db user=SA
+2026-12-15T14:32:06.515+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-15T14:32:06.517+05:30  WARN 23836 --- [powervision-ai] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-15T14:32:06.519+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:powervision_test_db]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: POWERVISION_TEST_DB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15T14:32:06.674+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15T14:32:06.697+05:30  INFO 23836 --- [powervision-ai] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15T14:32:06.862+05:30  WARN 23836 --- [powervision-ai] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-15T14:32:06.924+05:30  WARN 23836 --- [powervision-ai] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 8c08c840-4ea8-4d74-b942-c98d8f7ae2f0
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-15T14:32:06.926+05:30  INFO 23836 --- [powervision-ai] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-15T14:32:07.298+05:30  INFO 23836 --- [powervision-ai] [           main] P.backend.BackendApplicationTests        : Started BackendApplicationTests in 1.498 seconds (process running for 28.296)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.546 s -- in PowerVisionAI.backend.BackendApplicationTests
+[INFO] Running PowerVisionAI.backend.RegistrationControllerIntegrationTests
+2026-12-15T14:32:07.345+05:30  INFO 23836 --- [powervision-ai] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [PowerVisionAI.backend.RegistrationControllerIntegrationTests]: RegistrationControllerIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-15T14:32:07.365+05:30  INFO 23836 --- [powervision-ai] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration PowerVisionAI.backend.BackendApplication for test class PowerVisionAI.backend.RegistrationControllerIntegrationTests
+2026-12-15T14:32:07.382+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-15T14:32:07.444+05:30  INFO 23836 --- [powervision-ai] [           main] b.RegistrationControllerIntegrationTests : Starting RegistrationControllerIntegrationTests using Java 25.0.1 with PID 23836 (started by gowry in C:\Users\gowry\Desktop\PowerAI\backend)
+2026-12-15T14:32:07.446+05:30  INFO 23836 --- [powervision-ai] [           main] b.RegistrationControllerIntegrationTests : The following 1 profile is active: "test"
+2026-12-15T14:32:07.862+05:30  INFO 23836 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15T14:32:07.897+05:30  INFO 23836 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 26 ms. Found 3 JPA repository interfaces.
+2026-12-15T14:32:08.056+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-15T14:32:08.097+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15T14:32:08.097+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-15T14:32:08.097+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:powervision_test_db user=SA
+2026-12-15T14:32:08.097+05:30  INFO 23836 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-15T14:32:08.104+05:30  WARN 23836 --- [powervision-ai] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-15T14:32:08.105+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:powervision_test_db]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: POWERVISION_TEST_DB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15T14:32:08.287+05:30  INFO 23836 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15T14:32:08.311+05:30  INFO 23836 --- [powervision-ai] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15T14:32:08.501+05:30  WARN 23836 --- [powervision-ai] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-15T14:32:08.580+05:30  WARN 23836 --- [powervision-ai] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 982a0379-d0b6-439e-b3c5-2bc24dba111f
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-15T14:32:08.583+05:30  INFO 23836 --- [powervision-ai] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-15T14:32:08.809+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-15T14:32:08.809+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-15T14:32:08.815+05:30  INFO 23836 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-15T14:32:08.861+05:30  INFO 23836 --- [powervision-ai] [           main] b.RegistrationControllerIntegrationTests : Started RegistrationControllerIntegrationTests in 1.483 seconds (process running for 29.86)
+2026-12-15T14:32:08.900+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/register | AuthorizationHeaderPresent=false
+2026-12-15T14:32:08.900+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/register | Reason=Missing bearer header
+2026-12-15T14:32:09.025+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/register | AuthorizationHeaderPresent=false
+2026-12-15T14:32:09.025+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/register | Reason=Missing bearer header
+2026-12-15T14:32:09.054+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/register | AuthorizationHeaderPresent=false
+2026-12-15T14:32:09.054+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/register | Reason=Missing bearer header
+2026-12-15T14:32:09.519+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T14:32:09.521+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/login | Reason=Missing bearer header
+2026-12-15T14:32:10.013+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/register | AuthorizationHeaderPresent=false
+2026-12-15T14:32:10.013+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/register | Reason=Missing bearer header
+2026-12-15T14:32:10.501+05:30  INFO 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/register | AuthorizationHeaderPresent=false
+2026-12-15T14:32:10.501+05:30  WARN 23836 --- [powervision-ai] [           main] P.b.security.JwtAuthenticationFilter     : JWT SKIPPED | Method=POST | URI=/api/auth/register | Reason=Missing bearer header
+2026-12-15T14:32:10.509+05:30  WARN 23836 --- [powervision-ai] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> PowerVisionAI.backend.controller.AuthController.register(PowerVisionAI.backend.dto.auth.RegistrationRequest) with 4 errors: [Field error in object 'registrationRequest' on field 'fullName': rejected value []; codes [NotBlank.registrationRequest.fullName,NotBlank.fullName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.fullName,fullName]; arguments []; default message [fullName]]; default message [Full name is required]] [Field error in object 'registrationRequest' on field 'email': rejected value [invalid-email]; codes [Email.registrationRequest.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@6fcf679f,.*]; default message [Please provide a valid email address]] [Field error in object 'registrationRequest' on field 'username': rejected value [ab]; codes [Size.registrationRequest.username,Size.username,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.username,username]; arguments []; default message [username],50,3]; default message [Username must be between 3 and 50 characters]] [Field error in object 'registrationRequest' on field 'password': rejected value [123]; codes [Size.registrationRequest.password,Size.password,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.password,password]; arguments []; default message [password],72,6]; default message [Password must be between 6 and 72 characters]] ]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.190 s -- in PowerVisionAI.backend.RegistrationControllerIntegrationTests
+[INFO] Running PowerVisionAI.backend.service.UserLoginServiceUnitTests
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.353 s -- in PowerVisionAI.backend.service.UserLoginServiceUnitTests
+[INFO] Running PowerVisionAI.backend.service.UserRegistrationServiceUnitTests
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.048 s -- in PowerVisionAI.backend.service.UserRegistrationServiceUnitTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  44.933 s
+[INFO] Finished at: 2026-12-15T14:32:12+05:30
+[INFO] ------------------------------------------------------------------------
+
+
+MAVEN EXIT CODE: 0
+
+
+==================================================
+FINAL GIT STATUS
+==================================================
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+
+
+
+==================================================
+COLLECTION SUMMARY
+==================================================
+Main Java files: 27
+Test Java files: 5
+Maven exit code: 0
+Completed: 12/15/2026 14:32:12
+
+
+==================================================
+MAVEN CLEAN TEST
+==================================================
+
+MAVEN EXIT CODE: -1
+
+
+==================================================
+FINAL GIT STATUS
+==================================================
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+
+
+
+==================================================
+COLLECTION COMPLETE
+==================================================
+Completed: 12/15/2026 14:34:14
+C:\Users\gowry\AppData\Local\Temp\PVE-JWT-SOURCE-INSPECTION.txt
+
+
+FINAL MAVEN EXIT CODE: -1

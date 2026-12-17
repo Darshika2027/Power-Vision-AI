@@ -1,0 +1,33 @@
+﻿POWER VISION AI - SPRINT 1 FINAL QA REPORT
+Date: 12/15/2026 13:46:31
+Branch: sprint-1-qa-testing
+
+Total tests: 23
+Passed: 14
+Failed: 9
+
+DETAILED RESULTS
+==========================================
+[PASSED] Git branch - sprint-1-qa-testing
+[PASSED] Git source safety - Other changes: 0
+[PASSED] Maven clean test - Exit code: 0
+[PASSED] PostgreSQL port 5432 - localhost:5432
+[PASSED] Backend port 8080 - localhost:8080
+[PASSED] Login API - HTTP 200; token received: True
+[FAILED] GET auth/me - HTTP 401
+[FAILED] GET products - HTTP 401
+[FAILED] GET suppliers - HTTP 401
+[FAILED] Product search - HTTP 401
+[FAILED] Supplier search - HTTP 401
+[FAILED] Empty product request - Expected 400; received 401
+[FAILED] Empty supplier request - Expected 400; received 401
+[FAILED] Unknown product ID - Expected 404; received 401
+[FAILED] Unknown supplier ID - Expected 404; received 401
+[PASSED] Missing JWT products - HTTP 401
+[PASSED] Missing JWT suppliers - HTTP 401
+[PASSED] Invalid JWT products - HTTP 401
+[PASSED] Invalid JWT suppliers - HTTP 401
+[PASSED] Missing JWT auth/me - HTTP 401
+[PASSED] Angular production build - Exit code: 0
+[PASSED] Angular dev server port - localhost:4200
+[PASSED] CORS preflight - HTTP 200; Allow-Origin: http://localhost:4200
