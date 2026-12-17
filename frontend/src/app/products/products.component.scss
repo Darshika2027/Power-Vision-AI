@@ -1,4 +1,4 @@
-﻿:host {
+:host {
   display: block;
   min-height: 100vh;
   color: #e5edf9;
@@ -569,5 +569,215 @@ tbody tr:hover {
 
   .stat-card {
     min-height: 65px;
+  }
+}
+
+/* ==========================================
+   PRODUCT CATEGORY FILTERING
+   ========================================== */
+
+.catalogue-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+
+  h3 {
+    margin-bottom: 5px;
+  }
+
+  p {
+    color: #8b95a8;
+    font-size: 13px;
+  }
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+
+  input,
+  select {
+    min-height: 42px;
+    border: 1px solid #30394d;
+    border-radius: 8px;
+    padding: 0 12px;
+    background: #101a2d;
+    color: #e5eaf3;
+    outline: none;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: #7c5cff;
+    box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.15);
+  }
+
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+  }
+
+  .category-select {
+    min-width: 170px;
+  }
+}
+
+.clear-filter-button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid #7c5cff;
+  border-radius: 8px;
+  background: transparent;
+  color: #a996ff;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-filter-button:hover {
+  background: rgba(124, 92, 255, 0.15);
+}
+
+.selected-category-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border: 1px solid #34305b;
+  border-radius: 8px;
+  background: rgba(124, 92, 255, 0.08);
+  color: #cbd3e1;
+  font-size: 13px;
+
+  strong {
+    color: #b7a8ff;
+  }
+
+  button {
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    color: #a996ff;
+    cursor: pointer;
+  }
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  background: rgba(56, 189, 248, 0.10);
+  color: #38bdf8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.empty-state {
+  padding: 45px 15px !important;
+  text-align: center;
+  color: #9aa5b8;
+
+  .empty-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  strong {
+    display: block;
+    color: #e5eaf3;
+    font-size: 16px;
+  }
+
+  p {
+    margin: 8px 0 15px;
+    font-size: 13px;
+  }
+
+  button {
+    padding: 9px 15px;
+    border: 1px solid #7c5cff;
+    border-radius: 7px;
+    background: transparent;
+    color: #a996ff;
+    cursor: pointer;
+  }
+}
+
+.loading-state,
+.error-message,
+.success-message {
+  margin: 15px 0;
+  padding: 12px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.loading-state {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.error-message {
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.08);
+}
+
+.success-message {
+  color: #4ade80;
+  background: rgba(74, 222, 128, 0.08);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .delete-button {
+    color: #f87171;
+  }
+}
+
+.add-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+
+    input,
+    select,
+    button {
+      width: 100%;
+    }
+  }
+
+  .selected-category-info {
+    align-items: flex-start;
+    flex-direction: column;
+
+    button {
+      margin-left: 0;
+    }
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
   }
 }
