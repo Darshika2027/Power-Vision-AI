@@ -1,0 +1,1450 @@
+﻿POWER VISION AI - T06 ERROR ANALYSIS
+Generated: 12/05/2026 22:15:37
+Project: C:\Users\gowry\Desktop\PowerAI
+
+===== ANGULAR UNIT TESTS =====
+
+> frontend@0.0.0 test
+> ng test --watch=false
+
+Γ¥» Building...
+Γ£ö Building...
+Application bundle generation complete. [2.431 seconds] - 2026-12-05T16:45:43.516Z
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/gowry/Desktop/PowerAI/frontend[39m
+
+ [32mΓ£ô[39m [30m[43m frontend [49m[39m src/app/app.spec.ts [2m([22m[2m1 test[22m[2m)[22m[32m 86[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m   Start at [22m 22:15:44
+[2m   Duration [22m 3.11s[2m (environment 75%, setup 16%, import 4%, tests 3%, transform 1%)[22m
+
+
+
+===== ANGULAR PRODUCTION BUILD =====
+
+> frontend@0.0.0 build
+> ng build
+
+Γ¥» Building...
+Γ£ö Building...
+Initial chunk files | Names           |  Raw size | Estimated transfer size
+chunk-ZSSCJMFL.js   | -               | 157.75 kB |                45.80 kB
+main-43FMJFJA.js    | main            |  84.17 kB |                21.52 kB
+styles-UENNNEOW.css | styles          | 110 bytes |               110 bytes
+
+                    | Initial total   | 242.03 kB |                67.43 kB
+
+Lazy chunk files    | Names           |  Raw size | Estimated transfer size
+chunk-YRRFO3NB.js   | login-component | 637.19 kB |               134.25 kB
+
+Application bundle generation complete. [4.679 seconds] - 2026-12-05T16:45:53.428Z
+
+Output location: C:\Users\gowry\Desktop\PowerAI\frontend\dist\frontend
+
+
+
+===== SPRING BOOT TESTS USING MAVEN WRAPPER =====
+[INFO] Scanning for projects...
+[INFO] Loaded 24764 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] 
+[INFO] ----------------------< com.powervision:backend >-----------------------
+[INFO] Building  0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ backend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ backend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ backend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ backend ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running PowerVisionAI.backend.AuthControllerIntegrationTests
+22:16:02.815 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [PowerVisionAI.backend.AuthControllerIntegrationTests]: AuthControllerIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:16:03.082 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration PowerVisionAI.backend.BackendApplication for test class PowerVisionAI.backend.AuthControllerIntegrationTests
+22:16:03.390 [main] INFO org.springframework.boot.devtools.restart.RestartApplicationListener -- Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-05T22:16:03.888+05:30  INFO 16796 --- [powervision-ai] [           main] P.b.AuthControllerIntegrationTests       : Starting AuthControllerIntegrationTests using Java 25.0.1 with PID 16796 (started by gowry in C:\Users\gowry\Desktop\PowerAI\backend)
+2026-12-05T22:16:03.892+05:30  INFO 16796 --- [powervision-ai] [           main] P.b.AuthControllerIntegrationTests       : The following 1 profile is active: "test"
+2026-12-05T22:16:05.204+05:30  INFO 16796 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T22:16:05.293+05:30  INFO 16796 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 72 ms. Found 1 JPA repository interface.
+2026-12-05T22:16:06.146+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T22:16:06.286+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-12-05T22:16:07.320+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T22:16:07.383+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-05T22:16:07.730+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:powervision_test_db user=SA
+2026-12-05T22:16:07.733+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-05T22:16:07.780+05:30  WARN 16796 --- [powervision-ai] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-05T22:16:07.825+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:powervision_test_db]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: POWERVISION_TEST_DB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T22:16:09.382+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T22:16:09.452+05:30  INFO 16796 --- [powervision-ai] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T22:16:09.639+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-05T22:16:10.209+05:30  WARN 16796 --- [powervision-ai] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-05T22:16:10.484+05:30  WARN 16796 --- [powervision-ai] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: f0e4fade-b4eb-4120-b5d1-5d09ffecc1af
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T22:16:10.497+05:30  INFO 16796 --- [powervision-ai] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T22:16:11.525+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T22:16:11.527+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T22:16:11.535+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 7 ms
+2026-12-05T22:16:11.733+05:30  INFO 16796 --- [powervision-ai] [           main] P.b.AuthControllerIntegrationTests       : Started AuthControllerIntegrationTests in 8.362 seconds (process running for 10.628)
+mvnw.cmd : Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in 
+future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's 
+documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+At line:41 char:19
++         $Output = & $Executable @Arguments 2>&1
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Mockito is curr...ockito.html#0.3:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap 
+classpath has been appended
+WARNING: A Java agent has been loaded dynamically 
+(C:\Users\gowry\.m2\repository\net\bytebuddy\byte-buddy-agent\1.18.17\byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more 
+information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-05T22:16:18.045+05:30  WARN 16796 --- [powervision-ai] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> PowerVisionAI.backend.controller.AuthController.login(PowerVisionAI.backend.dto.auth.LoginRequest) with 2 errors: [Field error in object 'loginRequest' on field 'password': rejected value []; codes [NotBlank.loginRequest.password,NotBlank.password,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.password,password]; arguments []; default message [password]]; default message [Password is required.]] [Field error in object 'loginRequest' on field 'username': rejected value []; codes [NotBlank.loginRequest.username,NotBlank.username,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [loginRequest.username,username]; arguments []; default message [username]]; default message [Username or email is required.]] ]
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 15.59 s -- in PowerVisionAI.backend.AuthControllerIntegrationTests
+[INFO] Running PowerVisionAI.backend.BackendApplicationTests
+2026-12-05T22:16:18.070+05:30  INFO 16796 --- [powervision-ai] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [PowerVisionAI.backend.BackendApplicationTests]: BackendApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T22:16:18.077+05:30  INFO 16796 --- [powervision-ai] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration PowerVisionAI.backend.BackendApplication for test class PowerVisionAI.backend.BackendApplicationTests
+2026-12-05T22:16:18.090+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-05T22:16:18.143+05:30  INFO 16796 --- [powervision-ai] [           main] P.backend.BackendApplicationTests        : Starting BackendApplicationTests using Java 25.0.1 with PID 16796 (started by gowry in C:\Users\gowry\Desktop\PowerAI\backend)
+2026-12-05T22:16:18.145+05:30  INFO 16796 --- [powervision-ai] [           main] P.backend.BackendApplicationTests        : The following 1 profile is active: "test"
+2026-12-05T22:16:18.535+05:30  INFO 16796 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T22:16:18.564+05:30  INFO 16796 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 24 ms. Found 1 JPA repository interface.
+2026-12-05T22:16:18.721+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T22:16:18.753+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T22:16:18.756+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Starting...
+2026-12-05T22:16:18.758+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-2 - Added connection conn10: url=jdbc:h2:mem:powervision_test_db user=SA
+2026-12-05T22:16:18.760+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-2 - Start completed.
+2026-12-05T22:16:18.761+05:30  WARN 16796 --- [powervision-ai] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-05T22:16:18.763+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:powervision_test_db]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: POWERVISION_TEST_DB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T22:16:18.835+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T22:16:18.846+05:30  INFO 16796 --- [powervision-ai] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T22:16:18.933+05:30  WARN 16796 --- [powervision-ai] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-05T22:16:18.989+05:30  WARN 16796 --- [powervision-ai] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: 7ca9a26d-2d74-4bc0-b0ac-a36c24e25000
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T22:16:18.992+05:30  INFO 16796 --- [powervision-ai] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T22:16:19.214+05:30  INFO 16796 --- [powervision-ai] [           main] P.backend.BackendApplicationTests        : Started BackendApplicationTests in 1.124 seconds (process running for 18.11)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.159 s -- in PowerVisionAI.backend.BackendApplicationTests
+[INFO] Running PowerVisionAI.backend.RegistrationControllerIntegrationTests
+2026-12-05T22:16:19.232+05:30  INFO 16796 --- [powervision-ai] [           main] t.c.s.AnnotationConfigContextLoaderUtils : Could not detect default configuration classes for test class [PowerVisionAI.backend.RegistrationControllerIntegrationTests]: RegistrationControllerIntegrationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-12-05T22:16:19.240+05:30  INFO 16796 --- [powervision-ai] [           main] .b.t.c.SpringBootTestContextBootstrapper : Found @SpringBootConfiguration PowerVisionAI.backend.BackendApplication for test class PowerVisionAI.backend.RegistrationControllerIntegrationTests
+2026-12-05T22:16:19.248+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.b.d.r.RestartApplicationListener     : Restart disabled due to context in which it is running
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+2026-12-05T22:16:19.295+05:30  INFO 16796 --- [powervision-ai] [           main] b.RegistrationControllerIntegrationTests : Starting RegistrationControllerIntegrationTests using Java 25.0.1 with PID 16796 (started by gowry in C:\Users\gowry\Desktop\PowerAI\backend)
+2026-12-05T22:16:19.298+05:30  INFO 16796 --- [powervision-ai] [           main] b.RegistrationControllerIntegrationTests : The following 1 profile is active: "test"
+2026-12-05T22:16:19.792+05:30  INFO 16796 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-05T22:16:19.816+05:30  INFO 16796 --- [powervision-ai] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 20 ms. Found 1 JPA repository interface.
+2026-12-05T22:16:19.982+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-05T22:16:20.032+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-05T22:16:20.035+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Starting...
+2026-12-05T22:16:20.037+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-3 - Added connection conn20: url=jdbc:h2:mem:powervision_test_db user=SA
+2026-12-05T22:16:20.038+05:30  INFO 16796 --- [powervision-ai] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-3 - Start completed.
+2026-12-05T22:16:20.040+05:30  WARN 16796 --- [powervision-ai] [           main] org.hibernate.orm.deprecation            : HHH90000025: H2Dialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-05T22:16:20.042+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:powervision_test_db]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: POWERVISION_TEST_DB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-05T22:16:20.126+05:30  INFO 16796 --- [powervision-ai] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-05T22:16:20.136+05:30  INFO 16796 --- [powervision-ai] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-05T22:16:20.221+05:30  WARN 16796 --- [powervision-ai] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-05T22:16:20.276+05:30  WARN 16796 --- [powervision-ai] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+
+Using generated security password: a647f625-7fd2-4a40-91d6-d0c238170a84
+
+This generated password is for development use only. Your security configuration must be updated before running your application in production.
+
+2026-12-05T22:16:20.279+05:30  INFO 16796 --- [powervision-ai] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+2026-12-05T22:16:20.473+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-12-05T22:16:20.474+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-12-05T22:16:20.479+05:30  INFO 16796 --- [powervision-ai] [           main] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 4 ms
+2026-12-05T22:16:20.519+05:30  INFO 16796 --- [powervision-ai] [           main] b.RegistrationControllerIntegrationTests : Started RegistrationControllerIntegrationTests in 1.272 seconds (process running for 19.415)
+2026-12-05T22:16:21.592+05:30  WARN 16796 --- [powervision-ai] [           main] .w.s.m.s.DefaultHandlerExceptionResolver : Resolved [org.springframework.web.bind.MethodArgumentNotValidException: Validation failed for argument [0] in public org.springframework.http.ResponseEntity<?> PowerVisionAI.backend.controller.AuthController.register(PowerVisionAI.backend.dto.auth.RegistrationRequest) with 4 errors: [Field error in object 'registrationRequest' on field 'password': rejected value [123]; codes [Size.registrationRequest.password,Size.password,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.password,password]; arguments []; default message [password],72,6]; default message [Password must be between 6 and 72 characters]] [Field error in object 'registrationRequest' on field 'email': rejected value [invalid-email]; codes [Email.registrationRequest.email,Email.email,Email.java.lang.String,Email]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.email,email]; arguments []; default message [email],[Ljakarta.validation.constraints.Pattern$Flag;@539f0729,.*]; default message [Please provide a valid email address]] [Field error in object 'registrationRequest' on field 'fullName': rejected value []; codes [NotBlank.registrationRequest.fullName,NotBlank.fullName,NotBlank.java.lang.String,NotBlank]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.fullName,fullName]; arguments []; default message [fullName]]; default message [Full name is required]] [Field error in object 'registrationRequest' on field 'username': rejected value [ab]; codes [Size.registrationRequest.username,Size.username,Size.java.lang.String,Size]; arguments [org.springframework.context.support.DefaultMessageSourceResolvable: codes [registrationRequest.username,username]; arguments []; default message [username],50,3]; default message [Username must be between 3 and 50 characters]] ]
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.370 s -- in PowerVisionAI.backend.RegistrationControllerIntegrationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  24.047 s
+[INFO] Finished at: 2026-12-05T22:16:21+05:30
+[INFO] ------------------------------------------------------------------------
+
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java =====
+Line 1: package PowerVisionAI.backend.config;
+Line 2: 
+Line 3: import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+Line 4: 
+Line 5: import org.springframework.context.annotation.Bean;
+Line 6: import org.springframework.context.annotation.Configuration;
+Line 7: import org.springframework.http.HttpMethod;
+Line 8: import org.springframework.http.HttpStatus;
+Line 9: import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+Line 10: 
+Line 11: import org.springframework.web.cors.CorsConfiguration;
+Line 12: import org.springframework.web.cors.CorsConfigurationSource;
+Line 13: import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+Line 14: 
+Line 15: import org.springframework.security.config.Customizer;
+Line 16: import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+Line 17: import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+Line 18: import org.springframework.security.config.http.SessionCreationPolicy;
+Line 19: 
+Line 20: import org.springframework.security.web.SecurityFilterChain;
+Line 21: import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+Line 22: 
+Line 23: import java.util.List;
+Line 24: 
+Line 25: @Configuration
+Line 26: @EnableWebSecurity
+Line 27: public class SecurityConfig {
+Line 28: 
+Line 29: private final JwtAuthenticationFilter jwtAuthenticationFilter;
+Line 30: 
+Line 31: public SecurityConfig(
+Line 32: JwtAuthenticationFilter jwtAuthenticationFilter
+Line 33: ) {
+Line 34: this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+Line 35: }
+Line 36: 
+Line 37: @Bean
+Line 38: public CorsConfigurationSource corsConfigurationSource() {
+Line 39: 
+Line 40: CorsConfiguration configuration = new CorsConfiguration();
+Line 41: 
+Line 42: configuration.setAllowedOrigins(List.of(
+Line 43: "http://localhost:4200",
+Line 44: "http://127.0.0.1:4200"
+Line 45: ));
+Line 46: 
+Line 47: configuration.setAllowedMethods(List.of(
+Line 48: "GET",
+Line 49: "POST",
+Line 50: "OPTIONS"
+Line 51: ));
+Line 52: 
+Line 53: configuration.setAllowedHeaders(List.of(
+Line 54: "Authorization",
+Line 55: "Content-Type",
+Line 56: "Accept"
+Line 57: ));
+Line 58: 
+Line 59: configuration.setAllowCredentials(false);
+Line 60: configuration.setMaxAge(3600L);
+Line 61: 
+Line 62: UrlBasedCorsConfigurationSource source =
+Line 63: new UrlBasedCorsConfigurationSource();
+Line 64: 
+Line 65: source.registerCorsConfiguration("/**", configuration);
+Line 66: 
+Line 67: return source;
+Line 68: }
+Line 69: 
+Line 70: @Bean
+Line 71: public SecurityFilterChain securityFilterChain(
+Line 72: HttpSecurity http
+Line 73: ) throws Exception {
+Line 74: 
+Line 75: http
+Line 76: .cors(Customizer.withDefaults())
+Line 77: .csrf(csrf -> csrf.disable())
+Line 78: .formLogin(form -> form.disable())
+Line 79: .httpBasic(basic -> basic.disable())
+Line 80: .sessionManagement(session ->
+Line 81: session.sessionCreationPolicy(
+Line 82: SessionCreationPolicy.STATELESS
+Line 83: )
+Line 84: )
+Line 85: .exceptionHandling(exception -> exception
+Line 86: .authenticationEntryPoint(
+Line 87: new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+Line 88: )
+Line 89: )
+Line 90: .authorizeHttpRequests(auth -> auth
+Line 91: .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+Line 92: .requestMatchers(
+Line 93: HttpMethod.POST,
+Line 94: "/api/auth/login",
+Line 95: "/api/auth/register"
+Line 96: ).permitAll()
+Line 97: .requestMatchers(
+Line 98: HttpMethod.GET,
+Line 99: "/api/auth/me"
+Line 100: ).authenticated()
+Line 101: .anyRequest().denyAll()
+Line 102: )
+Line 103: .addFilterBefore(
+Line 104: jwtAuthenticationFilter,
+Line 105: UsernamePasswordAuthenticationFilter.class
+Line 106: );
+Line 107: 
+Line 108: return http.build();
+Line 109: }
+Line 110: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java =====
+Line 1: package PowerVisionAI.backend.controller;
+Line 2: 
+Line 3: import PowerVisionAI.backend.dto.auth.LoginRequest;
+Line 4: import PowerVisionAI.backend.dto.auth.LoginResponse;
+Line 5: import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+Line 6: import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+Line 7: import PowerVisionAI.backend.service.UserLoginService;
+Line 8: import PowerVisionAI.backend.service.UserRegistrationService;
+Line 9: 
+Line 10: import jakarta.validation.Valid;
+Line 11: 
+Line 12: import org.springframework.http.HttpStatus;
+Line 13: import org.springframework.http.ResponseEntity;
+Line 14: import org.springframework.security.authentication.BadCredentialsException;
+Line 15: import org.springframework.web.bind.annotation.*;
+Line 16: 
+Line 17: import java.util.Map;
+Line 18: 
+Line 19: @RestController
+Line 20: @RequestMapping("/api/auth")
+Line 21: public class AuthController {
+Line 22: 
+Line 23: private final UserLoginService userLoginService;
+Line 24: private final UserRegistrationService userRegistrationService;
+Line 25: 
+Line 26: public AuthController(
+Line 27: UserLoginService userLoginService,
+Line 28: UserRegistrationService userRegistrationService
+Line 29: ) {
+Line 30: this.userLoginService = userLoginService;
+Line 31: this.userRegistrationService = userRegistrationService;
+Line 32: }
+Line 33: 
+Line 34: @PostMapping("/register")
+Line 35: public ResponseEntity<?> register(
+Line 36: @Valid @RequestBody RegistrationRequest request
+Line 37: ) {
+Line 38: try {
+Line 39: RegistrationResponse response =
+Line 40: userRegistrationService.register(request);
+Line 41: 
+Line 42: return ResponseEntity
+Line 43: .status(HttpStatus.CREATED)
+Line 44: .body(response);
+Line 45: 
+Line 46: } catch (IllegalArgumentException exception) {
+Line 47: return ResponseEntity
+Line 48: .status(HttpStatus.CONFLICT)
+Line 49: .body(Map.of("message", exception.getMessage()));
+Line 50: }
+Line 51: }
+Line 52: 
+Line 53: @PostMapping("/login")
+Line 54: public ResponseEntity<?> login(
+Line 55: @Valid @RequestBody LoginRequest request
+Line 56: ) {
+Line 57: try {
+Line 58: LoginResponse response = userLoginService.login(
+Line 59: request.username(),
+Line 60: request.password()
+Line 61: );
+Line 62: 
+Line 63: return ResponseEntity.ok(response);
+Line 64: 
+Line 65: } catch (BadCredentialsException exception) {
+Line 66: return ResponseEntity
+Line 67: .status(HttpStatus.UNAUTHORIZED)
+Line 68: .body(Map.of(
+Line 69: "message",
+Line 70: "Invalid username/email or password."
+Line 71: ));
+Line 72: }
+Line 73: }
+Line 74: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java =====
+Line 1: package PowerVisionAI.backend.controller;
+Line 2: 
+Line 3: import org.springframework.security.core.Authentication;
+Line 4: 
+Line 5: import org.springframework.web.bind.annotation.GetMapping;
+Line 6: import org.springframework.web.bind.annotation.RequestMapping;
+Line 7: import org.springframework.web.bind.annotation.RestController;
+Line 8: 
+Line 9: import java.util.Map;
+Line 10: 
+Line 11: @RestController
+Line 12: @RequestMapping("/api/auth")
+Line 13: public class AuthenticatedUserController {
+Line 14: 
+Line 15: @GetMapping("/me")
+Line 16: public Map<String, String> getCurrentUser(
+Line 17: Authentication authentication
+Line 18: ) {
+Line 19: return Map.of(
+Line 20: "username",
+Line 21: authentication.getName()
+Line 22: );
+Line 23: }
+Line 24: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\entity\User.java =====
+Line 1: package PowerVisionAI.backend.entity;
+Line 2: 
+Line 3: import jakarta.persistence.*;
+Line 4: import java.time.LocalDateTime;
+Line 5: 
+Line 6: @Entity
+Line 7: @Table(
+Line 8: name = "users",
+Line 9: uniqueConstraints = {
+Line 10: @UniqueConstraint(name = "uk_users_username", columnNames = "username"),
+Line 11: @UniqueConstraint(name = "uk_users_email", columnNames = "email")
+Line 12: }
+Line 13: )
+Line 14: public class User {
+Line 15: 
+Line 16: @Id
+Line 17: @GeneratedValue(strategy = GenerationType.IDENTITY)
+Line 18: private Long id;
+Line 19: 
+Line 20: @Column(name = "full_name", nullable = false, length = 120)
+Line 21: private String fullName;
+Line 22: 
+Line 23: @Column(nullable = false, length = 50)
+Line 24: private String username;
+Line 25: 
+Line 26: @Column(nullable = false, length = 150)
+Line 27: private String email;
+Line 28: 
+Line 29: @Column(name = "password_hash", nullable = false, length = 255)
+Line 30: private String passwordHash;
+Line 31: 
+Line 32: @Column(nullable = false)
+Line 33: private boolean enabled = true;
+Line 34: 
+Line 35: @Column(name = "created_at", nullable = false, updatable = false)
+Line 36: private LocalDateTime createdAt;
+Line 37: 
+Line 38: @Column(name = "updated_at", nullable = false)
+Line 39: private LocalDateTime updatedAt;
+Line 40: 
+Line 41: protected User() {
+Line 42: }
+Line 43: 
+Line 44: public User(String fullName, String username, String email, String passwordHash) {
+Line 45: this.fullName = fullName;
+Line 46: this.username = username;
+Line 47: this.email = email;
+Line 48: this.passwordHash = passwordHash;
+Line 49: this.enabled = true;
+Line 50: }
+Line 51: 
+Line 52: @PrePersist
+Line 53: protected void onCreate() {
+Line 54: LocalDateTime now = LocalDateTime.now();
+Line 55: this.createdAt = now;
+Line 56: this.updatedAt = now;
+Line 57: }
+Line 58: 
+Line 59: @PreUpdate
+Line 60: protected void onUpdate() {
+Line 61: this.updatedAt = LocalDateTime.now();
+Line 62: }
+Line 63: 
+Line 64: public Long getId() {
+Line 65: return id;
+Line 66: }
+Line 67: 
+Line 68: public String getFullName() {
+Line 69: return fullName;
+Line 70: }
+Line 71: 
+Line 72: public void setFullName(String fullName) {
+Line 73: this.fullName = fullName;
+Line 74: }
+Line 75: 
+Line 76: public String getUsername() {
+Line 77: return username;
+Line 78: }
+Line 79: 
+Line 80: public void setUsername(String username) {
+Line 81: this.username = username;
+Line 82: }
+Line 83: 
+Line 84: public String getEmail() {
+Line 85: return email;
+Line 86: }
+Line 87: 
+Line 88: public void setEmail(String email) {
+Line 89: this.email = email;
+Line 90: }
+Line 91: 
+Line 92: public String getPasswordHash() {
+Line 93: return passwordHash;
+Line 94: }
+Line 95: 
+Line 96: public void setPasswordHash(String passwordHash) {
+Line 97: this.passwordHash = passwordHash;
+Line 98: }
+Line 99: 
+Line 100: public boolean isEnabled() {
+Line 101: return enabled;
+Line 102: }
+Line 103: 
+Line 104: public void setEnabled(boolean enabled) {
+Line 105: this.enabled = enabled;
+Line 106: }
+Line 107: 
+Line 108: public LocalDateTime getCreatedAt() {
+Line 109: return createdAt;
+Line 110: }
+Line 111: 
+Line 112: public LocalDateTime getUpdatedAt() {
+Line 113: return updatedAt;
+Line 114: }
+Line 115: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\repository\UserRepository.java =====
+Line 1: package PowerVisionAI.backend.repository;
+Line 2: 
+Line 3: import PowerVisionAI.backend.entity.User;
+Line 4: import org.springframework.data.jpa.repository.JpaRepository;
+Line 5: 
+Line 6: import java.util.Optional;
+Line 7: 
+Line 8: public interface UserRepository extends JpaRepository<User, Long> {
+Line 9: 
+Line 10: Optional<User> findByUsernameIgnoreCase(String username);
+Line 11: 
+Line 12: Optional<User> findByEmailIgnoreCase(String email);
+Line 13: 
+Line 14: Optional<User> findByUsernameIgnoreCaseOrEmailIgnoreCase(
+Line 15: String username,
+Line 16: String email
+Line 17: );
+Line 18: 
+Line 19: boolean existsByUsernameIgnoreCase(String username);
+Line 20: 
+Line 21: boolean existsByEmailIgnoreCase(String email);
+Line 22: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java =====
+Line 1: package PowerVisionAI.backend.security;
+Line 2: 
+Line 3: import PowerVisionAI.backend.entity.User;
+Line 4: import PowerVisionAI.backend.repository.UserRepository;
+Line 5: import PowerVisionAI.backend.service.JwtService;
+Line 6: 
+Line 7: import io.jsonwebtoken.JwtException;
+Line 8: 
+Line 9: import jakarta.servlet.FilterChain;
+Line 10: import jakarta.servlet.ServletException;
+Line 11: import jakarta.servlet.http.HttpServletRequest;
+Line 12: import jakarta.servlet.http.HttpServletResponse;
+Line 13: 
+Line 14: import org.springframework.http.HttpHeaders;
+Line 15: import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+Line 16: import org.springframework.security.core.context.SecurityContextHolder;
+Line 17: import org.springframework.stereotype.Component;
+Line 18: import org.springframework.web.filter.OncePerRequestFilter;
+Line 19: 
+Line 20: import java.io.IOException;
+Line 21: import java.util.List;
+Line 22: 
+Line 23: @Component
+Line 24: public class JwtAuthenticationFilter extends OncePerRequestFilter {
+Line 25: 
+Line 26: private final JwtService jwtService;
+Line 27: private final UserRepository userRepository;
+Line 28: 
+Line 29: public JwtAuthenticationFilter(
+Line 30: JwtService jwtService,
+Line 31: UserRepository userRepository
+Line 32: ) {
+Line 33: this.jwtService = jwtService;
+Line 34: this.userRepository = userRepository;
+Line 35: }
+Line 36: 
+Line 37: @Override
+Line 38: protected void doFilterInternal(
+Line 39: HttpServletRequest request,
+Line 40: HttpServletResponse response,
+Line 41: FilterChain filterChain
+Line 42: ) throws ServletException, IOException {
+Line 43: 
+Line 44: String authorizationHeader =
+Line 45: request.getHeader(HttpHeaders.AUTHORIZATION);
+Line 46: 
+Line 47: if (authorizationHeader == null
+Line 48: || !authorizationHeader.startsWith("Bearer ")) {
+Line 49: filterChain.doFilter(request, response);
+Line 50: return;
+Line 51: }
+Line 52: 
+Line 53: String token = [REDACTED]
+Line 54: 
+Line 55: try {
+Line 56: 
+Line 57: if (token.isBlank()) {
+Line 58: unauthorized(response);
+Line 59: return;
+Line 60: }
+Line 61: 
+Line 62: String username = jwtService.extractUsername(token);
+Line 63: 
+Line 64: if (username == null || username.isBlank()) {
+Line 65: unauthorized(response);
+Line 66: return;
+Line 67: }
+Line 68: 
+Line 69: User user = userRepository
+Line 70: .findByUsernameIgnoreCase(username)
+Line 71: .filter(User::isEnabled)
+Line 72: .orElse(null);
+Line 73: 
+Line 74: if (user == null
+Line 75: || !jwtService.isTokenValid(
+Line 76: token,
+Line 77: user.getUsername()
+Line 78: )) {
+Line 79: unauthorized(response);
+Line 80: return;
+Line 81: }
+Line 82: 
+Line 83: if (SecurityContextHolder.getContext()
+Line 84: .getAuthentication() == null) {
+Line 85: 
+Line 86: UsernamePasswordAuthenticationToken authentication =
+Line 87: new UsernamePasswordAuthenticationToken(
+Line 88: user.getUsername(),
+Line 89: null,
+Line 90: List.of()
+Line 91: );
+Line 92: 
+Line 93: SecurityContextHolder.getContext()
+Line 94: .setAuthentication(authentication);
+Line 95: }
+Line 96: 
+Line 97: filterChain.doFilter(request, response);
+Line 98: 
+Line 99: } catch (JwtException | IllegalArgumentException exception) {
+Line 100: 
+Line 101: unauthorized(response);
+Line 102: }
+Line 103: }
+Line 104: 
+Line 105: private void unauthorized(HttpServletResponse response)
+Line 106: throws IOException {
+Line 107: 
+Line 108: SecurityContextHolder.clearContext();
+Line 109: 
+Line 110: response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+Line 111: response.setContentType("application/json");
+Line 112: response.setCharacterEncoding("UTF-8");
+Line 113: 
+Line 114: response.getWriter().write(
+Line 115: "{\"message\":\"Invalid or expired bearer token.\"}"
+Line 116: );
+Line 117: }
+Line 118: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\service\JwtService.java =====
+Line 1: package PowerVisionAI.backend.service;
+Line 2: 
+Line 3: import PowerVisionAI.backend.entity.User;
+Line 4: 
+Line 5: import io.jsonwebtoken.Claims;
+Line 6: import io.jsonwebtoken.JwtException;
+Line 7: import io.jsonwebtoken.Jwts;
+Line 8: import io.jsonwebtoken.io.Decoders;
+Line 9: import io.jsonwebtoken.security.Keys;
+Line 10: 
+Line 11: import org.springframework.beans.factory.annotation.Value;
+Line 12: import org.springframework.stereotype.Service;
+Line 13: 
+Line 14: import javax.crypto.SecretKey;
+Line 15: import java.time.Instant;
+Line 16: import java.util.Date;
+Line 17: 
+Line 18: @Service
+Line 19: public class JwtService {
+Line 20: 
+Line 21: private final SecretKey signingKey;
+Line 22: private final long expirationMillis;
+Line 23: 
+Line 24: public JwtService(
+Line 25: @Value("${app.jwt.secret}") String base64Secret,
+Line 26: @Value("${app.jwt.expiration-ms:900000}") long expirationMillis
+Line 27: ) {
+Line 28: byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
+Line 29: 
+Line 30: if (keyBytes.length < 32) {
+Line 31: throw new IllegalArgumentException(
+Line 32: "JWT secret must contain at least 256 bits."
+Line 33: );
+Line 34: }
+Line 35: 
+Line 36: if (expirationMillis <= 0) {
+Line 37: throw new IllegalArgumentException(
+Line 38: "JWT expiration must be greater than zero."
+Line 39: );
+Line 40: }
+Line 41: 
+Line 42: this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+Line 43: this.expirationMillis = expirationMillis;
+Line 44: }
+Line 45: 
+Line 46: public String generateToken(User user) {
+Line 47: 
+Line 48: Instant issuedAt = Instant.now();
+Line 49: Instant expiresAt = issuedAt.plusMillis(expirationMillis);
+Line 50: 
+Line 51: return Jwts.builder()
+Line 52: .subject(user.getUsername())
+Line 53: .claim("userId", user.getId())
+Line 54: .claim("email", user.getEmail())
+Line 55: .issuedAt(Date.from(issuedAt))
+Line 56: .expiration(Date.from(expiresAt))
+Line 57: .signWith(signingKey)
+Line 58: .compact();
+Line 59: }
+Line 60: 
+Line 61: public String extractUsername(String token) {
+Line 62: return parseClaims(token).getSubject();
+Line 63: }
+Line 64: 
+Line 65: public boolean isTokenValid(String token, String expectedUsername) {
+Line 66: 
+Line 67: try {
+Line 68: Claims claims = parseClaims(token);
+Line 69: 
+Line 70: return claims.getSubject() != null
+Line 71: && claims.getSubject().equals(expectedUsername)
+Line 72: && claims.getExpiration() != null
+Line 73: && claims.getExpiration().after(new Date());
+Line 74: 
+Line 75: } catch (JwtException | IllegalArgumentException exception) {
+Line 76: return false;
+Line 77: }
+Line 78: }
+Line 79: 
+Line 80: private Claims parseClaims(String token) {
+Line 81: 
+Line 82: return Jwts.parser()
+Line 83: .verifyWith(signingKey)
+Line 84: .build()
+Line 85: .parseSignedClaims(token)
+Line 86: .getPayload();
+Line 87: }
+Line 88: 
+Line 89: public long getExpirationSeconds() {
+Line 90: return expirationMillis / 1000;
+Line 91: }
+Line 92: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\service\UserLoginService.java =====
+Line 1: package PowerVisionAI.backend.service;
+Line 2: 
+Line 3: import PowerVisionAI.backend.dto.auth.LoginResponse;
+Line 4: import PowerVisionAI.backend.entity.User;
+Line 5: import PowerVisionAI.backend.repository.UserRepository;
+Line 6: 
+Line 7: import org.springframework.security.authentication.BadCredentialsException;
+Line 8: import org.springframework.security.crypto.password.PasswordEncoder;
+Line 9: import org.springframework.stereotype.Service;
+Line 10: import org.springframework.transaction.annotation.Transactional;
+Line 11: 
+Line 12: @Service
+Line 13: public class UserLoginService {
+Line 14: 
+Line 15: private final UserRepository userRepository;
+Line 16: private final PasswordEncoder passwordEncoder;
+Line 17: private final JwtService jwtService;
+Line 18: 
+Line 19: public UserLoginService(
+Line 20: UserRepository userRepository,
+Line 21: PasswordEncoder passwordEncoder,
+Line 22: JwtService jwtService
+Line 23: ) {
+Line 24: this.userRepository = userRepository;
+Line 25: this.passwordEncoder = passwordEncoder;
+Line 26: this.jwtService = jwtService;
+Line 27: }
+Line 28: 
+Line 29: @Transactional(readOnly = true)
+Line 30: public LoginResponse login(String usernameOrEmail, String rawPassword) {
+Line 31: 
+Line 32: if (usernameOrEmail == null || usernameOrEmail.isBlank()
+Line 33: || rawPassword =[REDACTED]
+Line 34: throw new BadCredentialsException(
+Line 35: "Invalid username/email or password."
+Line 36: );
+Line 37: }
+Line 38: 
+Line 39: String identifier = usernameOrEmail.trim();
+Line 40: 
+Line 41: User user = userRepository
+Line 42: .findByUsernameIgnoreCaseOrEmailIgnoreCase(identifier, identifier)
+Line 43: .orElseThrow(() -> new BadCredentialsException(
+Line 44: "Invalid username/email or password."
+Line 45: ));
+Line 46: 
+Line 47: if (!user.isEnabled() || !passwordEncoder.matches(
+Line 48: rawPassword,
+Line 49: user.getPasswordHash()
+Line 50: )) {
+Line 51: throw new BadCredentialsException(
+Line 52: "Invalid username/email or password."
+Line 53: );
+Line 54: }
+Line 55: 
+Line 56: String accessToken = [REDACTED]
+Line 57: 
+Line 58: return new LoginResponse(
+Line 59: user.getId(),
+Line 60: user.getFullName(),
+Line 61: user.getUsername(),
+Line 62: user.getEmail(),
+Line 63: accessToken,
+Line 64: "Bearer",
+Line 65: jwtService.getExpirationSeconds()
+Line 66: );
+Line 67: }
+Line 68: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\service\UserRegistrationService.java =====
+Line 1: package PowerVisionAI.backend.service;
+Line 2: 
+Line 3: import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+Line 4: import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+Line 5: import PowerVisionAI.backend.entity.User;
+Line 6: import PowerVisionAI.backend.repository.UserRepository;
+Line 7: 
+Line 8: import org.springframework.security.crypto.password.PasswordEncoder;
+Line 9: import org.springframework.stereotype.Service;
+Line 10: import org.springframework.transaction.annotation.Transactional;
+Line 11: 
+Line 12: import java.util.Locale;
+Line 13: 
+Line 14: @Service
+Line 15: public class UserRegistrationService {
+Line 16: 
+Line 17: private final UserRepository userRepository;
+Line 18: private final PasswordEncoder passwordEncoder;
+Line 19: 
+Line 20: public UserRegistrationService(
+Line 21: UserRepository userRepository,
+Line 22: PasswordEncoder passwordEncoder
+Line 23: ) {
+Line 24: this.userRepository = userRepository;
+Line 25: this.passwordEncoder = passwordEncoder;
+Line 26: }
+Line 27: 
+Line 28: @Transactional
+Line 29: public RegistrationResponse register(RegistrationRequest request) {
+Line 30: 
+Line 31: String fullName = request.fullName().trim();
+Line 32: String username = request.username().trim();
+Line 33: String email = request.email().trim().toLowerCase(Locale.ROOT);
+Line 34: 
+Line 35: if (userRepository.existsByUsernameIgnoreCase(username)) {
+Line 36: throw new IllegalArgumentException("Username is already registered");
+Line 37: }
+Line 38: 
+Line 39: if (userRepository.existsByEmailIgnoreCase(email)) {
+Line 40: throw new IllegalArgumentException("Email is already registered");
+Line 41: }
+Line 42: 
+Line 43: String hashedPassword = [REDACTED]
+Line 44: 
+Line 45: User user = new User(
+Line 46: fullName,
+Line 47: username,
+Line 48: email,
+Line 49: hashedPassword
+Line 50: );
+Line 51: 
+Line 52: User savedUser = userRepository.save(user);
+Line 53: 
+Line 54: return new RegistrationResponse(
+Line 55: savedUser.getId(),
+Line 56: savedUser.getFullName(),
+Line 57: savedUser.getUsername(),
+Line 58: savedUser.getEmail(),
+Line 59: savedUser.isEnabled()
+Line 60: );
+Line 61: }
+Line 62: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties =====
+Line 1: spring.application.name=powervision-ai
+Line 3: spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+Line 4: spring.datasource.username=${DB_USERNAME:postgres}
+Line 5: spring.datasource.password=[REDACTED]
+Line 6: spring.datasource.driver-class-name=org.postgresql.Driver
+Line 8: spring.jpa.hibernate.ddl-auto=update
+Line 9: spring.jpa.show-sql=true
+Line 10: spring.jpa.properties.hibernate.format_sql=true
+Line 12: # JWT configuration
+Line 13: app.jwt.secret=[REDACTED]
+Line 14: app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties.backup-20261201-230002 =====
+Line 1: spring.application.name=powervision-ai
+Line 3: spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+Line 4: spring.datasource.username=${DB_USERNAME:postgres}
+Line 5: spring.datasource.password=[REDACTED]
+Line 6: spring.datasource.driver-class-name=org.postgresql.Driver
+Line 8: spring.jpa.hibernate.ddl-auto=update
+Line 9: spring.jpa.show-sql=true
+Line 10: spring.jpa.properties.hibernate.format_sql=true
+Line 12: # JWT configuration
+Line 13: app.jwt.secret=[REDACTED]
+Line 14: app.jwt.expiration-ms=
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties.backup-20261201-230014 =====
+Line 1: spring.application.name=powervision-ai
+Line 3: spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+Line 4: spring.datasource.username=${DB_USERNAME:postgres}
+Line 5: spring.datasource.password=[REDACTED]
+Line 6: spring.datasource.driver-class-name=org.postgresql.Driver
+Line 8: spring.jpa.hibernate.ddl-auto=update
+Line 9: spring.jpa.show-sql=true
+Line 10: spring.jpa.properties.hibernate.format_sql=true
+Line 12: # JWT configuration
+Line 13: app.jwt.secret=[REDACTED]
+Line 14: app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java =====
+Line 1: package PowerVisionAI.backend;
+Line 2: 
+Line 3: import PowerVisionAI.backend.entity.User;
+Line 4: import PowerVisionAI.backend.repository.UserRepository;
+Line 5: import PowerVisionAI.backend.service.JwtService;
+Line 6: 
+Line 7: import io.jsonwebtoken.Jwts;
+Line 8: import io.jsonwebtoken.io.Decoders;
+Line 9: import io.jsonwebtoken.security.Keys;
+Line 10: 
+Line 11: import org.junit.jupiter.api.AfterEach;
+Line 12: import org.junit.jupiter.api.BeforeEach;
+Line 13: import org.junit.jupiter.api.Test;
+Line 14: 
+Line 15: import org.springframework.beans.factory.annotation.Autowired;
+Line 16: import org.springframework.boot.test.context.SpringBootTest;
+Line 17: import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+Line 18: 
+Line 19: import org.springframework.http.MediaType;
+Line 20: import org.springframework.security.crypto.password.PasswordEncoder;
+Line 21: 
+Line 22: import org.springframework.test.context.ActiveProfiles;
+Line 23: import org.springframework.test.context.DynamicPropertyRegistry;
+Line 24: import org.springframework.test.context.DynamicPropertySource;
+Line 25: import org.springframework.test.web.servlet.MockMvc;
+Line 26: 
+Line 27: import javax.crypto.SecretKey;
+Line 28: 
+Line 29: import java.time.Instant;
+Line 30: import java.util.Date;
+Line 31: 
+Line 32: import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+Line 33: import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+Line 34: 
+Line 35: import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+Line 36: 
+Line 37: @SpringBootTest
+Line 38: @ActiveProfiles("test")
+Line 39: @AutoConfigureMockMvc
+Line 40: class AuthControllerIntegrationTests {
+Line 41: 
+Line 42: private static final String TEST_USERNAME = "login_test_user";
+Line 43: private static final String TEST_EMAIL = "login-test@example.com";
+Line 44: private static final String TEST_PASSWORD = [REDACTED]
+Line 45: 
+Line 46: private static final String TEST_JWT_SECRET =[REDACTED]
+Line 47: "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=";
+Line 48: 
+Line 49: @DynamicPropertySource
+Line 50: static void jwtProperties(DynamicPropertyRegistry registry) {
+Line 51: registry.add("app.jwt.secret", () -> TEST_JWT_SECRET);
+Line 52: registry.add("app.jwt.expiration-ms", () -> "900000");
+Line 53: }
+Line 54: 
+Line 55: @Autowired
+Line 56: private MockMvc mockMvc;
+Line 57: 
+Line 58: @Autowired
+Line 59: private UserRepository userRepository;
+Line 60: 
+Line 61: @Autowired
+Line 62: private PasswordEncoder passwordEncoder;
+Line 63: 
+Line 64: @Autowired
+Line 65: private JwtService jwtService;
+Line 66: 
+Line 67: private User testUser;
+Line 68: 
+Line 69: @BeforeEach
+Line 70: void createTestUser() {
+Line 71: 
+Line 72: userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+Line 73: .ifPresent(userRepository::delete);
+Line 74: 
+Line 75: testUser = new User(
+Line 76: "Login Test User",
+Line 77: TEST_USERNAME,
+Line 78: TEST_EMAIL,
+Line 79: passwordEncoder.encode(TEST_PASSWORD)
+Line 80: );
+Line 81: 
+Line 82: testUser = userRepository.save(testUser);
+Line 83: }
+Line 84: 
+Line 85: @AfterEach
+Line 86: void removeTestUser() {
+Line 87: userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+Line 88: .ifPresent(userRepository::delete);
+Line 89: }
+Line 90: 
+Line 91: @Test
+Line 92: void shouldLoginWithUsernameAndReturnJwt() throws Exception {
+Line 93: 
+Line 94: mockMvc.perform(post("/api/auth/login")
+Line 95: .contentType(MediaType.APPLICATION_JSON)
+Line 96: .content("""
+Line 97: {
+Line 98: "username": "login_test_user",
+Line 99: "password": "TestPass123!"
+Line 100: }
+Line 101: """))
+Line 102: .andExpect(status().isOk())
+Line 103: .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+Line 104: .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+Line 105: .andExpect(jsonPath("$.fullName").value("Login Test User"))
+Line 106: .andExpect(jsonPath("$.accessToken").isNotEmpty())
+Line 107: .andExpect(jsonPath("$.tokenType").value("Bearer"))
+Line 108: .andExpect(jsonPath("$.expiresInSeconds").value(900))
+Line 109: .andExpect(jsonPath("$.passwordHash").doesNotExist());
+Line 110: }
+Line 111: 
+Line 112: @Test
+Line 113: void shouldLoginWithEmail() throws Exception {
+Line 114: 
+Line 115: mockMvc.perform(post("/api/auth/login")
+Line 116: .contentType(MediaType.APPLICATION_JSON)
+Line 117: .content("""
+Line 118: {
+Line 119: "username": "login-test@example.com",
+Line 120: "password": "TestPass123!"
+Line 121: }
+Line 122: """))
+Line 123: .andExpect(status().isOk())
+Line 124: .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+Line 125: .andExpect(jsonPath("$.accessToken").isNotEmpty());
+Line 126: }
+Line 127: 
+Line 128: @Test
+Line 129: void shouldRejectIncorrectPassword() throws Exception {
+Line 130: 
+Line 131: mockMvc.perform(post("/api/auth/login")
+Line 132: .contentType(MediaType.APPLICATION_JSON)
+Line 133: .content("""
+Line 134: {
+Line 135: "username": "login_test_user",
+Line 136: "password": "WrongPassword123!"
+Line 137: }
+Line 138: """))
+Line 139: .andExpect(status().isUnauthorized())
+Line 140: .andExpect(jsonPath("$.message").value(
+Line 141: "Invalid username/email or password."
+Line 142: ));
+Line 143: }
+Line 144: 
+Line 145: @Test
+Line 146: void shouldRejectUnknownUsername() throws Exception {
+Line 147: 
+Line 148: mockMvc.perform(post("/api/auth/login")
+Line 149: .contentType(MediaType.APPLICATION_JSON)
+Line 150: .content("""
+Line 151: {
+Line 152: "username": "unknown_user",
+Line 153: "password": "TestPass123!"
+Line 154: }
+Line 155: """))
+Line 156: .andExpect(status().isUnauthorized());
+Line 157: }
+Line 158: 
+Line 159: @Test
+Line 160: void shouldRejectDisabledUser() throws Exception {
+Line 161: 
+Line 162: testUser.setEnabled(false);
+Line 163: userRepository.save(testUser);
+Line 164: 
+Line 165: mockMvc.perform(post("/api/auth/login")
+Line 166: .contentType(MediaType.APPLICATION_JSON)
+Line 167: .content("""
+Line 168: {
+Line 169: "username": "login_test_user",
+Line 170: "password": "TestPass123!"
+Line 171: }
+Line 172: """))
+Line 173: .andExpect(status().isUnauthorized());
+Line 174: }
+Line 175: 
+Line 176: @Test
+Line 177: void shouldRejectBlankCredentials() throws Exception {
+Line 178: 
+Line 179: mockMvc.perform(post("/api/auth/login")
+Line 180: .contentType(MediaType.APPLICATION_JSON)
+Line 181: .content("""
+Line 182: {
+Line 183: "username": "",
+Line 184: "password": ""
+Line 185: }
+Line 186: """))
+Line 187: .andExpect(status().isBadRequest());
+Line 188: }
+Line 189: 
+Line 190: @Test
+Line 191: void shouldAllowProtectedEndpointWithValidToken() throws Exception {
+Line 192: 
+Line 193: String token = [REDACTED]
+Line 194: 
+Line 195: mockMvc.perform(get("/api/auth/me")
+Line 196: .header("Authorization", "Bearer " + token))
+Line 197: .andExpect(status().isOk())
+Line 198: .andExpect(jsonPath("$.username").value(TEST_USERNAME));
+Line 199: }
+Line 200: 
+Line 201: @Test
+Line 202: void shouldRejectProtectedEndpointWithoutToken() throws Exception {
+Line 203: 
+Line 204: mockMvc.perform(get("/api/auth/me"))
+Line 205: .andExpect(status().isUnauthorized());
+Line 206: }
+Line 207: 
+Line 208: @Test
+Line 209: void shouldRejectInvalidToken() throws Exception {
+Line 210: 
+Line 211: mockMvc.perform(get("/api/auth/me")
+Line 212: .header("Authorization", "Bearer invalid.jwt.token"))
+Line 213: .andExpect(status().isUnauthorized());
+Line 214: }
+Line 215: 
+Line 216: @Test
+Line 217: void shouldRejectExpiredToken() throws Exception {
+Line 218: 
+Line 219: SecretKey key = Keys.hmacShaKeyFor(
+Line 220: Decoders.BASE64.decode(TEST_JWT_SECRET)
+Line 221: );
+Line 222: 
+Line 223: Instant now = Instant.now();
+Line 224: 
+Line 225: String expiredToken = [REDACTED]
+Line 226: .subject(TEST_USERNAME)
+Line 227: .issuedAt(Date.from(now.minusSeconds(120)))
+Line 228: .expiration(Date.from(now.minusSeconds(60)))
+Line 229: .signWith(key)
+Line 230: .compact();
+Line 231: 
+Line 232: mockMvc.perform(get("/api/auth/me")
+Line 233: .header("Authorization", "Bearer " + expiredToken))
+Line 234: .andExpect(status().isUnauthorized());
+Line 235: }
+Line 236: 
+Line 237: @Test
+Line 238: void shouldRejectTokenForDisabledUser() throws Exception {
+Line 239: 
+Line 240: String token = [REDACTED]
+Line 241: 
+Line 242: testUser.setEnabled(false);
+Line 243: userRepository.save(testUser);
+Line 244: 
+Line 245: mockMvc.perform(get("/api/auth/me")
+Line 246: .header("Authorization", "Bearer " + token))
+Line 247: .andExpect(status().isUnauthorized());
+Line 248: }
+Line 249: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\BackendApplicationTests.java =====
+Line 1: package PowerVisionAI.backend;
+Line 2: 
+Line 3: import org.junit.jupiter.api.Test;
+Line 4: import org.springframework.boot.test.context.SpringBootTest;
+Line 5: import org.springframework.test.context.ActiveProfiles;
+Line 6: 
+Line 7: @SpringBootTest
+Line 8: @ActiveProfiles("test")
+Line 9: class BackendApplicationTests {
+Line 10: 
+Line 11: @Test
+Line 12: void contextLoads() {
+Line 13: }
+Line 14: 
+Line 15: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\RegistrationControllerIntegrationTests.java =====
+Line 1: package PowerVisionAI.backend;
+Line 2: 
+Line 3: import PowerVisionAI.backend.entity.User;
+Line 4: import PowerVisionAI.backend.repository.UserRepository;
+Line 5: 
+Line 6: import org.junit.jupiter.api.AfterEach;
+Line 7: import org.junit.jupiter.api.BeforeEach;
+Line 8: import org.junit.jupiter.api.Test;
+Line 9: 
+Line 10: import org.springframework.beans.factory.annotation.Autowired;
+Line 11: import org.springframework.boot.test.context.SpringBootTest;
+Line 12: import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+Line 13: import org.springframework.http.MediaType;
+Line 14: import org.springframework.test.context.ActiveProfiles;
+Line 15: import org.springframework.test.web.servlet.MockMvc;
+Line 16: 
+Line 17: import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+Line 18: import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+Line 19: 
+Line 20: @SpringBootTest
+Line 21: @ActiveProfiles("test")
+Line 22: @AutoConfigureMockMvc
+Line 23: class RegistrationControllerIntegrationTests {
+Line 24: 
+Line 25: private static final String TEST_USERNAME = "register_test_user";
+Line 26: private static final String TEST_EMAIL = "register-test@example.com";
+Line 27: private static final String TEST_PASSWORD = [REDACTED]
+Line 28: 
+Line 29: @Autowired
+Line 30: private MockMvc mockMvc;
+Line 31: 
+Line 32: @Autowired
+Line 33: private UserRepository userRepository;
+Line 34: 
+Line 35: @BeforeEach
+Line 36: void cleanBeforeTest() {
+Line 37: userRepository.findByEmailIgnoreCase(TEST_EMAIL)
+Line 38: .ifPresent(userRepository::delete);
+Line 39: userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+Line 40: .ifPresent(userRepository::delete);
+Line 41: }
+Line 42: 
+Line 43: @AfterEach
+Line 44: void cleanAfterTest() {
+Line 45: userRepository.findByEmailIgnoreCase(TEST_EMAIL)
+Line 46: .ifPresent(userRepository::delete);
+Line 47: userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+Line 48: .ifPresent(userRepository::delete);
+Line 49: }
+Line 50: 
+Line 51: private String validRequest() {
+Line 52: return """
+Line 53: {
+Line 54: "fullName": "Registration Test User",
+Line 55: "username": "register_test_user",
+Line 56: "email": "register-test@example.com",
+Line 57: "password": "RegisterPass123!"
+Line 58: }
+Line 59: """;
+Line 60: }
+Line 61: 
+Line 62: @Test
+Line 63: void shouldRegisterNewUser() throws Exception {
+Line 64: mockMvc.perform(post("/api/auth/register")
+Line 65: .contentType(MediaType.APPLICATION_JSON)
+Line 66: .content(validRequest()))
+Line 67: .andExpect(status().isCreated())
+Line 68: .andExpect(jsonPath("$.id").isNumber())
+Line 69: .andExpect(jsonPath("$.fullName").value("Registration Test User"))
+Line 70: .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+Line 71: .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+Line 72: .andExpect(jsonPath("$.enabled").value(true))
+Line 73: .andExpect(jsonPath("$.password").doesNotExist())
+Line 74: .andExpect(jsonPath("$.passwordHash").doesNotExist());
+Line 75: }
+Line 76: 
+Line 77: @Test
+Line 78: void shouldRejectDuplicateEmail() throws Exception {
+Line 79: userRepository.save(new User(
+Line 80: "Existing User",
+Line 81: "existing_email_user",
+Line 82: TEST_EMAIL,
+Line 83: "not-a-real-password-hash"
+Line 84: ));
+Line 85: 
+Line 86: mockMvc.perform(post("/api/auth/register")
+Line 87: .contentType(MediaType.APPLICATION_JSON)
+Line 88: .content(validRequest()))
+Line 89: .andExpect(status().isConflict())
+Line 90: .andExpect(jsonPath("$.message").value(
+Line 91: "Email is already registered"
+Line 92: ));
+Line 93: }
+Line 94: 
+Line 95: @Test
+Line 96: void shouldRejectDuplicateUsername() throws Exception {
+Line 97: userRepository.save(new User(
+Line 98: "Existing User",
+Line 99: TEST_USERNAME,
+Line 100: "existing-user@example.com",
+Line 101: "not-a-real-password-hash"
+Line 102: ));
+Line 103: 
+Line 104: mockMvc.perform(post("/api/auth/register")
+Line 105: .contentType(MediaType.APPLICATION_JSON)
+Line 106: .content(validRequest()))
+Line 107: .andExpect(status().isConflict())
+Line 108: .andExpect(jsonPath("$.message").value(
+Line 109: "Username is already registered"
+Line 110: ));
+Line 111: }
+Line 112: 
+Line 113: @Test
+Line 114: void shouldRejectInvalidRegistrationData() throws Exception {
+Line 115: mockMvc.perform(post("/api/auth/register")
+Line 116: .contentType(MediaType.APPLICATION_JSON)
+Line 117: .content("""
+Line 118: {
+Line 119: "fullName": "",
+Line 120: "username": "ab",
+Line 121: "email": "invalid-email",
+Line 122: "password": "123"
+Line 123: }
+Line 124: """))
+Line 125: .andExpect(status().isBadRequest());
+Line 126: }
+Line 127: 
+Line 128: @Test
+Line 129: void shouldAllowNewUserToLoginAfterRegistration() throws Exception {
+Line 130: mockMvc.perform(post("/api/auth/register")
+Line 131: .contentType(MediaType.APPLICATION_JSON)
+Line 132: .content(validRequest()))
+Line 133: .andExpect(status().isCreated());
+Line 134: 
+Line 135: mockMvc.perform(post("/api/auth/login")
+Line 136: .contentType(MediaType.APPLICATION_JSON)
+Line 137: .content("""
+Line 138: {
+Line 139: "username": "register_test_user",
+Line 140: "password": "RegisterPass123!"
+Line 141: }
+Line 142: """))
+Line 143: .andExpect(status().isOk())
+Line 144: .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+Line 145: .andExpect(jsonPath("$.accessToken").isNotEmpty());
+Line 146: }
+Line 147: }
+
+===== SOURCE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\resources\application-test.properties =====
+Line 1: spring.datasource.url=jdbc:h2:mem:powervision_test_db;MODE=PostgreSQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+Line 2: spring.datasource.driver-class-name=org.h2.Driver
+Line 3: spring.datasource.username=sa
+Line 4: spring.datasource.password=[REDACTED]
+Line 6: spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
+Line 7: spring.jpa.hibernate.ddl-auto=create-drop
+Line 8: spring.jpa.show-sql=false
+Line 9: spring.jpa.properties.hibernate.format_sql=false
+Line 11: spring.sql.init.mode=never
+Line 12: app.jwt.secret=[REDACTED]
+Line 13: app.jwt.expiration-ms=900000
+
+CONTROLLER: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java
+Line 20: @RequestMapping("/api/auth")
+Line 34: @PostMapping("/register")
+Line 53: @PostMapping("/login")
+
+CONTROLLER: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java
+Line 12: @RequestMapping("/api/auth")
+Line 15: @GetMapping("/me")
+
+===== GIT STATUS =====
+## develop...origin/develop
+ M frontend/src/app/app.spec.ts
+?? application-startup-report.txt
+?? frontend/src/app/app.spec.ts.backup-20261205-214152
+?? frontend/src/app/app.spec.ts.backup-final-20261205-214720
+?? qa-reports/
+?? remaining-setup-report.txt
+?? setup-verification-report.txt

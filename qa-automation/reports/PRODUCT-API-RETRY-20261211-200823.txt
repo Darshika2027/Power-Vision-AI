@@ -1,0 +1,51 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211200823
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 23680
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-API-RETRY-20261211-200823.txt
+
+===== 1. VALIDATION =====
+[PASS] Required files validated.
+
+===== 2. BACKUP =====
+[PASS] Backup created.
+
+===== 3. PRODUCT SERVICE =====
+[PASS] Product service created.
+
+===== 4. PRODUCT COMPONENT =====
+[PASS] Product component updated.
+
+===== 5. MAVEN TESTS =====
+
+[PASS] Maven tests.
+
+===== 6. ANGULAR BUILD =====
+
+[PASS] Angular production build.
+
+===== 7. GIT STATUS (READ ONLY) =====
+
+
+[SUCCESS] Integration and build checks completed.
+Backup: C:\Users\gowry\Desktop\PowerAI\backup-product-api-retry-20261211-200823
+Report: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-API-RETRY-20261211-200823.txt
+No commit, push or merge was performed.
+**********************
+Windows PowerShell transcript end
+End time: 20261211200924
+**********************

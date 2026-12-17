@@ -1,0 +1,16 @@
+﻿POWER VISION AI - T06 POSTGRESQL FINAL VERIFICATION
+Date: 2026-12-05 22:08:35
+
+PostgreSQL TCP 5432: True
+Backend port 8080: True
+Spring Boot startup evidence: True
+Hikari pool startup evidence: True
+Database error detected: False
+HTTP response: HTTP 401
+
+Password was requested securely and was not saved in this report.
+JWT secret was temporary and was not saved in this report.
+No database password or JWT secret was written to application.properties.
+No commit or push performed.
+
+Startup log: C:\Users\gowry\Desktop\PowerAI\qa-reports\T06-backend-postgresql-final.log

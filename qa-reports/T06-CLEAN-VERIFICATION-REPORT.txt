@@ -1,0 +1,46 @@
+﻿POWER VISION AI - T06 CLEAN VERIFICATION REPORT
+Generated: 12/05/2026 22:16:28
+
+===== RESULTS =====
+Node: v26.13.0
+npm: 11.20.0
+Java: java.exe : java version "25.0.1" 2025-10-21 LTS
+At line:81 char:17
++ $JavaVersion = (& java -version 2>&1 | Select-Object -First 1 | Out-S ...
++                 ~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (java version "25.0.1" 2025-10-21 LTS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+MAVEN WRAPPER : FOUND
+ANGULAR UNIT TESTS : PASSED
+ANGULAR PRODUCTION BUILD : PASSED
+SPRING BOOT TESTS USING MAVEN WRAPPER : PASSED
+MAVEN TESTS: 17
+MAVEN FAILURES: 0
+MAVEN ERRORS: 0
+MAVEN SKIPPED: 0
+MAVEN TEST RESULT : PASSED
+BACKEND PORT 8080 : LISTENING
+BACKEND HTTP : 401 (server responded)
+POSTGRESQL TCP 5432 : PASSED
+SECURITY SOURCE EVIDENCE : COLLECTED
+T06-TEST-PLAN.md : FOUND
+T06-TEST-CASES.md : FOUND
+T06-TEST-EXECUTION-REPORT.md : FOUND
+T06-BUG-REPORT.md : FOUND
+T06-REQUIREMENT-TRACEABILITY-MATRIX.md : FOUND
+T06-FINAL-REPORT.txt : FOUND
+PRODUCT SOURCE : NOT FOUND - API tests pending
+SUPPLIER SOURCE : NOT FOUND - API tests pending
+
+===== INTERPRETATION =====
+The Maven global command is not required when the project Maven Wrapper works.
+HTTP 401 indicates an HTTP response requiring authentication; it is not a server startup failure.
+Maven test profile uses H2 according to the supplied test output; this is separate from live PostgreSQL verification.
+Generated Spring Security development password warning requires security source review.
+H2 dialect and Mockito dynamic-agent messages are warnings, not failed tests.
+Product and Supplier testing must wait until their modules are implemented.
+
+No application source or database configuration was changed by this diagnostic script.
+No commit or push performed.
+
+Evidence file: C:\Users\gowry\Desktop\PowerAI\qa-reports\T06-ERROR-ANALYSIS-EVIDENCE.txt

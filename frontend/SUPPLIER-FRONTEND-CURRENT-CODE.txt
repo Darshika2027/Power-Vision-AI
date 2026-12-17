@@ -1,0 +1,1039 @@
+===== SUPPLIER FRONTEND SOURCE =====
+
+
+========== src\app\suppliers\suppliers.component.ts ==========
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+interface Supplier {
+  id: number;
+  name: string;
+  location: string;
+  telephone: string;
+  products: number;
+  status: 'Active' | 'Inactive';
+  email: string;
+  address: string;
+}
+
+@Component({
+  selector: 'app-suppliers',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './suppliers.component.html',
+  styleUrl: './suppliers.component.scss'
+})
+export class SuppliersComponent {
+  searchTerm = '';
+  selectedStatus = 'All Status';
+
+  showAddModal = false;
+  showViewModal = false;
+  selectedSupplier: Supplier | null = null;
+
+  suppliers: Supplier[] = [
+    {
+      id: 1,
+      name: 'ABC Electrical Distributors',
+      location: 'Colombo',
+      telephone: '077 456 7890',
+      products: 41,
+      status: 'Active',
+      email: 'abc@example.com',
+      address: 'Colombo, Sri Lanka'
+    },
+    {
+      id: 2,
+      name: 'Lanka Power Tools',
+      location: 'Gampaha',
+      telephone: '071 334 1220',
+      products: 26,
+      status: 'Active',
+      email: 'lanka@example.com',
+      address: 'Gampaha, Sri Lanka'
+    },
+    {
+      id: 3,
+      name: 'Southern Electrical Trading',
+      location: 'Galle',
+      telephone: '091 223 6700',
+      products: 18,
+      status: 'Active',
+      email: 'southern@example.com',
+      address: 'Galle, Sri Lanka'
+    },
+    {
+      id: 4,
+      name: 'Electro World Lanka',
+      location: 'Matara',
+      telephone: '071 644 8821',
+      products: 33,
+      status: 'Active',
+      email: 'electro@example.com',
+      address: 'Matara, Sri Lanka'
+    },
+    {
+      id: 5,
+      name: 'Premium Cable Company',
+      location: 'Colombo',
+      telephone: '011 299 8765',
+      products: 14,
+      status: 'Inactive',
+      email: 'premium@example.com',
+      address: 'Colombo, Sri Lanka'
+    }
+  ];
+
+  newSupplier = {
+    name: '',
+    location: '',
+    telephone: '',
+    email: '',
+    address: '',
+    products: 0
+  };
+
+  get filteredSuppliers(): Supplier[] {
+    const term = this.searchTerm.toLowerCase().trim();
+
+    return this.suppliers.filter(supplier => {
+      const matchesSearch =
+        supplier.name.toLowerCase().includes(term) ||
+        supplier.location.toLowerCase().includes(term);
+
+      const matchesStatus =
+        this.selectedStatus === 'All Status' ||
+        supplier.status === this.selectedStatus;
+
+      return matchesSearch && matchesStatus;
+    });
+  }
+
+  get activeCount(): number {
+    return this.suppliers.filter(s => s.status === 'Active').length;
+  }
+
+  get inactiveCount(): number {
+    return this.suppliers.filter(s => s.status === 'Inactive').length;
+  }
+
+  openAddModal(): void {
+    this.newSupplier = {
+      name: '',
+      location: '',
+      telephone: '',
+      email: '',
+      address: '',
+      products: 0
+    };
+    this.showAddModal = true;
+  }
+
+  closeAddModal(): void {
+    this.showAddModal = false;
+  }
+
+  addSupplier(): void {
+    if (
+      !this.newSupplier.name.trim() ||
+      !this.newSupplier.location.trim() ||
+      !this.newSupplier.telephone.trim()
+    ) {
+      alert('Please fill in all required fields.');
+      return;
+    }
+
+    const supplier: Supplier = {
+      id: Date.now(),
+      name: this.newSupplier.name.trim(),
+      location: this.newSupplier.location.trim(),
+      telephone: this.newSupplier.telephone.trim(),
+      email: this.newSupplier.email.trim(),
+      address: this.newSupplier.address.trim(),
+      products: Number(this.newSupplier.products) || 0,
+      status: 'Active'
+    };
+
+    this.suppliers = [supplier, ...this.suppliers];
+    this.closeAddModal();
+  }
+
+  viewSupplier(supplier: Supplier): void {
+    this.selectedSupplier = supplier;
+    this.showViewModal = true;
+  }
+
+  closeViewModal(): void {
+    this.showViewModal = false;
+    this.selectedSupplier = null;
+  }
+
+  toggleStatus(supplier: Supplier): void {
+    supplier.status =
+      supplier.status === 'Active' ? 'Inactive' : 'Active';
+  }
+}
+
+
+
+========== src\app\suppliers\suppliers.component.html ==========
+<div class="supplier-page">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">POWER VISION ENGINEERING · BUSINESS MANAGEMENT</div>
+      <h1>Supplier Directory</h1>
+      <p>Maintain contacts, product relationships and purchasing records.</p>
+    </div>
+
+    <button class="add-button" (click)="openAddModal()">
+      <span>+</span> Add Supplier
+    </button>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <section class="stats-grid">
+
+    <div class="stat-card cyan-card">
+      <div class="stat-icon">?</div>
+      <div>
+        <span>Supplier Directory</span>
+        <h2>~100</h2>
+        <small>Client estimate</small>
+      </div>
+    </div>
+
+    <div class="stat-card purple-card">
+      <div class="stat-icon">?</div>
+      <div>
+        <span>Active Suppliers</span>
+        <h2>{{ activeCount }} <small>sample</small></h2>
+        <small>Prototype records</small>
+      </div>
+    </div>
+
+    <div class="stat-card orange-card">
+      <div class="stat-icon">?</div>
+      <div>
+        <span>Pending Receipts</span>
+        <h2>3</h2>
+        <small>Illustrative</small>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUPPLIER TABLE -->
+  <section class="supplier-panel">
+
+    <div class="panel-heading">
+      <h2>Supplier Records</h2>
+      <span>{{ filteredSuppliers.length }} records</span>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <span>?</span>
+        <input
+          type="text"
+          placeholder="Search supplier name or location..."
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <select [(ngModel)]="selectedStatus">
+        <option>All Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>SUPPLIER</th>
+            <th>LOCATION</th>
+            <th>TELEPHONE</th>
+            <th>ASSOCIATED PRODUCTS</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let supplier of filteredSuppliers">
+            <td>
+              <div class="supplier-name">{{ supplier.name }}</div>
+            </td>
+            <td>{{ supplier.location }}</td>
+            <td>{{ supplier.telephone }}</td>
+            <td>{{ supplier.products }}</td>
+            <td>
+              <span
+                class="status"
+                [class.inactive]="supplier.status === 'Inactive'">
+                {{ supplier.status }}
+              </span>
+            </td>
+            <td>
+              <button class="view-button" (click)="viewSupplier(supplier)">
+                View
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredSuppliers.length === 0">
+            <td colspan="6" class="empty-state">
+              No suppliers found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <footer class="page-footer">
+    <span>© Power Vision Engineering · PowerVision AI UI System</span>
+    <span>Design prototype · No live database connection</span>
+  </footer>
+
+  <!-- ADD SUPPLIER MODAL -->
+  <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">SUPPLIER MANAGEMENT</span>
+          <h2>Add New Supplier</h2>
+        </div>
+        <button class="close-button" (click)="closeAddModal()">×</button>
+      </div>
+
+      <form (ngSubmit)="addSupplier()">
+
+        <label>Supplier Name *</label>
+        <input name="name" [(ngModel)]="newSupplier.name"
+          placeholder="Enter supplier name" required>
+
+        <label>Location *</label>
+        <input name="location" [(ngModel)]="newSupplier.location"
+          placeholder="Enter city" required>
+
+        <label>Telephone *</label>
+        <input name="telephone" [(ngModel)]="newSupplier.telephone"
+          placeholder="Enter telephone number" required>
+
+        <label>Email Address</label>
+        <input name="email" type="email" [(ngModel)]="newSupplier.email"
+          placeholder="Enter email address">
+
+        <label>Business Address</label>
+        <input name="address" [(ngModel)]="newSupplier.address"
+          placeholder="Enter address">
+
+        <label>Associated Products</label>
+        <input name="products" type="number" min="0"
+          [(ngModel)]="newSupplier.products">
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-button"
+            (click)="closeAddModal()">Cancel</button>
+          <button type="submit" class="save-button">Save Supplier</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW SUPPLIER MODAL -->
+  <div class="modal-overlay" *ngIf="showViewModal" (click)="closeViewModal()">
+    <div class="modal-card view-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">SUPPLIER INFORMATION</span>
+          <h2>Supplier Details</h2>
+        </div>
+        <button class="close-button" (click)="closeViewModal()">×</button>
+      </div>
+
+      <div *ngIf="selectedSupplier" class="details-grid">
+        <div>
+          <span>Supplier Name</span>
+          <strong>{{ selectedSupplier.name }}</strong>
+        </div>
+        <div>
+          <span>Location</span>
+          <strong>{{ selectedSupplier.location }}</strong>
+        </div>
+        <div>
+          <span>Telephone</span>
+          <strong>{{ selectedSupplier.telephone }}</strong>
+        </div>
+        <div>
+          <span>Email</span>
+          <strong>{{ selectedSupplier.email || 'Not provided' }}</strong>
+        </div>
+        <div>
+          <span>Associated Products</span>
+          <strong>{{ selectedSupplier.products }}</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong>{{ selectedSupplier.status }}</strong>
+        </div>
+        <div class="full-width">
+          <span>Address</span>
+          <strong>{{ selectedSupplier.address || 'Not provided' }}</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="cancel-button" (click)="closeViewModal()">Close</button>
+        <button class="save-button"
+          *ngIf="selectedSupplier"
+          (click)="toggleStatus(selectedSupplier)">
+          Change Status
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+
+========== src\app\suppliers\suppliers.component.scss ==========
+:host {
+  display: block;
+  min-height: 100%;
+  color: #eaf2ff;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.supplier-page {
+  min-height: 100%;
+  padding: 28px 26px;
+  background:
+    radial-gradient(ellipse at 85% 90%, rgba(91, 38, 170, .16), transparent 38%),
+    #07152b;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+
+  h1 {
+    margin: 8px 0 5px;
+    font-size: 29px;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+  }
+
+  p {
+    margin: 0;
+    color: #9aacc7;
+    font-size: 14px;
+  }
+}
+
+.eyebrow {
+  color: #78b7ff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.add-button,
+.save-button {
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 19px;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(110deg, #7847f5, #08b9e9);
+  box-shadow: 0 7px 22px rgba(84, 67, 238, .25);
+  transition: transform .2s, filter .2s;
+
+  &:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+  }
+}
+
+.add-button span {
+  font-size: 19px;
+  margin-right: 5px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  min-height: 114px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid rgba(159, 194, 255, .18);
+  border-radius: 17px;
+  overflow: hidden;
+
+  span {
+    display: block;
+    color: #e3eaff;
+    font-size: 12px;
+    font-weight: 650;
+  }
+
+  h2 {
+    margin: 5px 0;
+    font-size: 25px;
+    line-height: 1.1;
+    color: white;
+
+    small {
+      font-size: 12px;
+      font-weight: 500;
+    }
+  }
+
+  > div:last-child > small {
+    color: #39e9c0;
+    font-size: 10px;
+    font-weight: 700;
+  }
+}
+
+.cyan-card {
+  background: linear-gradient(115deg, #10394c, #0875a8);
+}
+
+.purple-card {
+  background: linear-gradient(115deg, #35206f, #5820b8);
+}
+
+.orange-card {
+  background: linear-gradient(115deg, #4c351c, #85501e);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 13px;
+  border: 1px solid rgba(255,255,255,.17);
+  background: rgba(255,255,255,.10);
+  font-size: 25px;
+}
+
+.supplier-panel {
+  overflow: hidden;
+  border: 1px solid #284b70;
+  border-radius: 18px;
+  background: rgba(16, 38, 69, .83);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .12);
+}
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+
+  span {
+    color: #8ea7c5;
+    font-size: 11px;
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 10px;
+  padding: 13px 20px 27px;
+}
+
+.search-box {
+  width: min(360px, 100%);
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 12px;
+  border: 1px solid #304c70;
+  border-radius: 9px;
+  background: #0c203b;
+
+  span {
+    color: #8ea7c5;
+    font-size: 22px;
+  }
+
+  input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-size: 12px;
+  }
+}
+
+.filters select {
+  min-width: 155px;
+  padding: 0 12px;
+  border: 1px solid #304c70;
+  border-radius: 9px;
+  outline: 0;
+  background: #0c203b;
+  color: #eaf2ff;
+  font: inherit;
+  font-size: 12px;
+}
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  white-space: nowrap;
+
+  thead {
+    background: rgba(37, 79, 119, .36);
+  }
+
+  th {
+    padding: 14px;
+    color: #a9c2df;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .35px;
+  }
+
+  td {
+    padding: 13px 14px;
+    border-top: 1px solid rgba(126, 162, 204, .18);
+    color: #d3e0f2;
+    font-size: 11px;
+  }
+
+  tbody tr {
+    transition: background .2s;
+
+    &:hover {
+      background: rgba(76, 135, 202, .10);
+    }
+  }
+}
+
+.supplier-name {
+  color: #e4efff;
+  font-weight: 750;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid rgba(22, 220, 166, .3);
+  border-radius: 7px;
+  background: rgba(12, 180, 132, .18);
+  color: #43e4b7;
+  font-size: 10px;
+  font-weight: 750;
+
+  &.inactive {
+    border-color: rgba(255, 172, 77, .3);
+    background: rgba(255, 172, 77, .12);
+    color: #ffc27d;
+  }
+}
+
+.view-button {
+  padding: 5px 12px;
+  border: 1px solid #315b83;
+  border-radius: 7px;
+  background: #183b61;
+  color: #a9d7ff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+
+  &:hover {
+    background: #245582;
+  }
+}
+
+.empty-state {
+  padding: 35px;
+  text-align: center;
+  color: #94a9c5;
+}
+
+.page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 55px;
+  color: #7186a5;
+  font-size: 10px;
+}
+
+.modal-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(2, 9, 22, .78);
+  backdrop-filter: blur(7px);
+}
+
+.modal-card {
+  width: min(480px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border: 1px solid #31577e;
+  border-radius: 17px;
+  background: #102440;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .45);
+
+  form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  label {
+    margin: 13px 0 6px;
+    color: #b9cce3;
+    font-size: 11px;
+    font-weight: 650;
+  }
+
+  input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: 1px solid #345474;
+    border-radius: 8px;
+    outline: 0;
+    background: #091b33;
+    color: white;
+    font: inherit;
+    font-size: 12px;
+
+    &:focus {
+      border-color: #3caeea;
+      box-shadow: 0 0 0 3px rgba(60, 174, 234, .12);
+    }
+  }
+}
+
+.modal-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 7px 0 0;
+    font-size: 21px;
+  }
+}
+
+.close-button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: #203c5c;
+  color: white;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.cancel-button {
+  padding: 11px 17px;
+  border: 1px solid #45617e;
+  border-radius: 9px;
+  background: transparent;
+  color: #d3e0f2;
+  cursor: pointer;
+}
+
+.view-modal {
+  width: min(540px, 100%);
+}
+
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  span {
+    color: #91a9c7;
+    font-size: 10px;
+  }
+
+  strong {
+    color: #edf5ff;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .stats-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .orange-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .supplier-page {
+    padding: 20px 13px;
+  }
+
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+
+    h1 {
+      font-size: 25px;
+    }
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .orange-card {
+    grid-column: auto;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .search-box,
+  .filters select {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  .page-footer {
+    flex-direction: column;
+    margin-top: 30px;
+  }
+
+  .modal-card {
+    padding: 19px;
+  }
+
+  .details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .details-grid .full-width {
+    grid-column: auto;
+  }
+}
+
+
+
+========== src\app\suppliers\suppliers.component.spec.ts ==========
+import { TestBed } from '@angular/core/testing';
+import { SuppliersComponent } from './suppliers.component';
+
+describe('SuppliersComponent', () => {
+  let fixture: any;
+  let component: SuppliersComponent;
+
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [SuppliersComponent]
+    }).compileComponents();
+
+    fixture = TestBed.createComponent(SuppliersComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create the supplier component', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should initially contain five sample suppliers', () => {
+    expect(component.suppliers.length).toBe(5);
+  });
+
+  it('should calculate active supplier count correctly', () => {
+    expect(component.activeCount).toBe(4);
+  });
+
+  it('should calculate inactive supplier count correctly', () => {
+    expect(component.inactiveCount).toBe(1);
+  });
+
+  it('should search suppliers by name', () => {
+    component.searchTerm = 'ABC Electrical';
+    expect(component.filteredSuppliers.length).toBe(1);
+    expect(component.filteredSuppliers[0].name).toBe('ABC Electrical Distributors');
+  });
+
+  it('should search suppliers by location', () => {
+    component.searchTerm = 'Galle';
+    expect(component.filteredSuppliers.length).toBe(1);
+    expect(component.filteredSuppliers[0].location).toBe('Galle');
+  });
+
+  it('should filter active suppliers', () => {
+    component.selectedStatus = 'Active';
+    expect(component.filteredSuppliers.length).toBe(4);
+  });
+
+  it('should filter inactive suppliers', () => {
+    component.selectedStatus = 'Inactive';
+    expect(component.filteredSuppliers.length).toBe(1);
+  });
+
+  it('should open the add supplier modal', () => {
+    component.openAddModal();
+    expect(component.showAddModal).toBe(true);
+  });
+
+  it('should close the add supplier modal', () => {
+    component.openAddModal();
+    component.closeAddModal();
+    expect(component.showAddModal).toBe(false);
+  });
+
+  it('should add a valid supplier', () => {
+    component.newSupplier = {
+      name: 'Test Supplier',
+      location: 'Colombo',
+      telephone: '0771234567',
+      email: 'test@example.com',
+      address: 'Colombo',
+      products: 10
+    };
+
+    component.addSupplier();
+
+    expect(component.suppliers.length).toBe(6);
+    expect(component.suppliers[0].name).toBe('Test Supplier');
+    expect(component.showAddModal).toBe(false);
+  });
+
+  it('should not add a supplier with missing required fields', () => {
+    const initialCount = component.suppliers.length;
+    const alertSpy = vi.spyOn(window, 'alert').mockImplementation(() => {});
+
+    component.newSupplier.name = '';
+    component.newSupplier.location = 'Colombo';
+    component.newSupplier.telephone = '0771234567';
+
+    component.addSupplier();
+
+    expect(component.suppliers.length).toBe(initialCount);
+    expect(alertSpy).toHaveBeenCalled();
+
+    alertSpy.mockRestore();
+  });
+
+  it('should open supplier details', () => {
+    const supplier = component.suppliers[0];
+
+    component.viewSupplier(supplier);
+
+    expect(component.showViewModal).toBe(true);
+    expect(component.selectedSupplier).toBe(supplier);
+  });
+
+  it('should close supplier details', () => {
+    component.viewSupplier(component.suppliers[0]);
+    component.closeViewModal();
+
+    expect(component.showViewModal).toBe(false);
+    expect(component.selectedSupplier).toBeNull();
+  });
+
+  it('should toggle supplier status', () => {
+    const supplier = component.suppliers[0];
+
+    expect(supplier.status).toBe('Active');
+
+    component.toggleStatus(supplier);
+
+    expect(supplier.status).toBe('Inactive');
+
+    component.toggleStatus(supplier);
+
+    expect(supplier.status).toBe('Active');
+  });
+});
+
+
+
+===== API AND AUTH FILE DISCOVERY =====
+
+FullName                                                                                 
+--------                                                                                 
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\app.routes.ts.backup-before-suppliers-fix
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts   
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\products\product.service.ts              
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\suppliers\suppliers.component.html       
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\suppliers\suppliers.component.scss       
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\suppliers\suppliers.component.spec.ts    
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\suppliers\suppliers.component.ts         
+
+
+

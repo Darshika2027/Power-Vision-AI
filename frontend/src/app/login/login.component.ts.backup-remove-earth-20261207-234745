@@ -1,0 +1,446 @@
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  OnDestroy,
+  ViewChild
+} from '@angular/core';
+
+import { FormsModule } from '@angular/forms';
+import * as THREE from 'three';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [FormsModule],
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss']
+})
+export class LoginComponent implements AfterViewInit, OnDestroy {
+
+  @ViewChild('earthHost')
+  private earthHost!: ElementRef<HTMLDivElement>;
+
+  private renderer!: THREE.WebGLRenderer;
+  private scene!: THREE.Scene;
+  private camera!: THREE.PerspectiveCamera;
+  private earthGroup!: THREE.Group;
+
+  private animationFrameId = 0;
+  private resizeObserver?: ResizeObserver;
+
+  private pointerX = 0;
+  private pointerY = 0;
+
+  private readonly onPointerMove = (event: PointerEvent): void => {
+    this.pointerX = (event.clientX / window.innerWidth - 0.5) * 2;
+    this.pointerY = (event.clientY / window.innerHeight - 0.5) * 2;
+  };
+
+  onSubmit(): void {
+    console.log('Login submitted');
+  }
+
+  ngAfterViewInit(): void {
+    this.initializeEarth();
+  }
+
+  private initializeEarth(): void {
+    const host = this.earthHost?.nativeElement;
+    if (!host) return;
+
+    try {
+      this.scene = new THREE.Scene();
+
+      this.camera = new THREE.PerspectiveCamera(
+        38,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        100
+      );
+
+      this.camera.position.set(0, 0, 7.4);
+
+      this.renderer = new THREE.WebGLRenderer({
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance'
+      });
+
+      this.renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, 1.75)
+      );
+
+      this.renderer.setSize(window.innerWidth, window.innerHeight);
+      this.renderer.setClearColor(0x000000, 0);
+      this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      host.appendChild(this.renderer.domElement);
+
+      this.earthGroup = new THREE.Group();
+      this.earthGroup.position.set(0, 0, 0);
+      this.scene.add(this.earthGroup);
+
+      this.createEarthParticles();
+      this.createAtmosphere();
+      this.createOrbitRing();
+      this.createStars();
+
+      window.addEventListener('pointermove', this.onPointerMove);
+
+      this.resizeObserver = new ResizeObserver(() => {
+        this.resizeEarth();
+      });
+
+      this.resizeObserver.observe(host);
+
+      this.animate();
+
+    } catch (error) {
+      console.error('Earth initialization failed:', error);
+    }
+  }
+
+  private createEarthParticles(): void {
+    const particleCount = 42000;
+    const radius = 1.65;
+
+    const positions: number[] = [];
+    const colors: number[] = [];
+
+    const oceanColor = new THREE.Color(0x0874d1);
+    const oceanLight = new THREE.Color(0x20baff);
+    const landColor = new THREE.Color(0x36eaff);
+    const brightLand = new THREE.Color(0xdfffff);
+
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    for (let i = 0; i < particleCount; i++) {
+      const y = 1 - (i / (particleCount - 1)) * 2;
+      const horizontalRadius = Math.sqrt(1 - y * y);
+      const theta = goldenAngle * i;
+
+      const x = Math.cos(theta) * horizontalRadius;
+      const z = Math.sin(theta) * horizontalRadius;
+
+      const latitude = Math.asin(y) * 180 / Math.PI;
+      const longitude = Math.atan2(x, z) * 180 / Math.PI;
+
+      const variation = Math.random() * 0.025;
+      const pointRadius = radius + variation;
+
+      positions.push(
+        x * pointRadius,
+        y * pointRadius,
+        z * pointRadius
+      );
+
+      if (this.isLand(latitude, longitude)) {
+        const color = Math.random() > 0.72
+          ? brightLand
+          : landColor;
+
+        colors.push(color.r, color.g, color.b);
+      } else {
+        const color = Math.random() > 0.78
+          ? oceanLight
+          : oceanColor;
+
+        const brightness = 0.78 + Math.random() * 0.22;
+
+        colors.push(
+          color.r * brightness,
+          color.g * brightness,
+          color.b * brightness
+        );
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    geometry.setAttribute(
+      'color',
+      new THREE.Float32BufferAttribute(colors, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+      size: 0.028,
+      vertexColors: true,
+      transparent: true,
+      opacity: 1,
+      blending: THREE.AdditiveBlending,
+      sizeAttenuation: true,
+      depthWrite: false,
+      toneMapped: false
+    });
+
+    this.earthGroup.add(new THREE.Points(geometry, material));
+  }
+
+  private isLand(latitude: number, longitude: number): boolean {
+    type Coordinate = [number, number];
+
+    const continents: Coordinate[][] = [
+      // North America
+      [
+        [-168, 65], [-150, 72], [-135, 70], [-125, 58],
+        [-124, 48], [-117, 32], [-105, 22], [-97, 18],
+        [-90, 20], [-83, 25], [-80, 32], [-65, 45],
+        [-55, 52], [-60, 62], [-80, 70], [-105, 75],
+        [-130, 72]
+      ],
+
+      // Central America
+      [
+        [-117, 32], [-105, 23], [-97, 18], [-90, 16],
+        [-86, 12], [-82, 9], [-77, 8], [-83, 15],
+        [-88, 18], [-94, 19], [-100, 25]
+      ],
+
+      // South America
+      [
+        [-81, 12], [-70, 10], [-62, 8], [-50, 2],
+        [-35, -7], [-42, -23], [-49, -30], [-54, -38],
+        [-66, -55], [-73, -48], [-76, -25], [-80, -5]
+      ],
+
+      // Greenland
+      [
+        [-73, 60], [-60, 59], [-43, 62], [-22, 72],
+        [-30, 82], [-48, 84], [-62, 78], [-70, 70]
+      ],
+
+      // Europe and Asia
+      [
+        [-11, 36], [-10, 45], [-10, 55], [-25, 65],
+        [-10, 72], [15, 72], [35, 68], [55, 72],
+        [80, 75], [105, 72], [130, 60], [145, 50],
+        [135, 42], [120, 35], [110, 20], [95, 8],
+        [80, 8], [70, 20], [55, 25], [45, 35],
+        [35, 35], [28, 40], [15, 38], [5, 43]
+      ],
+
+      // Africa
+      [
+        [-17, 36], [5, 37], [25, 32], [35, 20],
+        [43, 11], [50, -5], [42, -18], [32, -30],
+        [18, -35], [10, -34], [-2, -28], [-12, -10],
+        [-17, 8], [-20, 25]
+      ],
+
+      // Arabian Peninsula
+      [
+        [35, 30], [48, 30], [57, 22], [52, 12],
+        [43, 12], [38, 20]
+      ],
+
+      // India
+      [
+        [68, 24], [78, 30], [88, 25], [92, 20],
+        [84, 7], [77, 6], [72, 15]
+      ],
+
+      // Southeast Asia
+      [
+        [95, 22], [105, 20], [115, 10], [120, 2],
+        [115, -8], [105, -6], [98, 5]
+      ],
+
+      // Japan
+      [
+        [130, 32], [136, 35], [142, 42], [145, 44],
+        [140, 34]
+      ],
+
+      // Australia
+      [
+        [113, -11], [130, -11], [145, -15], [154, -27],
+        [150, -39], [135, -44], [116, -35], [113, -22]
+      ],
+
+      // Madagascar
+      [
+        [48, -12], [51, -15], [50, -25], [46, -23]
+      ]
+    ];
+
+    for (const polygon of continents) {
+      let inside = false;
+
+      for (
+        let i = 0, j = polygon.length - 1;
+        i < polygon.length;
+        j = i++
+      ) {
+        let xi = polygon[i][0];
+        let xj = polygon[j][0];
+
+        while (xi - longitude > 180) xi -= 360;
+        while (xi - longitude < -180) xi += 360;
+        while (xj - longitude > 180) xj -= 360;
+        while (xj - longitude < -180) xj += 360;
+
+        const yi = polygon[i][1];
+        const yj = polygon[j][1];
+
+        const intersects =
+          ((yi > latitude) !== (yj > latitude)) &&
+          (longitude <
+            ((xj - xi) * (latitude - yi)) / (yj - yi) + xi);
+
+        if (intersects) inside = !inside;
+      }
+
+      if (inside) return true;
+    }
+
+    return false;
+  }
+
+  private createAtmosphere(): void {
+    const outerGeometry = new THREE.SphereGeometry(1.79, 64, 64);
+
+    const outerMaterial = new THREE.MeshBasicMaterial({
+      color: 0x078cff,
+      transparent: true,
+      opacity: 0.17,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false
+    });
+
+    this.earthGroup.add(
+      new THREE.Mesh(outerGeometry, outerMaterial)
+    );
+
+    const innerGeometry = new THREE.SphereGeometry(1.70, 64, 64);
+
+    const innerMaterial = new THREE.MeshBasicMaterial({
+      color: 0x31dfff,
+      transparent: true,
+      opacity: 0.08,
+      side: THREE.BackSide,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+      toneMapped: false
+    });
+
+    this.earthGroup.add(
+      new THREE.Mesh(innerGeometry, innerMaterial)
+    );
+  }
+
+  private createOrbitRing(): void {
+    const ring = new THREE.Mesh(
+      new THREE.TorusGeometry(1.95, 0.004, 8, 180),
+      new THREE.MeshBasicMaterial({
+        color: 0x24cfff,
+        transparent: true,
+        opacity: 0.15,
+        side: THREE.DoubleSide,
+        blending: THREE.AdditiveBlending
+      })
+    );
+
+    ring.rotation.x = Math.PI * 0.32;
+    ring.rotation.y = Math.PI * 0.16;
+
+    this.earthGroup.add(ring);
+  }
+
+  private createStars(): void {
+    const positions: number[] = [];
+
+    for (let i = 0; i < 700; i++) {
+      positions.push(
+        (Math.random() - 0.5) * 15,
+        (Math.random() - 0.5) * 9,
+        -2 - Math.random() * 4
+      );
+    }
+
+    const geometry = new THREE.BufferGeometry();
+
+    geometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+      color: 0x72dfff,
+      size: 0.012,
+      transparent: true,
+      opacity: 0.55,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    this.scene.add(new THREE.Points(geometry, material));
+  }
+
+  private resizeEarth(): void {
+    if (!this.renderer || !this.camera || !this.earthGroup) return;
+
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+
+    this.renderer.setSize(width, height);
+    this.earthGroup.position.set(0, 0, 0);
+  }
+
+  private animate = (): void => {
+    this.animationFrameId = requestAnimationFrame(this.animate);
+
+    if (this.earthGroup) {
+      this.earthGroup.rotation.y += 0.0015;
+
+      this.earthGroup.rotation.x +=
+        (this.pointerY * 0.035 - this.earthGroup.rotation.x) * 0.015;
+
+      this.earthGroup.rotation.z +=
+        (this.pointerX * 0.020 - this.earthGroup.rotation.z) * 0.015;
+    }
+
+    if (this.renderer && this.scene && this.camera) {
+      this.renderer.render(this.scene, this.camera);
+    }
+  };
+
+  ngOnDestroy(): void {
+    cancelAnimationFrame(this.animationFrameId);
+
+    window.removeEventListener('pointermove', this.onPointerMove);
+
+    this.resizeObserver?.disconnect();
+
+    if (this.scene) {
+      this.scene.traverse((object) => {
+        if (object instanceof THREE.Mesh || object instanceof THREE.Points) {
+          object.geometry.dispose();
+
+          const material = object.material;
+
+          if (Array.isArray(material)) {
+            material.forEach(item => item.dispose());
+          } else {
+            material.dispose();
+          }
+        }
+      });
+    }
+
+    if (this.renderer) {
+      this.renderer.dispose();
+      this.renderer.domElement.remove();
+    }
+  }
+}

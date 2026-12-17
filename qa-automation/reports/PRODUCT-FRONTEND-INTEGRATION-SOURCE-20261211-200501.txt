@@ -1,0 +1,1594 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211200501
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 23680
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-FRONTEND-INTEGRATION-SOURCE-20261211-200501.txt
+
+===== PRODUCT COMPONENT TYPESCRIPT =====
+import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+interface Product {
+  id: number;
+  name: string;
+  sku: string;
+  category: string;
+  cost: number;
+  selling: number;
+  stock: number;
+  active: boolean;
+  icon: string;
+}
+
+@Component({
+  selector: 'app-products',
+  standalone: true,
+  imports: [CommonModule, FormsModule],
+  templateUrl: './products.component.html',
+  styleUrl: './products.component.scss'
+})
+export class ProductsComponent {
+
+  searchText = '';
+  categoryFilter = 'All Categories';
+  statusFilter = 'All Status';
+
+  categories = [
+    'Lighting',
+    'Wiring',
+    'Power Tools',
+    'Switches',
+    'Protection',
+    'Accessories'
+  ];
+
+  products: Product[] = [
+    { id: 1, name: 'LED Bulb 12W Cool White', sku: 'LED12W-001', category: 'Lighting', cost: 540, selling: 850, stock: 8, active: true, icon: '💡' },
+    { id: 2, name: 'Copper Wire 2.5mm Roll', sku: 'CW25-001', category: 'Wiring', cost: 4150, selling: 5500, stock: 5, active: true, icon: '🧵' },
+    { id: 3, name: 'Drill Bits Set (5 pcs)', sku: 'DB-SET-005', category: 'Power Tools', cost: 2150, selling: 3200, stock: 6, active: true, icon: '🛠️' },
+    { id: 4, name: '1 Gang Wall Switch', sku: 'SW-1G-001', category: 'Switches', cost: 450, selling: 720, stock: 12, active: true, icon: '🔌' },
+    { id: 5, name: 'Mini Circuit Breaker 20A', sku: 'MCB-20A-001', category: 'Protection', cost: 890, selling: 1350, stock: 32, active: true, icon: '⚡' },
+    { id: 6, name: '13A Plug Top', sku: 'PLG-13A-008', category: 'Accessories', cost: 360, selling: 590, stock: 84, active: true, icon: '🔋' },
+    { id: 7, name: 'LED Panel Light 24W', sku: 'LED24-002', category: 'Lighting', cost: 1800, selling: 2500, stock: 0, active: false, icon: '💡' },
+    { id: 8, name: 'Electrical Insulation Tape', sku: 'TAPE-001', category: 'Accessories', cost: 120, selling: 200, stock: 45, active: true, icon: '📦' }
+  ];
+
+  get filteredProducts(): Product[] {
+    return this.products.filter(product => {
+      const search = this.searchText.toLowerCase();
+
+      const matchesSearch =
+        product.name.toLowerCase().includes(search) ||
+        product.sku.toLowerCase().includes(search) ||
+        product.category.toLowerCase().includes(search);
+
+      const matchesCategory =
+        this.categoryFilter === 'All Categories' ||
+        product.category === this.categoryFilter;
+
+      const matchesStatus =
+        this.statusFilter === 'All Status' ||
+        (this.statusFilter === 'Active' && product.active) ||
+        (this.statusFilter === 'Inactive' && !product.active);
+
+      return matchesSearch && matchesCategory && matchesStatus;
+    });
+  }
+
+  get activeCount(): number {
+    return this.products.filter(p => p.active).length;
+  }
+
+  get inactiveCount(): number {
+    return this.products.filter(p => !p.active).length;
+  }
+
+  get categoryCount(): number {
+    return new Set(this.products.map(p => p.category)).size;
+  }
+
+  addProduct(): void {
+    const name = window.prompt('Enter product name:');
+    if (!name?.trim()) return;
+
+    const sku = 'NEW-' + Date.now().toString().slice(-6);
+
+    this.products.unshift({
+      id: Date.now(),
+      name: name.trim(),
+      sku,
+      category: 'Accessories',
+      cost: 0,
+      selling: 0,
+      stock: 0,
+      active: true,
+      icon: '📦'
+    });
+
+    window.alert('Product added to the demo catalogue.');
+  }
+
+  editProduct(product: Product): void {
+    const newName = window.prompt('Edit product name:', product.name);
+
+    if (newName?.trim()) {
+      product.name = newName.trim();
+    }
+  }
+
+  locateProduct(product: Product): void {
+    window.alert(
+      'Product: ' + product.name +
+      '\nSKU: ' + product.sku +
+      '\nStock: ' + product.stock
+    );
+  }
+
+  formatPrice(value: number): string {
+    return 'LKR ' + value.toLocaleString('en-US');
+  }
+}
+
+===== PRODUCT COMPONENT HTML =====
+<div class="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">P<span>✦</span></div>
+      <div>
+        <h2>POWER<span>VISION</span><br>AI</h2>
+        <small>ENGINEERING · INTELLIGENT BMS</small>
+      </div>
+    </div>
+
+    <nav class="side-navigation">
+
+      <p class="nav-heading">COMMAND CENTRE</p>
+      <a class="nav-link"><span>▦</span> Dashboard</a>
+
+      <p class="nav-heading">SALES & BILLING</p>
+      <a class="nav-link"><span>🛒</span> Point of Sale (POS)</a>
+      <a class="nav-link"><span>▤</span> Invoices & Receipts</a>
+
+      <p class="nav-heading">PRODUCT CATALOGUE</p>
+      <a class="nav-link active"><span>⬡</span> Products</a>
+      <a class="nav-link"><span>▱</span> Categories</a>
+      <a class="nav-link"><span>▥</span> Barcodes & Labels</a>
+      <a class="nav-link"><span>✧</span> AI Smart Search <small>AI</small></a>
+
+      <p class="nav-heading">INVENTORY & PURCHASING</p>
+      <a class="nav-link"><span>♙</span> Inventory & Racks</a>
+      <a class="nav-link"><span>▣</span> Goods Receiving</a>
+      <a class="nav-link"><span>↕</span> Stock Movements</a>
+      <a class="nav-link"><span>⚠</span> Low Stock Alerts</a>
+      <a class="nav-link"><span>♧</span> Suppliers</a>
+      <a class="nav-link"><span>⇧</span> Excel Import</a>
+      <a class="nav-link"><span>◉</span> AI Document Intelligence <small>AI</small></a>
+
+      <p class="nav-heading">CUSTOMERS & SERVICES</p>
+      <a class="nav-link"><span>♙</span> Customers</a>
+
+    </nav>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="menu-button">☰</button>
+
+      <div class="top-brand">
+        <strong>PowerVision AI <span>✦</span></strong>
+        <small>Intelligent retail command centre · UI prototype</small>
+      </div>
+
+      <div class="global-search">
+        <span>⌕</span>
+        <input placeholder="Search products, SKU, invoice, customer...">
+        <kbd>Ctrl K</kbd>
+      </div>
+
+      <button class="notification">♧<span>3</span></button>
+
+      <div class="manager">
+        <div class="manager-avatar">✦</div>
+        <strong>Manager ▾</strong>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">POWER VISION ENGINEERING · BUSINESS MANAGEMENT</p>
+          <h1>Product Catalogue</h1>
+          <p class="subtitle">Manage electrical products, categories, pricing and identifiers.</p>
+        </div>
+
+        <button class="add-button" (click)="addProduct()">
+          <span>＋</span> Add New Product
+        </button>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <h2>{{ products.length.toLocaleString() }}</h2>
+          <p>Catalogue items · demo</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ activeCount.toLocaleString() }}</h2>
+          <p>Active products</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ inactiveCount.toLocaleString() }}</h2>
+          <p>Inactive products</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ categoryCount }}</h2>
+          <p>Sample categories</p>
+        </div>
+
+      </div>
+
+      <section class="catalogue-card">
+
+        <h3>Product Catalogue</h3>
+
+        <div class="filters">
+
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search by name, SKU or category..."
+            [(ngModel)]="searchText">
+
+          <select [(ngModel)]="categoryFilter">
+            <option>All Categories</option>
+            <option *ngFor="let category of categories">{{ category }}</option>
+          </select>
+
+          <select [(ngModel)]="statusFilter">
+            <option>All Status</option>
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+
+          <button class="ai-button" (click)="searchText = searchText.trim()">
+            ✧ &nbsp; AI Search
+          </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+              <tr>
+                <th>PRODUCT / SKU</th>
+                <th>CATEGORY</th>
+                <th>COST</th>
+                <th>SELLING</th>
+                <th>STOCK</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let product of filteredProducts">
+
+                <td>
+                  <div class="product-info">
+                    <div class="product-icon">{{ product.icon }}</div>
+                    <div>
+                      <strong>{{ product.name }}</strong>
+                      <small>{{ product.sku }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>{{ product.category }}</td>
+                <td>{{ formatPrice(product.cost) }}</td>
+                <td>{{ formatPrice(product.selling) }}</td>
+                <td>{{ product.stock }}</td>
+
+                <td>
+                  <span class="status" [class.inactive]="!product.active">
+                    {{ product.active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button (click)="editProduct(product)">Edit</button>
+                    <button (click)="locateProduct(product)">Locate</button>
+                  </div>
+                </td>
+
+              </tr>
+
+              <tr *ngIf="filteredProducts.length === 0">
+                <td colspan="7" class="empty-state">
+                  No products found.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </div>
+
+        <div class="table-footer">
+          Showing {{ filteredProducts.length }} of {{ products.length }} products
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        POWER VISION AI · PRODUCT MANAGEMENT
+        <span>System UI Prototype</span>
+      </footer>
+
+    </section>
+  </main>
+
+</div>
+
+===== AUTHENTICATION SOURCE FILES =====
+
+--- C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\login\login.component.ts ---
+import { Component, inject } from '@angular/core';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  ValidatorFn,
+  Validators
+} from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
+import { finalize } from 'rxjs';
+
+import { AuthService } from '../services/auth.service';
+import { ToolSceneComponent } from './tool-scene/tool-scene.component';
+
+const emailOrUsernameValidator: ValidatorFn = (
+  control: AbstractControl
+): ValidationErrors | null => {
+  const value = String(control.value ?? '').trim();
+
+  if (!value) {
+    return null;
+  }
+
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const usernamePattern = /^[a-zA-Z0-9._-]{3,50}$/;
+
+  return emailPattern.test(value) || usernamePattern.test(value)
+    ? null
+    : { emailOrUsername: true };
+};
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    ToolSceneComponent
+  ],
+  templateUrl: './login.component.html',
+  styleUrl: './login.component.scss'
+})
+export class LoginComponent {
+  private readonly formBuilder = inject(FormBuilder);
+  private readonly authService = inject(AuthService);
+
+  readonly loginForm = this.formBuilder.group({
+    username: [
+      '',
+      [
+        Validators.required,
+        emailOrUsernameValidator
+      ]
+    ],
+    password: [
+      '',
+      Validators.required
+    ],
+    rememberMe: [true]
+  });
+
+  showPassword = false;
+  isLoading = false;
+
+  statusMessage = '';
+  statusType: 'success' | 'error' | '' = '';
+
+  get usernameControl(): AbstractControl {
+    return this.loginForm.controls.username;
+  }
+
+  get passwordControl(): AbstractControl {
+    return this.loginForm.controls.password;
+  }
+
+  togglePassword(): void {
+    this.showPassword = !this.showPassword;
+  }
+
+  onSubmit(): void {
+    this.statusMessage = '';
+    this.statusType = '';
+
+    if (this.loginForm.invalid) {
+      this.loginForm.markAllAsTouched();
+      return;
+    }
+
+    if (this.isLoading) {
+      return;
+    }
+
+    const credentials = {
+      username: this.usernameControl.value.trim(),
+      password: this.passwordControl.value
+    };
+
+    const rememberMe = Boolean(
+      this.loginForm.controls.rememberMe.value
+    );
+
+    this.isLoading = true;
+
+    this.authService.login(credentials, rememberMe)
+      .pipe(
+        finalize(() => {
+          this.isLoading = false;
+        })
+      )
+      .subscribe({
+        next: response => {
+          this.statusType = 'success';
+          this.statusMessage =
+            `Welcome, ${response.fullName}. Authentication successful.`;
+        },
+        error: (error: HttpErrorResponse) => {
+          this.statusType = 'error';
+
+          if (error.status === 401 || error.status === 403) {
+            this.statusMessage =
+              'Invalid username or password.';
+          } else if (error.status === 0) {
+            this.statusMessage =
+              'Unable to connect to the authentication server.';
+          } else {
+            this.statusMessage =
+              error.error?.message ||
+              'Login failed. Please try again.';
+          }
+        }
+      });
+  }
+
+  onForgotPassword(event: Event): void {
+    event.preventDefault();
+  }
+}
+
+--- C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\login\tool-scene\tool-scene.component.ts ---
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  NgZone,
+  OnDestroy,
+  ViewChild,
+  inject
+} from '@angular/core';
+
+import * as THREE from 'three';
+
+@Component({
+  selector: 'app-tool-scene',
+  standalone: true,
+  template: '<div #sceneHost class="tool-scene-host" aria-hidden="true"></div>',
+  styleUrl: './tool-scene.component.scss'
+})
+export class ToolSceneComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('sceneHost', { static: true })
+  private readonly hostRef!: ElementRef<HTMLDivElement>;
+
+  private readonly zone = inject(NgZone);
+
+  private renderer?: THREE.WebGLRenderer;
+  private scene?: THREE.Scene;
+  private visualGroup?: THREE.Group;
+  private camera?: THREE.PerspectiveCamera;
+  private animationFrame = 0;
+  private resizeObserver?: ResizeObserver;
+
+  private readonly disposableObjects: THREE.Object3D[] = [];
+
+  private bigGear?: THREE.Group;
+  private smallGear?: THREE.Group;
+  private drill?: THREE.Group;
+  private floatingObjects: THREE.Group[] = [];
+  private particles?: THREE.Points;
+
+  private targetMouseX = 0;
+  private targetMouseY = 0;
+  private currentMouseX = 0;
+  private currentMouseY = 0;
+
+  private startTime = 0;
+  private reducedMotion = false;
+
+  private readonly onPointerMove = (event: PointerEvent): void => {
+    const bounds = this.hostRef.nativeElement.getBoundingClientRect();
+
+    if (!bounds.width || !bounds.height) {
+      return;
+    }
+
+    this.targetMouseX =
+      ((event.clientX - bounds.left) / bounds.width - 0.5) * 2;
+
+    this.targetMouseY =
+      ((event.clientY - bounds.top) / bounds.height - 0.5) * 2;
+  };
+
+  private readonly onPointerLeave = (): void => {
+    this.targetMouseX = 0;
+    this.targetMouseY = 0;
+  };
+
+  ngAfterViewInit(): void {
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    this.reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    try {
+      this.initializeScene();
+    } catch {
+      // WebGL may be unavailable; the rest of the login page remains usable.
+    }
+  }
+
+  private initializeScene(): void {
+    const host = this.hostRef.nativeElement;
+
+    const width = Math.max(host.clientWidth, 1);
+    const height = Math.max(host.clientHeight, 1);
+
+    this.scene = new THREE.Scene();
+    this.visualGroup = new THREE.Group();
+    this.scene.add(this.visualGroup);
+
+    this.camera = new THREE.PerspectiveCamera(
+      38,
+      width / height,
+      0.1,
+      100
+    );
+
+    this.camera.position.set(0, 0, 12);
+
+    this.renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      powerPreference: 'low-power'
+    });
+
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setSize(width, height);
+    this.renderer.setClearColor(0x000000, 0);
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.15;
+
+    host.appendChild(this.renderer.domElement);
+
+    this.addLighting();
+    this.createGears();
+    this.createDrill();
+    this.createFloatingNuts();
+    this.createSparks();
+    this.visualGroup!.updateMatrixWorld(true);
+    const visualBounds = new THREE.Box3().setFromObject(this.visualGroup!);
+    if (!visualBounds.isEmpty()) {
+      const visualCenter = visualBounds.getCenter(new THREE.Vector3());
+      this.visualGroup!.position.x -= visualCenter.x;
+    }
+
+    host.addEventListener('pointermove', this.onPointerMove, {
+      passive: true
+    });
+
+    host.addEventListener('pointerleave', this.onPointerLeave);
+
+    this.resizeObserver = new ResizeObserver(() => {
+      this.resizeScene();
+    });
+
+    this.resizeObserver.observe(host);
+
+    this.startTime = performance.now();
+
+    this.zone.runOutsideAngular(() => {
+      this.animate();
+    });
+  }
+
+  private addLighting(): void {
+    if (!this.scene) return;
+
+    const ambient = new THREE.AmbientLight(0xb9c7ff, 1.8);
+    this.scene.add(ambient);
+
+    const purpleLight = new THREE.PointLight(0x8057ff, 65, 15);
+    purpleLight.position.set(-3, 2.5, 4);
+    this.scene.add(purpleLight);
+
+    const blueLight = new THREE.PointLight(0x38bdf8, 55, 14);
+    blueLight.position.set(3, -2, 3);
+    this.scene.add(blueLight);
+
+    const rimLight = new THREE.DirectionalLight(0xe4e9ff, 2.5);
+    rimLight.position.set(2, 5, 7);
+    this.scene.add(rimLight);
+  }
+
+  private createGear(
+    teeth: number,
+    radius: number,
+    depth: number,
+    color: number
+  ): THREE.Group {
+    const shape = new THREE.Shape();
+    const segments = teeth * 4;
+
+    for (let i = 0; i <= segments; i++) {
+      const angle = (i / segments) * Math.PI * 2;
+      const phase = i % 4;
+
+      const toothRadius = phase === 1 || phase === 2
+        ? radius * 1.13
+        : radius * 0.91;
+
+      const x = Math.cos(angle) * toothRadius;
+      const y = Math.sin(angle) * toothRadius;
+
+      if (i === 0) {
+        shape.moveTo(x, y);
+      } else {
+        shape.lineTo(x, y);
+      }
+    }
+
+    shape.closePath();
+
+    const holeRadius = radius * 0.3;
+    const hole = new THREE.Path();
+
+    hole.absarc(
+      0,
+      0,
+      holeRadius,
+      0,
+      Math.PI * 2,
+      true
+    );
+
+    shape.holes.push(hole);
+
+    const geometry = new THREE.ExtrudeGeometry(shape, {
+      depth,
+      bevelEnabled: true,
+      bevelSegments: 3,
+      steps: 1,
+      bevelSize: 0.045,
+      bevelThickness: 0.045
+    });
+
+    const material = new THREE.MeshStandardMaterial({
+      color,
+      metalness: 0.72,
+      roughness: 0.27,
+      emissive: color,
+      emissiveIntensity: 0.12
+    });
+
+    const gear = new THREE.Group();
+
+    const body = new THREE.Mesh(geometry, material);
+    body.position.z = -depth / 2;
+    gear.add(body);
+
+    const hubGeometry = new THREE.CylinderGeometry(
+      holeRadius * 0.85,
+      holeRadius * 0.85,
+      depth * 1.4,
+      32
+    );
+
+    const hubMaterial = new THREE.MeshStandardMaterial({
+      color: 0x202849,
+      metalness: 0.9,
+      roughness: 0.25
+    });
+
+    const hub = new THREE.Mesh(hubGeometry, hubMaterial);
+    hub.rotation.x = Math.PI / 2;
+    gear.add(hub);
+
+    const spokeMaterial = new THREE.MeshStandardMaterial({
+      color: 0xc3b6ff,
+      metalness: 0.8,
+      roughness: 0.3
+    });
+
+    for (let i = 0; i < 6; i++) {
+      const spoke = new THREE.Mesh(
+        new THREE.BoxGeometry(radius * 0.58, 0.055, depth * 0.38),
+        spokeMaterial
+      );
+
+      spoke.rotation.z = (i / 6) * Math.PI;
+      spoke.position.z = depth * 0.35;
+      gear.add(spoke);
+    }
+
+    this.disposableObjects.push(gear);
+
+    return gear;
+  }
+
+  private createGears(): void {
+    if (!this.scene) return;
+
+    this.bigGear = this.createGear(
+      24,
+      1.45,
+      0.35,
+      0x8054ed
+    );
+
+    this.bigGear.position.set(-1.25, 0.55, -0.2);
+    this.visualGroup!.add(this.bigGear);
+
+    this.smallGear = this.createGear(
+      16,
+      0.82,
+      0.3,
+      0x278bdc
+    );
+
+    this.smallGear.position.set(1.05, -0.95, 0.05);
+    this.visualGroup!.add(this.smallGear);
+  }
+
+  private makeMetal(
+    color: number,
+    metalness = 0.65,
+    roughness = 0.3
+  ): THREE.MeshStandardMaterial {
+    return new THREE.MeshStandardMaterial({
+      color,
+      metalness,
+      roughness
+    });
+  }
+
+  private createDrill(): void {
+    if (!this.scene) return;
+
+    const drill = new THREE.Group();
+
+    const bodyMaterial = this.makeMetal(0x3330a0, 0.62, 0.28);
+    const accentMaterial = this.makeMetal(0x42bdf0, 0.55, 0.24);
+    const darkMaterial = this.makeMetal(0x101a36, 0.8, 0.35);
+    const silverMaterial = this.makeMetal(0xcbd7e8, 0.95, 0.2);
+
+    const mainBody = new THREE.Mesh(
+      new THREE.BoxGeometry(2.55, 0.85, 0.75),
+      bodyMaterial
+    );
+
+    mainBody.position.set(0.1, 0, 0);
+    drill.add(mainBody);
+
+    const topShell = new THREE.Mesh(
+      new THREE.BoxGeometry(1.6, 0.22, 0.78),
+      accentMaterial
+    );
+
+    topShell.position.set(-0.1, 0.52, 0);
+    drill.add(topShell);
+
+    const grip = new THREE.Mesh(
+      new THREE.BoxGeometry(0.78, 1.45, 0.66),
+      bodyMaterial
+    );
+
+    grip.position.set(-0.55, -0.93, 0);
+    grip.rotation.z = -0.22;
+    drill.add(grip);
+
+    const gripBase = new THREE.Mesh(
+      new THREE.BoxGeometry(0.88, 0.2, 0.75),
+      darkMaterial
+    );
+
+    gripBase.position.set(-0.64, -1.65, 0);
+    gripBase.rotation.z = -0.22;
+    drill.add(gripBase);
+
+    const battery = new THREE.Mesh(
+      new THREE.BoxGeometry(0.92, 0.48, 0.82),
+      darkMaterial
+    );
+
+    battery.position.set(-0.5, -1.75, 0);
+    drill.add(battery);
+
+    const motorHousing = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.43, 0.43, 0.55, 32),
+      darkMaterial
+    );
+
+    motorHousing.rotation.z = Math.PI / 2;
+    motorHousing.position.set(1.12, 0, 0);
+    drill.add(motorHousing);
+
+    const chuck = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.27, 0.19, 0.75, 12),
+      silverMaterial
+    );
+
+    chuck.rotation.z = Math.PI / 2;
+    chuck.position.set(1.75, 0, 0);
+    drill.add(chuck);
+
+    const bit = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.045, 0.008, 1.05, 8),
+      silverMaterial
+    );
+
+    bit.rotation.z = Math.PI / 2;
+    bit.position.set(2.55, 0, 0);
+    drill.add(bit);
+
+    const trigger = new THREE.Mesh(
+      new THREE.BoxGeometry(0.28, 0.12, 0.2),
+      accentMaterial
+    );
+
+    trigger.position.set(-0.4, -0.49, 0.36);
+    trigger.rotation.z = -0.25;
+    drill.add(trigger);
+
+    const sideDetail = new THREE.Mesh(
+      new THREE.BoxGeometry(0.95, 0.12, 0.08),
+      accentMaterial
+    );
+
+    sideDetail.position.set(-0.2, -0.03, 0.41);
+    drill.add(sideDetail);
+
+    drill.position.set(0.55, -1.05, 1.0);
+    drill.rotation.z = -0.22;
+    drill.scale.setScalar(0.85);
+
+    this.visualGroup!.add(drill);
+    this.drill = drill;
+    this.disposableObjects.push(drill);
+  }
+
+  private createFloatingNuts(): void {
+    if (!this.scene) return;
+
+    const material = this.makeMetal(0xaebbd0, 0.95, 0.22);
+    const purpleMaterial = this.makeMetal(0x8065d9, 0.8, 0.24);
+
+    const positions = [
+      [-2.8, 1.9, 0.6],
+      [2.7, 1.25, 0.3],
+      [2.8, -2.0, 0.5],
+      [-2.5, -1.8, 0.7]
+    ];
+
+    positions.forEach((position, index) => {
+      const nut = new THREE.Group();
+
+      const geometry = new THREE.CylinderGeometry(
+        0.25,
+        0.25,
+        0.15,
+        6,
+        1,
+        false
+      );
+
+      const body = new THREE.Mesh(
+        geometry,
+        index % 2 === 0 ? material : purpleMaterial
+      );
+
+      body.rotation.x = Math.PI / 2;
+      nut.add(body);
+
+      const hole = new THREE.Mesh(
+        new THREE.TorusGeometry(0.095, 0.035, 8, 6),
+        this.makeMetal(0x26314d, 0.9, 0.3)
+      );
+
+      hole.position.z = 0.09;
+      nut.add(hole);
+
+      nut.position.set(
+        position[0],
+        position[1],
+        position[2]
+      );
+
+      nut.scale.setScalar(index === 0 ? 1.15 : 0.85);
+
+      this.visualGroup?.add(nut);
+      this.floatingObjects.push(nut);
+      this.disposableObjects.push(nut);
+    });
+  }
+
+  private createSparks(): void {
+    if (!this.scene) return;
+
+    const count = 85;
+    const positions = new Float32Array(count * 3);
+
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 7;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 4.5;
+      positions[i * 3 + 2] = Math.random() * 2 - 0.5;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute(
+      'position',
+      new THREE.BufferAttribute(positions, 3)
+    );
+
+    const material = new THREE.PointsMaterial({
+      color: 0x7dcfff,
+      size: 0.035,
+      transparent: true,
+      opacity: 0.75,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false
+    });
+
+    this.particles = new THREE.Points(geometry, material);
+    this.visualGroup!.add(this.particles);
+    this.disposableObjects.push(this.particles);
+  }
+
+  private resizeScene(): void {
+    if (!this.renderer || !this.camera) return;
+
+    const host = this.hostRef.nativeElement;
+    const width = Math.max(host.clientWidth, 1);
+    const height = Math.max(host.clientHeight, 1);
+
+    this.camera.aspect = width / height;
+    this.camera.updateProjectionMatrix();
+
+    this.renderer.setSize(width, height, false);
+    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  }
+
+  private animate = (): void => {
+    if (!this.renderer || !this.scene || !this.camera) {
+      return;
+    }
+
+    this.animationFrame = requestAnimationFrame(this.animate);
+
+    const elapsed = (performance.now() - this.startTime) / 1000;
+
+    if (!this.reducedMotion) {
+      if (this.bigGear) {
+        this.bigGear.rotation.z = elapsed * 0.18;
+      }
+
+      if (this.smallGear) {
+        this.smallGear.rotation.z = -elapsed * 0.27;
+      }
+
+      this.floatingObjects.forEach((object, index) => {
+        object.rotation.z = elapsed * (index % 2 ? -0.25 : 0.2);
+        object.position.y += Math.sin(elapsed * 0.8 + index) * 0.0007;
+      });
+
+      if (this.drill) {
+        this.drill.position.y =
+          -1.05 + Math.sin(elapsed * 0.7) * 0.055;
+      }
+
+      if (this.particles) {
+        this.particles.rotation.z = elapsed * 0.025;
+      }
+
+      this.currentMouseX +=
+        (this.targetMouseX - this.currentMouseX) * 0.025;
+
+      this.currentMouseY +=
+        (this.targetMouseY - this.currentMouseY) * 0.025;
+
+      this.camera.position.x = this.currentMouseX * 0.22;
+      this.camera.position.y = -this.currentMouseY * 0.16;
+      this.camera.lookAt(0, 0, 0);
+    }
+
+    this.renderer.render(this.scene, this.camera);
+  };
+
+  ngOnDestroy(): void {
+    cancelAnimationFrame(this.animationFrame);
+
+    this.resizeObserver?.disconnect();
+
+    const host = this.hostRef.nativeElement;
+
+    host.removeEventListener('pointermove', this.onPointerMove);
+    host.removeEventListener('pointerleave', this.onPointerLeave);
+
+    if (this.scene) {
+      this.scene.traverse(object => {
+        if (object instanceof THREE.Mesh ||
+            object instanceof THREE.Points ||
+            object instanceof THREE.Line) {
+          object.geometry.dispose();
+
+          const materials = Array.isArray(object.material)
+            ? object.material
+            : [object.material];
+
+          materials.forEach(material => material.dispose());
+        }
+      });
+    }
+
+    this.renderer?.renderLists.dispose();
+    this.renderer?.dispose();
+    this.renderer?.domElement.remove();
+
+    this.disposableObjects.length = 0;
+    this.floatingObjects.length = 0;
+
+    this.renderer = undefined;
+    this.scene = undefined;
+    this.camera = undefined;
+  }
+}
+
+--- C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts ---
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+export interface LoginRequest {
+  username: string;
+  password: string;
+}
+
+export interface LoginResponse {
+  id: number;
+  fullName: string;
+  username: string;
+  email: string;
+  accessToken: string;
+  tokenType: string;
+  expiresInSeconds: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl = 'http://localhost:8080/api/auth';
+
+  login(
+    credentials: LoginRequest,
+    rememberMe: boolean
+  ): Observable<LoginResponse> {
+
+    return this.http.post<LoginResponse>(
+      `${this.apiUrl}/login`,
+      credentials
+    ).pipe(
+      tap(response => {
+        this.storeAccessToken(
+          response.accessToken,
+          rememberMe
+        );
+      })
+    );
+  }
+
+  private storeAccessToken(
+    token: string,
+    rememberMe: boolean
+  ): void {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    localStorage.removeItem('pva_access_token');
+    sessionStorage.removeItem('pva_access_token');
+
+    if (rememberMe) {
+      localStorage.setItem('pva_access_token', token);
+    } else {
+      sessionStorage.setItem('pva_access_token', token);
+    }
+  }
+
+  getAccessToken(): string | null {
+
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+    return sessionStorage.getItem('pva_access_token')
+      ?? localStorage.getItem('pva_access_token');
+  }
+
+  logout(): void {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+    localStorage.removeItem('pva_access_token');
+    sessionStorage.removeItem('pva_access_token');
+  }
+}
+
+--- C:\Users\gowry\Desktop\PowerAI\frontend\src\app\login\login.component.ts ---
+import { Component } from '@angular/core';
+import { EarthBulbComponent } from './earth-bulb/earth-bulb.component';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [FormsModule, EarthBulbComponent],
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss']
+})
+export class LoginComponent {
+  onSubmit(): void {
+    console.log('Login submitted');
+  }
+}
+
+--- C:\Users\gowry\Desktop\PowerAI\frontend\src\app\login\earth-bulb\earth-bulb.component.ts ---
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  NgZone,
+  OnDestroy,
+  ViewChild,
+  inject
+} from '@angular/core';
+
+type Poly = number[][];
+
+/* Rough continent outlines [lon, lat] */
+const LAND: Poly[] = [
+  [[-168,66],[-156,71],[-140,70],[-125,70],[-110,73],[-95,72],[-85,70],[-90,65],[-94,60],[-92,57],[-82,55],[-80,51],[-79,56],[-77,62],[-72,62],[-65,60],[-61,56],[-56,52],[-66,45],[-70,42],[-76,35],[-81,31],[-80,25],[-83,29],[-90,30],[-97,27],[-97,21],[-90,21],[-87,21],[-88,16],[-83,10],[-79,9],[-83,8],[-86,12],[-92,15],[-105,20],[-112,29],[-115,32],[-118,34],[-124,40],[-124,48],[-130,55],[-138,59],[-150,60],[-158,57],[-165,60],[-166,64]],
+  [[-80,73],[-62,67],[-65,62],[-75,64],[-90,70]],
+  [[-73,78],[-60,82],[-30,83],[-18,77],[-20,70],[-30,68],[-42,60],[-50,64],[-55,70],[-68,76]],
+  [[-80,9],[-72,12],[-62,10],[-52,5],[-50,0],[-35,-5],[-39,-14],[-41,-22],[-48,-26],[-53,-34],[-58,-38],[-65,-41],[-66,-47],[-69,-52],[-68,-55],[-73,-52],[-75,-46],[-73,-37],[-71,-30],[-70,-18],[-76,-14],[-81,-5],[-80,0],[-78,5]],
+  [[-9,37],[-9,43],[-2,44],[-4,48],[2,51],[8,54],[10,55],[14,54],[20,55],[24,58],[28,60],[32,64],[40,66],[44,68],[60,70],[70,73],[80,73],[100,77],[112,74],[130,72],[142,72],[160,70],[170,69],[180,66],[172,62],[163,60],[156,51],[150,59],[142,59],[138,54],[141,48],[135,43],[130,42],[129,36],[126,35],[125,39],[121,40],[122,37],[119,35],[122,30],[120,26],[116,23],[110,21],[108,21],[106,18],[109,12],[105,9],[103,11],[100,13],[100,8],[103,2],[101,3],[98,8],[98,16],[94,17],[92,22],[88,22],[86,20],[80,15],[80,10],[77,8],[73,17],[72,21],[67,25],[62,25],[57,26],[56,27],[52,28],[48,30],[50,26],[56,24],[59,22],[55,17],[44,13],[43,16],[39,22],[35,28],[34,31],[36,36],[30,36],[27,37],[26,40],[29,41],[24,40],[23,37],[21,40],[19,42],[15,45],[12,44],[16,41],[16,38],[12,41],[9,44],[3,43],[-1,38],[-6,36]],
+  [[5,59],[5,62],[14,68],[25,71],[30,70],[28,66],[24,65],[22,60],[18,59],[17,56],[13,55],[11,59]],
+  [[-17,21],[-17,15],[-13,9],[-8,5],[-2,5],[5,6],[9,4],[9,-1],[12,-6],[14,-12],[12,-18],[15,-27],[18,-34],[26,-34],[32,-28],[35,-24],[40,-15],[40,-10],[39,-5],[44,2],[51,11],[43,12],[38,18],[35,28],[32,31],[25,32],[20,31],[11,33],[10,37],[0,36],[-6,36],[-10,30],[-14,26]],
+  [[114,-22],[122,-18],[130,-12],[137,-12],[136,-15],[142,-11],[146,-19],[153,-26],[150,-37],[141,-38],[135,-34],[130,-32],[115,-34],[113,-26]],
+  [[109,2],[117,7],[119,1],[116,-4],[110,-3]],
+  [[95,5],[104,-2],[106,-6],[101,-3]],
+  [[131,-1],[141,-3],[150,-10],[141,-9]],
+  [[130,31],[136,34],[141,38],[142,45],[140,41],[135,35]],
+  [[-5,50],[1,51],[-2,56],[-5,58],[-6,56],[-3,54]],
+  [[44,-24],[47,-25],[50,-15],[48,-13],[44,-17]],
+  [[80,6],[82,7.5],[80.5,9.8],[79.8,8]]
+];
+
+function inPoly(poly: Poly, lon: number, lat: number): boolean {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1];
+    const xj = poly[j][0], yj = poly[j][1];
+    if ((yi > lat) !== (yj > lat) &&
+        lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+function isLand(lon: number, lat: number): boolean {
+  if (lat < -70) return true;
+  return LAND.some(poly => inPoly(poly, lon, lat));
+}
+
+const clamp = (x: number): number => (x < 0 ? 0 : x > 1 ? 1 : x);
+const mix = (a: number, b: number, t: number): number => a + (b - a) * t;
+const ease = (x: number): number =>
+  x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+@Component({
+  selector: 'app-earth-bulb',
+  standalone: true,
+  template: `<canvas #stage role="img"
+    aria-label="A rotating Earth that turns into a glowing light bulb"></canvas>`,
+  styles: [`
+    :host { display: block; width: 100%; max-width: 560px; }
+    canvas { display: block; width: 100%; height: clamp(240px, 40vh, 380px); }
+  `]
+})
+export class EarthBulbComponent implements AfterViewInit, OnDestroy {
+  @ViewChild('stage', { static: true })
+  private readonly stageRef!: ElementRef<HTMLCanvasElement>;
+
+  private readonly zone = inject(NgZone);
+
+  private readonly N = 2600;
+  private readonly GOLDEN = 2.39996;
+  private readonly CYCLE = 12;
+
+  private readonly gx = new Float32Array(this.N);
+  private readonly gy = new Float32Array(this.N);
+  private readonly gz = new Float32Array(this.N);
+  private readonly bx = new Float32Array(this.N);
+  private readonly by = new Float32Array(this.N);
+  private readonly bz = new Float32Array(this.N);
+  private readonly jx = new Float32Array(this.N);
+  private readonly jy = new Float32Array(this.N);
+  private readonly jz = new Float32Array(this.N);
+  private readonly isFilament = new Uint8Array(this.N);
+  private readonly isLandPt = new Uint8Array(this.N);
+
+  private ctx!: CanvasRenderingContext2D;
+  private dpr = 1;
+  private w = 0;
+  private h = 0;
+  private raf = 0;
+  private reduceMotion = false;
+
+  private readonly onResize = (): void => this.resize();
+
+  ngAfterViewInit(): void {
+    const canvas = this.stageRef.nativeElement;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    this.ctx = ctx;
+    this.dpr = Math.min(window.devicePixelRatio || 1, 2);
+    this.reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+
+    this.buildPoints();
+    this.resize();
+    window.addEventListener('resize', this.onResize);
+
+    this.zone.runOutsideAngular(() => {
+      this.raf = requestAnimationFrame(this.frame);
+    });
+  }
+
+  ngOnDestroy(): void {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('resize', this.onResize);
+  }
+
+  private resize(): void {
+    const canvas = this.stageRef.nativeElement;
+    this.w = canvas.clientWidth;
+    this.h = canvas.clientHeight;
+    canvas.width = Math.max(1, Math.floor(this.w * this.dpr));
+    canvas.height = Math.max(1, Math.floor(this.h * this.dpr));
+  }
+
+  private buildPoints(): void {
+    const N = this.N;
+    const G = this.GOLDEN;
+    let seed = 7;
+    const rnd = (): number => {
+      seed = (seed * 16807) % 2147483647;
+      return seed / 2147483647;
+    };
+
+    const nGlass = Math.floor(N * 0.6);
+    const nNeck = Math.floor(N * 0.14);
+    const nBase = Math.floor(N * 0.17);
+
+    for (let i = 0; i < N; i++) {
+      /* Earth: fibonacci sphere (x = sin lon, z = cos lon, so east is right) */
+      const y = 1 - (2 * (i + 0.5)) / N;
+      const r = Math.sqrt(1 - y * y);
+      const th = i * G;
+      const x0 = Math.sin(th) * r;
+      const z0 = Math.cos(th) * r;
+      this.gx[i] = x0;
+      this.gy[i] = y;
+      this.gz[i] = z0;
+      this.isLandPt[i] = isLand(
+        Math.atan2(x0, z0) * 57.2958,
+        Math.asin(y) * 57.2958
+      ) ? 1 : 0;
+
+      /* Bulb: glass, neck, screw base, filament */
+      let x2: number, y2: number, z2: number;
+      if (i < nGlass) {
+        const t = (i + 0.5) / nGlass;
+        const u = 1 - 1.62 * t;
+        const rr = Math.sqrt(1 - u * u);
+        const a = i * G;
+        x2 = 0.82 * rr * Math.cos(a);
+        y2 = 0.18 + 0.82 * u;
+        z2 = 0.82 * rr * Math.sin(a);
+      } else if (i < nGlass + nNeck) {
+        const t = (i - nGlass + 0.5) / nNeck;
+        const rad = 0.36 + 0.28 * Math.pow(1 - t, 2);
+        const a = i * G;
+        x2 = rad * Math.cos(a);
+        y2 = -0.33 - 0.42 * t;
+        z2 = rad * Math.sin(a);
+      } else if (i < nGlass + nNeck + nBase) {
+        const t = (i - nGlass - nNeck + 0.5) / nBase;
+        const a = i * G;
+        const rad = 0.36 + 0.045 * Math.sin(t * 34);
+        x2 = rad * Math.cos(a);
+        y2 = -0.78 - 0.34 * t;
+        z2 = rad * Math.sin(a);
+      } else {
+        const n = N - nGlass - nNeck - nBase;
+        const t = (i - nGlass - nNeck - nBase + 0.5) / n;
+        this.isFilament[i] = 1;
+        z2 = 0;
+        if (t < 0.3) {
+          x2 = -0.2;
+          y2 = -0.3 + (t / 0.3) * 0.4;
+        } else if (t < 0.7) {
+          const ang = Math.PI * (1 - (t - 0.3) / 0.4);
+          x2 = 0.2 * Math.cos(ang);
+          y2 = 0.1 + 0.2 * Math.sin(ang);
+        } else {
+          x2 = 0.2;
+          y2 = 0.1 - ((t - 0.7) / 0.3) * 0.4;
+        }
+      }
+
+      this.bx[i] = x2;
+      this.by[i] = y2 + 0.06;
+      this.bz[i] = z2;
+      this.jx[i] = rnd() * 2 - 1;
+      this.jy[i] = rnd() * 2 - 1;
+      this.jz[i] = rnd() * 2 - 1;
+    }
+  }
+
+  /* 0 = Earth, 1 = bulb. Earth 4.5s, morph 2s, bulb 3.5s, morph 2s */
+  private morph(p: number): number {
+    if (p < 4.5) return 0;
+    if (p < 6.5) return ease((p - 4.5) / 2);
+    if (p < 10) return 1;
+    return 1 - ease((p - 10) / 2);
+  }
+
+  private readonly frame = (ms: number): void => {
+    const ctx = this.ctx;
+    const { N, dpr } = this;
+    const t = this.reduceMotion ? 8 : ms / 1000;
+    const m = this.reduceMotion ? 1 : this.morph(t % this.CYCLE);
+    const lit = Math.pow(m, 4);
+    const scat = Math.sin(m * Math.PI) * 0.55;
+    const rot = (1 - m) * (t * 0.35 + 2.2) + m * 0.35 * Math.sin(t * 0.7);
+    const tilt = 0.35 * (1 - m * 0.9);
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    const ct = Math.cos(tilt), st = Math.sin(tilt);
+    const cw = this.stageRef.nativeElement.width;
+    const ch = this.stageRef.nativeElement.height;
+    const cx = (this.w / 2) * dpr;
+    const cy = (this.h / 2) * dpr;
+    const R = Math.min(this.w * 0.34, this.h * 0.46) * dpr;
+    const f = 3;
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, cw, ch);
+
+    /* Planet body + atmosphere (fades out as it becomes a bulb) */
+    const pa = 1 - m;
+    if (pa > 0.01) {
+      ctx.globalCompositeOperation = 'source-over';
+      const body = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
+      body.addColorStop(0, `rgba(30,86,190,${0.95 * pa})`);
+      body.addColorStop(0.7, `rgba(12,38,110,${0.95 * pa})`);
+      body.addColorStop(1, `rgba(6,16,52,${0.95 * pa})`);
+      ctx.fillStyle = body;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R, 0, 6.2832);
+      ctx.fill();
+
+      const atm = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.22);
+      atm.addColorStop(0, `rgba(56,189,248,${0.5 * pa})`);
+      atm.addColorStop(1, 'rgba(56,189,248,0)');
+      ctx.fillStyle = atm;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.22, 0, 6.2832);
+      ctx.fill();
+    }
+
+    /* Warm bulb glow */
+    ctx.globalCompositeOperation = 'lighter';
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, R * (1.5 + lit * 0.5));
+    glow.addColorStop(0, `rgba(251,191,36,${0.38 * lit})`);
+    glow.addColorStop(0.5, `rgba(251,146,60,${0.12 * lit})`);
+    glow.addColorStop(1, 'rgba(251,146,60,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, cw, ch);
+
+    /* Dots */
+    for (let i = 0; i < N; i++) {
+      const x = mix(this.gx[i], this.bx[i], m) + this.jx[i] * scat;
+      const y = mix(this.gy[i], this.by[i], m) + this.jy[i] * scat;
+      const z = mix(this.gz[i], this.bz[i], m) + this.jz[i] * scat;
+
+      const x1 = x * cr + z * sr;
+      const z1 = -x * sr + z * cr;
+      const y1 = y * ct - z1 * st;
+      const z2 = y * st + z1 * ct;
+
+      if (z2 < 0 && m < 0.5 && pa > 0.5) continue; /* far side hidden */
+
+      const s = f / (f + z2);
+      const px = cx + x1 * s * R;
+      const py = cy - y1 * s * R;
+      const depth = clamp((z2 + 1.2) / 2.4);
+      const fil = this.isFilament[i] === 1;
+      const ld = this.isLandPt[i] === 1;
+
+      const br = mix(ld ? 74 : 59, 167, m);
+      const bg = mix(ld ? 222 : 130, 139, m);
+      const bb = mix(ld ? 128 : 246, 250, m);
+      const rC = mix(br, fil ? 255 : 253, lit);
+      const gC = mix(bg, fil ? 250 : 200, lit);
+      const bC = mix(bb, fil ? 225 : 90, lit);
+
+      const shade = clamp(0.5 + 0.6 * (-x1 * 0.4 + y1 * 0.5 + z2 * 0.7));
+      const alpha =
+        (0.3 + 0.7 * depth) *
+        mix(0.45 + 0.55 * shade, 1, m) *
+        (1 - scat * 0.35) *
+        mix(ld ? 1 : 0.28, 1, m) *
+        (fil ? mix(0.5, 1, lit) : 1);
+
+      ctx.fillStyle =
+        `rgba(${rC | 0},${gC | 0},${bC | 0},${alpha.toFixed(3)})`;
+      const rad =
+        (mix(ld ? 1.5 : 0.8, 1, m) + depth * 0.8 + (fil ? lit * 1.6 : 0)) *
+        s * dpr;
+      ctx.beginPath();
+      ctx.arc(px, py, rad, 0, 6.2832);
+      ctx.fill();
+    }
+
+    if (!this.reduceMotion) {
+      this.raf = requestAnimationFrame(this.frame);
+    }
+  };
+}
+
+===== TOKEN AND HTTP REFERENCES =====
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\app.config.ts:3: import { provideHttpClient } from '@angular/common/http';
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\app.config.ts:8: provideHttpClient(),
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:2: import { HttpClient } from '@angular/common/http';
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:15: accessToken: string;
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:25: private readonly http = inject(HttpClient);
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:39: this.storeAccessToken(
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:40: response.accessToken,
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:47: private storeAccessToken(
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:56: localStorage.removeItem('pva_access_token');
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:57: sessionStorage.removeItem('pva_access_token');
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:60: localStorage.setItem('pva_access_token', token);
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:62: sessionStorage.setItem('pva_access_token', token);
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:66: getAccessToken(): string | null {
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:72: return sessionStorage.getItem('pva_access_token')
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:73: ?? localStorage.getItem('pva_access_token');
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:82: localStorage.removeItem('pva_access_token');
+C:\Users\gowry\Desktop\PowerAI\frontend\src\app\features\auth\services\auth.service.ts:83: sessionStorage.removeItem('pva_access_token');
+
+===== APP CONFIGURATION =====
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { routes } from './app.routes';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideHttpClient(),
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes)
+  ]
+};
+
+===== PACKAGE JSON =====
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "dependencies": {
+    "@angular/common": "^22.2.0",
+    "@angular/compiler": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0",
+    "@angular/platform-browser": "^22.2.0",
+    "@angular/router": "^22.2.0",
+    "rxjs": "~7.8.0",
+    "three": "^0.187.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.2.6",
+    "@angular/cli": "^22.2.6",
+    "@angular/compiler-cli": "^22.2.0",
+    "@types/three": "^0.187.0",
+    "jsdom": "^30.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
+**********************
+Windows PowerShell transcript end
+End time: 20261211200502
+**********************

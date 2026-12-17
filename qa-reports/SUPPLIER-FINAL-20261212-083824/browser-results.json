@@ -1,0 +1,47 @@
+[
+  {
+    "test": "Desktop-1920x1080",
+    "status": "PASS",
+    "details": "HTTP 200; viewport 1920px; document 1920px; body 1920px",
+    "screenshot": "C:\\Users\\gowry\\Desktop\\PowerAI\\qa-reports\\SUPPLIER-FINAL-20261212-083824\\Desktop-1920x1080.png"
+  },
+  {
+    "test": "Laptop-1366x768",
+    "status": "PASS",
+    "details": "HTTP 200; viewport 1366px; document 1366px; body 1366px",
+    "screenshot": "C:\\Users\\gowry\\Desktop\\PowerAI\\qa-reports\\SUPPLIER-FINAL-20261212-083824\\Laptop-1366x768.png"
+  },
+  {
+    "test": "Tablet-768x1024",
+    "status": "PASS",
+    "details": "HTTP 200; viewport 768px; document 768px; body 768px",
+    "screenshot": "C:\\Users\\gowry\\Desktop\\PowerAI\\qa-reports\\SUPPLIER-FINAL-20261212-083824\\Tablet-768x1024.png"
+  },
+  {
+    "test": "Mobile-390x844",
+    "status": "PASS",
+    "details": "HTTP 200; viewport 390px; document 390px; body 390px",
+    "screenshot": "C:\\Users\\gowry\\Desktop\\PowerAI\\qa-reports\\SUPPLIER-FINAL-20261212-083824\\Mobile-390x844.png"
+  },
+  {
+    "test": "SmallMobile-320x720",
+    "status": "PASS",
+    "details": "HTTP 200; viewport 320px; document 320px; body 320px",
+    "screenshot": "C:\\Users\\gowry\\Desktop\\PowerAI\\qa-reports\\SUPPLIER-FINAL-20261212-083824\\SmallMobile-320x720.png"
+  },
+  {
+    "test": "Add Supplier button interaction",
+    "status": "PASS",
+    "details": "Button clicked; supplier form text detected"
+  },
+  {
+    "test": "Close Add Supplier modal",
+    "status": "PASS",
+    "details": "Close/cancel button clicked"
+  },
+  {
+    "test": "Browser JavaScript errors",
+    "status": "PASS",
+    "details": "No uncaught page errors detected"
+  }
+]

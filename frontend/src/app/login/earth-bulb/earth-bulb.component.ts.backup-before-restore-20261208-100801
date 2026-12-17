@@ -1,0 +1,67 @@
+﻿
+$ErrorActionPreference = "Stop"
+
+$Project = "C:\Users\gowry\Desktop\PowerAI"
+$Frontend = Join-Path $Project "frontend"
+$ComponentDir = Join-Path $Frontend "src\app\login\earth-bulb"
+$ComponentFile = Join-Path $ComponentDir "earth-bulb.component.ts"
+
+Write-Host "`n===== EARTH BULB COMPONENT INSTALL =====" -ForegroundColor Cyan
+
+if (!(Test-Path "$Frontend\package.json")) {
+    throw "Angular frontend project not found."
+}
+
+# Read the copied TypeScript code
+$ComponentCode = Get-Clipboard -Raw
+
+if ([string]::IsNullOrWhiteSpace($ComponentCode)) {
+    throw "Clipboard is empty. Copy the complete TypeScript code first."
+}
+
+if ($ComponentCode -notmatch "export class EarthBulbComponent") {
+    throw "Invalid clipboard content. Complete EarthBulbComponent code was not found. No file was changed."
+}
+
+if ($ComponentCode -notmatch "ngAfterViewInit" -or
+    $ComponentCode -notmatch "ngOnDestroy") {
+    throw "Component code appears incomplete. No file was changed."
+}
+
+New-Item -ItemType Directory -Force -Path $ComponentDir | Out-Null
+
+# Backup existing file if present
+if (Test-Path $ComponentFile) {
+    $Backup = "$ComponentFile.backup-$(Get-Date -Format 'yyyyMMdd-HHmmss')"
+    Copy-Item $ComponentFile $Backup
+    Write-Host "Backup created: $Backup" -ForegroundColor Yellow
+}
+
+# Save component
+Set-Content -Path $ComponentFile -Value $ComponentCode -Encoding UTF8
+
+Write-Host "`nCOMPONENT FILE SAVED SUCCESSFULLY" -ForegroundColor Green
+Write-Host $ComponentFile
+
+Set-Location $Frontend
+
+if (!(Test-Path "node_modules")) {
+    Write-Host "`nInstalling dependencies..." -ForegroundColor Yellow
+    npm install
+    if ($LASTEXITCODE -ne 0) {
+        throw "npm install failed."
+    }
+}
+
+Write-Host "`n===== ANGULAR BUILD TEST =====" -ForegroundColor Cyan
+
+npx ng build
+
+if ($LASTEXITCODE -ne 0) {
+    throw "Angular build failed. Check the errors above."
+}
+
+Write-Host "`nBUILD SUCCESSFUL!" -ForegroundColor Green
+Write-Host "Component is saved and compiled." -ForegroundColor Green
+Write-Host "No Git commit or push performed." -ForegroundColor Yellow
+

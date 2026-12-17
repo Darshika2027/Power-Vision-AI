@@ -1,0 +1,1000 @@
+﻿POWER VISION AI - T06 SECURITY AND API EVIDENCE
+Generated: 12/05/2026 22:34:55
+
+===== ENVIRONMENT =====
+java version "25.0.1" 2025-10-21 LTS
+Java(TM) SE Runtime Environment (build 25.0.1+8-LTS-27)
+Java HotSpot(TM) 64-Bit Server VM (build 25.0.1+8-LTS-27, mixed mode, sharing)
+Maven wrapper: FOUND
+
+===== SECURITY SOURCE FILES =====
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java =====
+   1: package PowerVisionAI.backend.config;
+   2: 
+   3: import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+   4: 
+   5: import org.springframework.context.annotation.Bean;
+   6: import org.springframework.context.annotation.Configuration;
+   7: import org.springframework.http.HttpMethod;
+   8: import org.springframework.http.HttpStatus;
+   9: import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+  10: 
+  11: import org.springframework.web.cors.CorsConfiguration;
+  12: import org.springframework.web.cors.CorsConfigurationSource;
+  13: import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+  14: 
+  15: import org.springframework.security.config.Customizer;
+  16: import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+  17: import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+  18: import org.springframework.security.config.http.SessionCreationPolicy;
+  19: 
+  20: import org.springframework.security.web.SecurityFilterChain;
+  21: import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+  22: 
+  23: import java.util.List;
+  24: 
+  25: @Configuration
+  26: @EnableWebSecurity
+  27: public class SecurityConfig {
+  28: 
+  29:     private final JwtAuthenticationFilter jwtAuthenticationFilter;
+  30: 
+  31:     public SecurityConfig(
+  32:         JwtAuthenticationFilter jwtAuthenticationFilter
+  33:     ) {
+  34:         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+  35:     }
+  36: 
+  37:     @Bean
+  38:     public CorsConfigurationSource corsConfigurationSource() {
+  39: 
+  40:         CorsConfiguration configuration = new CorsConfiguration();
+  41: 
+  42:         configuration.setAllowedOrigins(List.of(
+  43:             "http://localhost:4200",
+  44:             "http://127.0.0.1:4200"
+  45:         ));
+  46: 
+  47:         configuration.setAllowedMethods(List.of(
+  48:             "GET",
+  49:             "POST",
+  50:             "OPTIONS"
+  51:         ));
+  52: 
+  53:         configuration.setAllowedHeaders(List.of(
+  54:             "Authorization",
+  55:             "Content-Type",
+  56:             "Accept"
+  57:         ));
+  58: 
+  59:         configuration.setAllowCredentials(false);
+  60:         configuration.setMaxAge(3600L);
+  61: 
+  62:         UrlBasedCorsConfigurationSource source =
+  63:             new UrlBasedCorsConfigurationSource();
+  64: 
+  65:         source.registerCorsConfiguration("/**", configuration);
+  66: 
+  67:         return source;
+  68:     }
+  69: 
+  70:     @Bean
+  71:     public SecurityFilterChain securityFilterChain(
+  72:         HttpSecurity http
+  73:     ) throws Exception {
+  74: 
+  75:         http
+  76:             .cors(Customizer.withDefaults())
+  77:             .csrf(csrf -> csrf.disable())
+  78:             .formLogin(form -> form.disable())
+  79:             .httpBasic(basic -> basic.disable())
+  80:             .sessionManagement(session ->
+  81:                 session.sessionCreationPolicy(
+  82:                     SessionCreationPolicy.STATELESS
+  83:                 )
+  84:             )
+  85:             .exceptionHandling(exception -> exception
+  86:                 .authenticationEntryPoint(
+  87:                     new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+  88:                 )
+  89:             )
+  90:             .authorizeHttpRequests(auth -> auth
+  91:                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+  92:                 .requestMatchers(
+  93:                     HttpMethod.POST,
+  94:                     "/api/auth/login",
+  95:                     "/api/auth/register"
+  96:                 ).permitAll()
+  97:                 .requestMatchers(
+  98:                     HttpMethod.GET,
+  99:                     "/api/auth/me"
+ 100:                 ).authenticated()
+ 101:                 .anyRequest().denyAll()
+ 102:             )
+ 103:             .addFilterBefore(
+ 104:                 jwtAuthenticationFilter,
+ 105:                 UsernamePasswordAuthenticationFilter.class
+ 106:             );
+ 107: 
+ 108:         return http.build();
+ 109:     }
+ 110: }
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java =====
+   1: package PowerVisionAI.backend.controller;
+   2: 
+   3: import PowerVisionAI.backend.dto.auth.LoginRequest;
+   4: import PowerVisionAI.backend.dto.auth.LoginResponse;
+   5: import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+   6: import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+   7: import PowerVisionAI.backend.service.UserLoginService;
+   8: import PowerVisionAI.backend.service.UserRegistrationService;
+   9: 
+  10: import jakarta.validation.Valid;
+  11: 
+  12: import org.springframework.http.HttpStatus;
+  13: import org.springframework.http.ResponseEntity;
+  14: import org.springframework.security.authentication.BadCredentialsException;
+  15: import org.springframework.web.bind.annotation.*;
+  16: 
+  17: import java.util.Map;
+  18: 
+  19: @RestController
+  20: @RequestMapping("/api/auth")
+  21: public class AuthController {
+  22: 
+  23:     private final UserLoginService userLoginService;
+  24:     private final UserRegistrationService userRegistrationService;
+  25: 
+  26:     public AuthController(
+  27:         UserLoginService userLoginService,
+  28:         UserRegistrationService userRegistrationService
+  29:     ) {
+  30:         this.userLoginService = userLoginService;
+  31:         this.userRegistrationService = userRegistrationService;
+  32:     }
+  33: 
+  34:     @PostMapping("/register")
+  35:     public ResponseEntity<?> register(
+  36:         @Valid @RequestBody RegistrationRequest request
+  37:     ) {
+  38:         try {
+  39:             RegistrationResponse response =
+  40:                 userRegistrationService.register(request);
+  41: 
+  42:             return ResponseEntity
+  43:                 .status(HttpStatus.CREATED)
+  44:                 .body(response);
+  45: 
+  46:         } catch (IllegalArgumentException exception) {
+  47:             return ResponseEntity
+  48:                 .status(HttpStatus.CONFLICT)
+  49:                 .body(Map.of("message", exception.getMessage()));
+  50:         }
+  51:     }
+  52: 
+  53:     @PostMapping("/login")
+  54:     public ResponseEntity<?> login(
+  55:         @Valid @RequestBody LoginRequest request
+  56:     ) {
+  57:         try {
+  58:             LoginResponse response = userLoginService.login(
+  59:                 request.username(),
+  60:                 request.password()
+  61:             );
+  62: 
+  63:             return ResponseEntity.ok(response);
+  64: 
+  65:         } catch (BadCredentialsException exception) {
+  66:             return ResponseEntity
+  67:                 .status(HttpStatus.UNAUTHORIZED)
+  68:                 .body(Map.of(
+  69:                     "message",
+  70:                     "Invalid username/email or password."
+  71:                 ));
+  72:         }
+  73:     }
+  74: }
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java =====
+   1: package PowerVisionAI.backend.controller;
+   2: 
+   3: import org.springframework.security.core.Authentication;
+   4: 
+   5: import org.springframework.web.bind.annotation.GetMapping;
+   6: import org.springframework.web.bind.annotation.RequestMapping;
+   7: import org.springframework.web.bind.annotation.RestController;
+   8: 
+   9: import java.util.Map;
+  10: 
+  11: @RestController
+  12: @RequestMapping("/api/auth")
+  13: public class AuthenticatedUserController {
+  14: 
+  15:     @GetMapping("/me")
+  16:     public Map<String, String> getCurrentUser(
+  17:         Authentication authentication
+  18:     ) {
+  19:         return Map.of(
+  20:             "username",
+  21:             authentication.getName()
+  22:         );
+  23:     }
+  24: }
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java =====
+   1: package PowerVisionAI.backend.security;
+   2: 
+   3: import PowerVisionAI.backend.entity.User;
+   4: import PowerVisionAI.backend.repository.UserRepository;
+   5: import PowerVisionAI.backend.service.JwtService;
+   6: 
+   7: import io.jsonwebtoken.JwtException;
+   8: 
+   9: import jakarta.servlet.FilterChain;
+  10: import jakarta.servlet.ServletException;
+  11: import jakarta.servlet.http.HttpServletRequest;
+  12: import jakarta.servlet.http.HttpServletResponse;
+  13: 
+  14: import org.springframework.http.HttpHeaders;
+  15: import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+  16: import org.springframework.security.core.context.SecurityContextHolder;
+  17: import org.springframework.stereotype.Component;
+  18: import org.springframework.web.filter.OncePerRequestFilter;
+  19: 
+  20: import java.io.IOException;
+  21: import java.util.List;
+  22: 
+  23: @Component
+  24: public class JwtAuthenticationFilter extends OncePerRequestFilter {
+  25: 
+  26:     private final JwtService jwtService;
+  27:     private final UserRepository userRepository;
+  28: 
+  29:     public JwtAuthenticationFilter(
+  30:         JwtService jwtService,
+  31:         UserRepository userRepository
+  32:     ) {
+  33:         this.jwtService = jwtService;
+  34:         this.userRepository = userRepository;
+  35:     }
+  36: 
+  37:     @Override
+  38:     protected void doFilterInternal(
+  39:         HttpServletRequest request,
+  40:         HttpServletResponse response,
+  41:         FilterChain filterChain
+  42:     ) throws ServletException, IOException {
+  43: 
+  44:         String authorizationHeader =
+  45:             request.getHeader(HttpHeaders.AUTHORIZATION);
+  46: 
+  47:         if (authorizationHeader == null
+  48:                 || !authorizationHeader.startsWith("Bearer ")) {
+  49:             filterChain.doFilter(request, response);
+  50:             return;
+  51:         }
+  52: 
+  53:         String token = [REDACTED]
+  54: 
+  55:         try {
+  56: 
+  57:             if (token.isBlank()) {
+  58:                 unauthorized(response);
+  59:                 return;
+  60:             }
+  61: 
+  62:             String username = jwtService.extractUsername(token);
+  63: 
+  64:             if (username == null || username.isBlank()) {
+  65:                 unauthorized(response);
+  66:                 return;
+  67:             }
+  68: 
+  69:             User user = userRepository
+  70:                 .findByUsernameIgnoreCase(username)
+  71:                 .filter(User::isEnabled)
+  72:                 .orElse(null);
+  73: 
+  74:             if (user == null
+  75:                     || !jwtService.isTokenValid(
+  76:                         token,
+  77:                         user.getUsername()
+  78:                     )) {
+  79:                 unauthorized(response);
+  80:                 return;
+  81:             }
+  82: 
+  83:             if (SecurityContextHolder.getContext()
+  84:                     .getAuthentication() == null) {
+  85: 
+  86:                 UsernamePasswordAuthenticationToken authentication =
+  87:                     new UsernamePasswordAuthenticationToken(
+  88:                         user.getUsername(),
+  89:                         null,
+  90:                         List.of()
+  91:                     );
+  92: 
+  93:                 SecurityContextHolder.getContext()
+  94:                     .setAuthentication(authentication);
+  95:             }
+  96: 
+  97:             filterChain.doFilter(request, response);
+  98: 
+  99:         } catch (JwtException | IllegalArgumentException exception) {
+ 100: 
+ 101:             unauthorized(response);
+ 102:         }
+ 103:     }
+ 104: 
+ 105:     private void unauthorized(HttpServletResponse response)
+ 106:         throws IOException {
+ 107: 
+ 108:         SecurityContextHolder.clearContext();
+ 109: 
+ 110:         response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+ 111:         response.setContentType("application/json");
+ 112:         response.setCharacterEncoding("UTF-8");
+ 113: 
+ 114:         response.getWriter().write(
+ 115:             "{\"message\":\"Invalid or expired bearer token.\"}"
+ 116:         );
+ 117:     }
+ 118: }
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\service\JwtService.java =====
+   1: package PowerVisionAI.backend.service;
+   2: 
+   3: import PowerVisionAI.backend.entity.User;
+   4: 
+   5: import io.jsonwebtoken.Claims;
+   6: import io.jsonwebtoken.JwtException;
+   7: import io.jsonwebtoken.Jwts;
+   8: import io.jsonwebtoken.io.Decoders;
+   9: import io.jsonwebtoken.security.Keys;
+  10: 
+  11: import org.springframework.beans.factory.annotation.Value;
+  12: import org.springframework.stereotype.Service;
+  13: 
+  14: import javax.crypto.SecretKey;
+  15: import java.time.Instant;
+  16: import java.util.Date;
+  17: 
+  18: @Service
+  19: public class JwtService {
+  20: 
+  21:     private final SecretKey signingKey;
+  22:     private final long expirationMillis;
+  23: 
+  24:     public JwtService(
+  25:         @Value("${app.jwt.secret}") String base64Secret,
+  26:         @Value("${app.jwt.expiration-ms:900000}") long expirationMillis
+  27:     ) {
+  28:         byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
+  29: 
+  30:         if (keyBytes.length < 32) {
+  31:             throw new IllegalArgumentException(
+  32:                 "JWT secret must contain at least 256 bits."
+  33:             );
+  34:         }
+  35: 
+  36:         if (expirationMillis <= 0) {
+  37:             throw new IllegalArgumentException(
+  38:                 "JWT expiration must be greater than zero."
+  39:             );
+  40:         }
+  41: 
+  42:         this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+  43:         this.expirationMillis = expirationMillis;
+  44:     }
+  45: 
+  46:     public String generateToken(User user) {
+  47: 
+  48:         Instant issuedAt = Instant.now();
+  49:         Instant expiresAt = issuedAt.plusMillis(expirationMillis);
+  50: 
+  51:         return Jwts.builder()
+  52:             .subject(user.getUsername())
+  53:             .claim("userId", user.getId())
+  54:             .claim("email", user.getEmail())
+  55:             .issuedAt(Date.from(issuedAt))
+  56:             .expiration(Date.from(expiresAt))
+  57:             .signWith(signingKey)
+  58:             .compact();
+  59:     }
+  60: 
+  61:     public String extractUsername(String token) {
+  62:         return parseClaims(token).getSubject();
+  63:     }
+  64: 
+  65:     public boolean isTokenValid(String token, String expectedUsername) {
+  66: 
+  67:         try {
+  68:             Claims claims = parseClaims(token);
+  69: 
+  70:             return claims.getSubject() != null
+  71:                 && claims.getSubject().equals(expectedUsername)
+  72:                 && claims.getExpiration() != null
+  73:                 && claims.getExpiration().after(new Date());
+  74: 
+  75:         } catch (JwtException | IllegalArgumentException exception) {
+  76:             return false;
+  77:         }
+  78:     }
+  79: 
+  80:     private Claims parseClaims(String token) {
+  81: 
+  82:         return Jwts.parser()
+  83:             .verifyWith(signingKey)
+  84:             .build()
+  85:             .parseSignedClaims(token)
+  86:             .getPayload();
+  87:     }
+  88: 
+  89:     public long getExpirationSeconds() {
+  90:         return expirationMillis / 1000;
+  91:     }
+  92: }
+
+===== ALL CONTROLLER SOURCE FILES =====
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java =====
+   1: package PowerVisionAI.backend.controller;
+   2: 
+   3: import PowerVisionAI.backend.dto.auth.LoginRequest;
+   4: import PowerVisionAI.backend.dto.auth.LoginResponse;
+   5: import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+   6: import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+   7: import PowerVisionAI.backend.service.UserLoginService;
+   8: import PowerVisionAI.backend.service.UserRegistrationService;
+   9: 
+  10: import jakarta.validation.Valid;
+  11: 
+  12: import org.springframework.http.HttpStatus;
+  13: import org.springframework.http.ResponseEntity;
+  14: import org.springframework.security.authentication.BadCredentialsException;
+  15: import org.springframework.web.bind.annotation.*;
+  16: 
+  17: import java.util.Map;
+  18: 
+  19: @RestController
+  20: @RequestMapping("/api/auth")
+  21: public class AuthController {
+  22: 
+  23:     private final UserLoginService userLoginService;
+  24:     private final UserRegistrationService userRegistrationService;
+  25: 
+  26:     public AuthController(
+  27:         UserLoginService userLoginService,
+  28:         UserRegistrationService userRegistrationService
+  29:     ) {
+  30:         this.userLoginService = userLoginService;
+  31:         this.userRegistrationService = userRegistrationService;
+  32:     }
+  33: 
+  34:     @PostMapping("/register")
+  35:     public ResponseEntity<?> register(
+  36:         @Valid @RequestBody RegistrationRequest request
+  37:     ) {
+  38:         try {
+  39:             RegistrationResponse response =
+  40:                 userRegistrationService.register(request);
+  41: 
+  42:             return ResponseEntity
+  43:                 .status(HttpStatus.CREATED)
+  44:                 .body(response);
+  45: 
+  46:         } catch (IllegalArgumentException exception) {
+  47:             return ResponseEntity
+  48:                 .status(HttpStatus.CONFLICT)
+  49:                 .body(Map.of("message", exception.getMessage()));
+  50:         }
+  51:     }
+  52: 
+  53:     @PostMapping("/login")
+  54:     public ResponseEntity<?> login(
+  55:         @Valid @RequestBody LoginRequest request
+  56:     ) {
+  57:         try {
+  58:             LoginResponse response = userLoginService.login(
+  59:                 request.username(),
+  60:                 request.password()
+  61:             );
+  62: 
+  63:             return ResponseEntity.ok(response);
+  64: 
+  65:         } catch (BadCredentialsException exception) {
+  66:             return ResponseEntity
+  67:                 .status(HttpStatus.UNAUTHORIZED)
+  68:                 .body(Map.of(
+  69:                     "message",
+  70:                     "Invalid username/email or password."
+  71:                 ));
+  72:         }
+  73:     }
+  74: }
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java =====
+   1: package PowerVisionAI.backend.controller;
+   2: 
+   3: import org.springframework.security.core.Authentication;
+   4: 
+   5: import org.springframework.web.bind.annotation.GetMapping;
+   6: import org.springframework.web.bind.annotation.RequestMapping;
+   7: import org.springframework.web.bind.annotation.RestController;
+   8: 
+   9: import java.util.Map;
+  10: 
+  11: @RestController
+  12: @RequestMapping("/api/auth")
+  13: public class AuthenticatedUserController {
+  14: 
+  15:     @GetMapping("/me")
+  16:     public Map<String, String> getCurrentUser(
+  17:         Authentication authentication
+  18:     ) {
+  19:         return Map.of(
+  20:             "username",
+  21:             authentication.getName()
+  22:         );
+  23:     }
+  24: }
+
+===== SECURITY TEST SOURCE FILES =====
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java =====
+   1: package PowerVisionAI.backend;
+   2: 
+   3: import PowerVisionAI.backend.entity.User;
+   4: import PowerVisionAI.backend.repository.UserRepository;
+   5: import PowerVisionAI.backend.service.JwtService;
+   6: 
+   7: import io.jsonwebtoken.Jwts;
+   8: import io.jsonwebtoken.io.Decoders;
+   9: import io.jsonwebtoken.security.Keys;
+  10: 
+  11: import org.junit.jupiter.api.AfterEach;
+  12: import org.junit.jupiter.api.BeforeEach;
+  13: import org.junit.jupiter.api.Test;
+  14: 
+  15: import org.springframework.beans.factory.annotation.Autowired;
+  16: import org.springframework.boot.test.context.SpringBootTest;
+  17: import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+  18: 
+  19: import org.springframework.http.MediaType;
+  20: import org.springframework.security.crypto.password.PasswordEncoder;
+  21: 
+  22: import org.springframework.test.context.ActiveProfiles;
+  23: import org.springframework.test.context.DynamicPropertyRegistry;
+  24: import org.springframework.test.context.DynamicPropertySource;
+  25: import org.springframework.test.web.servlet.MockMvc;
+  26: 
+  27: import javax.crypto.SecretKey;
+  28: 
+  29: import java.time.Instant;
+  30: import java.util.Date;
+  31: 
+  32: import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+  33: import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+  34: 
+  35: import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+  36: 
+  37: @SpringBootTest
+  38: @ActiveProfiles("test")
+  39: @AutoConfigureMockMvc
+  40: class AuthControllerIntegrationTests {
+  41: 
+  42:     private static final String TEST_USERNAME = "login_test_user";
+  43:     private static final String TEST_EMAIL = "login-test@example.com";
+  44:     private static final String TEST_PASSWORD = [REDACTED]
+  45: 
+  46:     private static final String TEST_JWT_SECRET =[REDACTED]
+  47:         "MDEyMzQ1Njc4OTAxMjM0NTY3ODkwMTIzNDU2Nzg5MDE=";
+  48: 
+  49:     @DynamicPropertySource
+  50:     static void jwtProperties(DynamicPropertyRegistry registry) {
+  51:         registry.add("app.jwt.secret", () -> TEST_JWT_SECRET);
+  52:         registry.add("app.jwt.expiration-ms", () -> "900000");
+  53:     }
+  54: 
+  55:     @Autowired
+  56:     private MockMvc mockMvc;
+  57: 
+  58:     @Autowired
+  59:     private UserRepository userRepository;
+  60: 
+  61:     @Autowired
+  62:     private PasswordEncoder passwordEncoder;
+  63: 
+  64:     @Autowired
+  65:     private JwtService jwtService;
+  66: 
+  67:     private User testUser;
+  68: 
+  69:     @BeforeEach
+  70:     void createTestUser() {
+  71: 
+  72:         userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+  73:             .ifPresent(userRepository::delete);
+  74: 
+  75:         testUser = new User(
+  76:             "Login Test User",
+  77:             TEST_USERNAME,
+  78:             TEST_EMAIL,
+  79:             passwordEncoder.encode(TEST_PASSWORD)
+  80:         );
+  81: 
+  82:         testUser = userRepository.save(testUser);
+  83:     }
+  84: 
+  85:     @AfterEach
+  86:     void removeTestUser() {
+  87:         userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+  88:             .ifPresent(userRepository::delete);
+  89:     }
+  90: 
+  91:     @Test
+  92:     void shouldLoginWithUsernameAndReturnJwt() throws Exception {
+  93: 
+  94:         mockMvc.perform(post("/api/auth/login")
+  95:                 .contentType(MediaType.APPLICATION_JSON)
+  96:                 .content("""
+  97:                     {
+  98:                       "username": "login_test_user",
+  99:                       "password": "TestPass123!"
+ 100:                     }
+ 101:                     """))
+ 102:             .andExpect(status().isOk())
+ 103:             .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+ 104:             .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+ 105:             .andExpect(jsonPath("$.fullName").value("Login Test User"))
+ 106:             .andExpect(jsonPath("$.accessToken").isNotEmpty())
+ 107:             .andExpect(jsonPath("$.tokenType").value("Bearer"))
+ 108:             .andExpect(jsonPath("$.expiresInSeconds").value(900))
+ 109:             .andExpect(jsonPath("$.passwordHash").doesNotExist());
+ 110:     }
+ 111: 
+ 112:     @Test
+ 113:     void shouldLoginWithEmail() throws Exception {
+ 114: 
+ 115:         mockMvc.perform(post("/api/auth/login")
+ 116:                 .contentType(MediaType.APPLICATION_JSON)
+ 117:                 .content("""
+ 118:                     {
+ 119:                       "username": "login-test@example.com",
+ 120:                       "password": "TestPass123!"
+ 121:                     }
+ 122:                     """))
+ 123:             .andExpect(status().isOk())
+ 124:             .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+ 125:             .andExpect(jsonPath("$.accessToken").isNotEmpty());
+ 126:     }
+ 127: 
+ 128:     @Test
+ 129:     void shouldRejectIncorrectPassword() throws Exception {
+ 130: 
+ 131:         mockMvc.perform(post("/api/auth/login")
+ 132:                 .contentType(MediaType.APPLICATION_JSON)
+ 133:                 .content("""
+ 134:                     {
+ 135:                       "username": "login_test_user",
+ 136:                       "password": "WrongPassword123!"
+ 137:                     }
+ 138:                     """))
+ 139:             .andExpect(status().isUnauthorized())
+ 140:             .andExpect(jsonPath("$.message").value(
+ 141:                 "Invalid username/email or password."
+ 142:             ));
+ 143:     }
+ 144: 
+ 145:     @Test
+ 146:     void shouldRejectUnknownUsername() throws Exception {
+ 147: 
+ 148:         mockMvc.perform(post("/api/auth/login")
+ 149:                 .contentType(MediaType.APPLICATION_JSON)
+ 150:                 .content("""
+ 151:                     {
+ 152:                       "username": "unknown_user",
+ 153:                       "password": "TestPass123!"
+ 154:                     }
+ 155:                     """))
+ 156:             .andExpect(status().isUnauthorized());
+ 157:     }
+ 158: 
+ 159:     @Test
+ 160:     void shouldRejectDisabledUser() throws Exception {
+ 161: 
+ 162:         testUser.setEnabled(false);
+ 163:         userRepository.save(testUser);
+ 164: 
+ 165:         mockMvc.perform(post("/api/auth/login")
+ 166:                 .contentType(MediaType.APPLICATION_JSON)
+ 167:                 .content("""
+ 168:                     {
+ 169:                       "username": "login_test_user",
+ 170:                       "password": "TestPass123!"
+ 171:                     }
+ 172:                     """))
+ 173:             .andExpect(status().isUnauthorized());
+ 174:     }
+ 175: 
+ 176:     @Test
+ 177:     void shouldRejectBlankCredentials() throws Exception {
+ 178: 
+ 179:         mockMvc.perform(post("/api/auth/login")
+ 180:                 .contentType(MediaType.APPLICATION_JSON)
+ 181:                 .content("""
+ 182:                     {
+ 183:                       "username": "",
+ 184:                       "password": ""
+ 185:                     }
+ 186:                     """))
+ 187:             .andExpect(status().isBadRequest());
+ 188:     }
+ 189: 
+ 190:     @Test
+ 191:     void shouldAllowProtectedEndpointWithValidToken() throws Exception {
+ 192: 
+ 193:         String token = [REDACTED]
+ 194: 
+ 195:         mockMvc.perform(get("/api/auth/me")
+ 196:                 .header("Authorization", "Bearer " + token))
+ 197:             .andExpect(status().isOk())
+ 198:             .andExpect(jsonPath("$.username").value(TEST_USERNAME));
+ 199:     }
+ 200: 
+ 201:     @Test
+ 202:     void shouldRejectProtectedEndpointWithoutToken() throws Exception {
+ 203: 
+ 204:         mockMvc.perform(get("/api/auth/me"))
+ 205:             .andExpect(status().isUnauthorized());
+ 206:     }
+ 207: 
+ 208:     @Test
+ 209:     void shouldRejectInvalidToken() throws Exception {
+ 210: 
+ 211:         mockMvc.perform(get("/api/auth/me")
+ 212:                 .header("Authorization", "Bearer invalid.jwt.token"))
+ 213:             .andExpect(status().isUnauthorized());
+ 214:     }
+ 215: 
+ 216:     @Test
+ 217:     void shouldRejectExpiredToken() throws Exception {
+ 218: 
+ 219:         SecretKey key = Keys.hmacShaKeyFor(
+ 220:             Decoders.BASE64.decode(TEST_JWT_SECRET)
+ 221:         );
+ 222: 
+ 223:         Instant now = Instant.now();
+ 224: 
+ 225:         String expiredToken = [REDACTED]
+ 226:             .subject(TEST_USERNAME)
+ 227:             .issuedAt(Date.from(now.minusSeconds(120)))
+ 228:             .expiration(Date.from(now.minusSeconds(60)))
+ 229:             .signWith(key)
+ 230:             .compact();
+ 231: 
+ 232:         mockMvc.perform(get("/api/auth/me")
+ 233:                 .header("Authorization", "Bearer " + expiredToken))
+ 234:             .andExpect(status().isUnauthorized());
+ 235:     }
+ 236: 
+ 237:     @Test
+ 238:     void shouldRejectTokenForDisabledUser() throws Exception {
+ 239: 
+ 240:         String token = [REDACTED]
+ 241: 
+ 242:         testUser.setEnabled(false);
+ 243:         userRepository.save(testUser);
+ 244: 
+ 245:         mockMvc.perform(get("/api/auth/me")
+ 246:                 .header("Authorization", "Bearer " + token))
+ 247:             .andExpect(status().isUnauthorized());
+ 248:     }
+ 249: }
+
+===== FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\RegistrationControllerIntegrationTests.java =====
+   1: package PowerVisionAI.backend;
+   2: 
+   3: import PowerVisionAI.backend.entity.User;
+   4: import PowerVisionAI.backend.repository.UserRepository;
+   5: 
+   6: import org.junit.jupiter.api.AfterEach;
+   7: import org.junit.jupiter.api.BeforeEach;
+   8: import org.junit.jupiter.api.Test;
+   9: 
+  10: import org.springframework.beans.factory.annotation.Autowired;
+  11: import org.springframework.boot.test.context.SpringBootTest;
+  12: import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+  13: import org.springframework.http.MediaType;
+  14: import org.springframework.test.context.ActiveProfiles;
+  15: import org.springframework.test.web.servlet.MockMvc;
+  16: 
+  17: import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+  18: import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+  19: 
+  20: @SpringBootTest
+  21: @ActiveProfiles("test")
+  22: @AutoConfigureMockMvc
+  23: class RegistrationControllerIntegrationTests {
+  24: 
+  25:     private static final String TEST_USERNAME = "register_test_user";
+  26:     private static final String TEST_EMAIL = "register-test@example.com";
+  27:     private static final String TEST_PASSWORD = [REDACTED]
+  28: 
+  29:     @Autowired
+  30:     private MockMvc mockMvc;
+  31: 
+  32:     @Autowired
+  33:     private UserRepository userRepository;
+  34: 
+  35:     @BeforeEach
+  36:     void cleanBeforeTest() {
+  37:         userRepository.findByEmailIgnoreCase(TEST_EMAIL)
+  38:             .ifPresent(userRepository::delete);
+  39:         userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+  40:             .ifPresent(userRepository::delete);
+  41:     }
+  42: 
+  43:     @AfterEach
+  44:     void cleanAfterTest() {
+  45:         userRepository.findByEmailIgnoreCase(TEST_EMAIL)
+  46:             .ifPresent(userRepository::delete);
+  47:         userRepository.findByUsernameIgnoreCase(TEST_USERNAME)
+  48:             .ifPresent(userRepository::delete);
+  49:     }
+  50: 
+  51:     private String validRequest() {
+  52:         return """
+  53:             {
+  54:               "fullName": "Registration Test User",
+  55:               "username": "register_test_user",
+  56:               "email": "register-test@example.com",
+  57:               "password": "RegisterPass123!"
+  58:             }
+  59:             """;
+  60:     }
+  61: 
+  62:     @Test
+  63:     void shouldRegisterNewUser() throws Exception {
+  64:         mockMvc.perform(post("/api/auth/register")
+  65:                 .contentType(MediaType.APPLICATION_JSON)
+  66:                 .content(validRequest()))
+  67:             .andExpect(status().isCreated())
+  68:             .andExpect(jsonPath("$.id").isNumber())
+  69:             .andExpect(jsonPath("$.fullName").value("Registration Test User"))
+  70:             .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+  71:             .andExpect(jsonPath("$.email").value(TEST_EMAIL))
+  72:             .andExpect(jsonPath("$.enabled").value(true))
+  73:             .andExpect(jsonPath("$.password").doesNotExist())
+  74:             .andExpect(jsonPath("$.passwordHash").doesNotExist());
+  75:     }
+  76: 
+  77:     @Test
+  78:     void shouldRejectDuplicateEmail() throws Exception {
+  79:         userRepository.save(new User(
+  80:             "Existing User",
+  81:             "existing_email_user",
+  82:             TEST_EMAIL,
+  83:             "not-a-real-password-hash"
+  84:         ));
+  85: 
+  86:         mockMvc.perform(post("/api/auth/register")
+  87:                 .contentType(MediaType.APPLICATION_JSON)
+  88:                 .content(validRequest()))
+  89:             .andExpect(status().isConflict())
+  90:             .andExpect(jsonPath("$.message").value(
+  91:                 "Email is already registered"
+  92:             ));
+  93:     }
+  94: 
+  95:     @Test
+  96:     void shouldRejectDuplicateUsername() throws Exception {
+  97:         userRepository.save(new User(
+  98:             "Existing User",
+  99:             TEST_USERNAME,
+ 100:             "existing-user@example.com",
+ 101:             "not-a-real-password-hash"
+ 102:         ));
+ 103: 
+ 104:         mockMvc.perform(post("/api/auth/register")
+ 105:                 .contentType(MediaType.APPLICATION_JSON)
+ 106:                 .content(validRequest()))
+ 107:             .andExpect(status().isConflict())
+ 108:             .andExpect(jsonPath("$.message").value(
+ 109:                 "Username is already registered"
+ 110:             ));
+ 111:     }
+ 112: 
+ 113:     @Test
+ 114:     void shouldRejectInvalidRegistrationData() throws Exception {
+ 115:         mockMvc.perform(post("/api/auth/register")
+ 116:                 .contentType(MediaType.APPLICATION_JSON)
+ 117:                 .content("""
+ 118:                     {
+ 119:                       "fullName": "",
+ 120:                       "username": "ab",
+ 121:                       "email": "invalid-email",
+ 122:                       "password": "123"
+ 123:                     }
+ 124:                     """))
+ 125:             .andExpect(status().isBadRequest());
+ 126:     }
+ 127: 
+ 128:     @Test
+ 129:     void shouldAllowNewUserToLoginAfterRegistration() throws Exception {
+ 130:         mockMvc.perform(post("/api/auth/register")
+ 131:                 .contentType(MediaType.APPLICATION_JSON)
+ 132:                 .content(validRequest()))
+ 133:             .andExpect(status().isCreated());
+ 134: 
+ 135:         mockMvc.perform(post("/api/auth/login")
+ 136:                 .contentType(MediaType.APPLICATION_JSON)
+ 137:                 .content("""
+ 138:                     {
+ 139:                       "username": "register_test_user",
+ 140:                       "password": "RegisterPass123!"
+ 141:                     }
+ 142:                     """))
+ 143:             .andExpect(status().isOk())
+ 144:             .andExpect(jsonPath("$.username").value(TEST_USERNAME))
+ 145:             .andExpect(jsonPath("$.accessToken").isNotEmpty());
+ 146:     }
+ 147: }
+
+===== AUTHORIZATION TEST ASSERTION SEARCH =====
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:139: .andExpect(status().isUnauthorized())
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:156: .andExpect(status().isUnauthorized());
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:173: .andExpect(status().isUnauthorized());
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:205: .andExpect(status().isUnauthorized());
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:213: .andExpect(status().isUnauthorized());
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:234: .andExpect(status().isUnauthorized());
+C:\Users\gowry\Desktop\PowerAI\backend\src\test\java\PowerVisionAI\backend\AuthControllerIntegrationTests.java:247: .andExpect(status().isUnauthorized());
+
+===== APPLICATION CONFIGURATION =====
+
+CONFIG: C:\Users\gowry\Desktop\PowerAI\backend\src\main\resources\application.properties
+   1: spring.application.name=powervision-ai
+   3: spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+   4: spring.datasource.username=${DB_USERNAME:postgres}
+   5: spring.datasource.password= [REDACTED]
+   6: spring.datasource.driver-class-name=org.postgresql.Driver
+   8: spring.jpa.hibernate.ddl-auto=update
+   9: spring.jpa.show-sql=true
+  10: spring.jpa.properties.hibernate.format_sql=true
+  12: # JWT configuration
+  13: app.jwt.secret= [REDACTED]
+  14: app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+===== TEST CLASS INVENTORY =====
+AuthControllerIntegrationTests.java:40: class AuthControllerIntegrationTests {
+AuthControllerIntegrationTests.java:91: @Test
+AuthControllerIntegrationTests.java:112: @Test
+AuthControllerIntegrationTests.java:128: @Test
+AuthControllerIntegrationTests.java:145: @Test
+AuthControllerIntegrationTests.java:159: @Test
+AuthControllerIntegrationTests.java:176: @Test
+AuthControllerIntegrationTests.java:190: @Test
+AuthControllerIntegrationTests.java:201: @Test
+AuthControllerIntegrationTests.java:208: @Test
+AuthControllerIntegrationTests.java:216: @Test
+AuthControllerIntegrationTests.java:237: @Test
+BackendApplicationTests.java:9: class BackendApplicationTests {
+BackendApplicationTests.java:11: @Test
+RegistrationControllerIntegrationTests.java:23: class RegistrationControllerIntegrationTests {
+RegistrationControllerIntegrationTests.java:62: @Test
+RegistrationControllerIntegrationTests.java:77: @Test
+RegistrationControllerIntegrationTests.java:95: @Test
+RegistrationControllerIntegrationTests.java:113: @Test
+RegistrationControllerIntegrationTests.java:128: @Test
+
+===== FINAL GIT STATUS =====
+## develop...origin/develop
+ M frontend/src/app/app.spec.ts
+?? application-startup-report.txt
+?? frontend/src/app/app.spec.ts.backup-20261205-214152
+?? frontend/src/app/app.spec.ts.backup-final-20261205-214720
+?? qa-reports/
+?? remaining-setup-report.txt
+?? setup-verification-report.txt

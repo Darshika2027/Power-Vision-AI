@@ -1,0 +1,24 @@
+﻿POWER VISION AI - T-06 QA REPORT
+Date: 2026-12-05 21:31:22
+Branch: develop
+
+PASSED: 8
+FAILED: 1
+WARNINGS: 2
+
+DETAILED RESULTS
+Project structure : PASSED : Frontend and backend folders found
+PostgreSQL TCP 5432 : PASSED : Connection reachable
+Service postgresql-x64-15 : PASSED : Running
+Service postgresql-x64-18 : PASSED : Running
+Backend Maven tests : PASSED : Maven test command successful
+Angular tests : FAILED : Exit code 1
+Angular production build : PASSED : Build successful
+Port 4200 : PASSED : Listening
+Port 8080 : WARNING : No application listening
+Angular login page : PASSED : HTTP 200
+Backend HTTP : WARNING : Backend is not running
+
+NOTE: Product and Supplier API tests are pending teammate implementation.
+NOTE: No source files intentionally modified.
+NOTE: No Git commit or push performed.

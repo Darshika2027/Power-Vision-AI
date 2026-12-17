@@ -1,0 +1,272 @@
+<div class="login-page">
+
+  <section class="hero-section">
+
+    <div class="industrial-art" aria-hidden="true">
+      <app-tool-scene></app-tool-scene>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">
+        INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
+      </span>
+
+      <h1 class="hero-title">
+        One platform.<br />
+        <span class="gradient-text">Infinite clarity.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Smarter sales, inventory visibility, predictive insights and an AI assistant
+        built for Power Vision Engineering.
+      </p>
+
+      <div class="badge-row">
+        <span class="pill-badge badge-purple">Secure Staff Access</span>
+        <span class="pill-badge badge-blue">Local Shop Network</span>
+        <span class="pill-badge badge-green">AI-assisted Operations</span>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="form-section">
+
+    <div class="login-card">
+  <svg class="login-electric-border"
+     viewBox="0 0 100 100"
+     preserveAspectRatio="none"
+     aria-hidden="true">
+
+  <defs>
+    <filter id="electric-glow"
+            x="-50%" y="-50%"
+            width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="electric-crackle"
+            x="-30%" y="-30%"
+            width="160%" height="160%">
+
+      <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.07"
+          numOctaves="2"
+          seed="8"
+          result="noise">
+        <animate
+            attributeName="baseFrequency"
+            values="0.06;0.10;0.06"
+            dur="2s"
+            repeatCount="indefinite"/>
+      </feTurbulence>
+
+      <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="3"
+          xChannelSelector="R"
+          yChannelSelector="G"/>
+    </filter>
+
+    <path id="electric-spark-path"
+          d="M 5,1 H 95 A 4,4 0 0 1 99,5
+             V 95 A 4,4 0 0 1 95,99
+             H 5 A 4,4 0 0 1 1,95
+             V 5 A 4,4 0 0 1 5,1 Z"/>
+  </defs>
+
+  <!-- Permanent faint border track -->
+  <rect class="electric-track"
+        x="1" y="1"
+        width="98" height="98"
+        rx="3.7" ry="3.7"
+        pathLength="100"/>
+
+  <!-- Single travelling electric pulse -->
+  <g class="electric-pulse-group">
+
+    <rect class="electric-pulse electric-pulse-glow"
+          x="1" y="1"
+          width="98" height="98"
+          rx="3.7" ry="3.7"
+          pathLength="100"/>
+
+    <rect class="electric-pulse electric-pulse-tail"
+          x="1" y="1"
+          width="98" height="98"
+          rx="3.7" ry="3.7"
+          pathLength="100"/>
+
+    <rect class="electric-pulse electric-pulse-body"
+          x="1" y="1"
+          width="98" height="98"
+          rx="3.7" ry="3.7"
+          pathLength="100"/>
+
+    <rect class="electric-pulse electric-pulse-head"
+          x="1" y="1"
+          width="98" height="98"
+          rx="3.7" ry="3.7"
+          pathLength="100"/>
+
+  </g>
+
+  <!-- Small travelling sparks -->
+  <g class="electric-sparks">
+
+    <circle r="0.65" fill="#ffffff">
+      <animateMotion
+          dur="3.5s"
+          begin="-0.35s"
+          repeatCount="indefinite">
+        <mpath href="#electric-spark-path"/>
+      </animateMotion>
+    </circle>
+
+    <circle r="0.55" fill="#38bdf8">
+      <animateMotion
+          dur="3.5s"
+          begin="-0.65s"
+          repeatCount="indefinite">
+        <mpath href="#electric-spark-path"/>
+      </animateMotion>
+    </circle>
+
+    <circle r="0.7" fill="#ffffff">
+      <animateMotion
+          dur="3.5s"
+          begin="-0.9s"
+          repeatCount="indefinite">
+        <mpath href="#electric-spark-path"/>
+      </animateMotion>
+    </circle>
+
+    <circle r="0.6" fill="#7c5cff">
+      <animateMotion
+          dur="3.5s"
+          begin="-1.2s"
+          repeatCount="indefinite">
+        <mpath href="#electric-spark-path"/>
+      </animateMotion>
+    </circle>
+
+  </g>
+
+</svg>
+
+      <!-- Animated signal effect on the right side -->
+<div class="card-badge">
+        <span class="lock-icon">Ã°Å¸â€â€™</span>
+        STAFF SIGN IN
+      </div>
+
+      <h2 class="card-title">Welcome back</h2>
+
+      <p class="card-subtitle">
+        Access your shop's intelligent command centre.
+      </p>
+
+      <div
+        *ngIf="statusMessage"
+        class="auth-banner"
+        [class.success]="statusType === 'success'"
+        [class.error]="statusType === 'error'"
+        role="status"
+        aria-live="polite">
+        {{ statusMessage }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-group">
+          <label for="username">Work Email / Username</label>
+
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="name@company.com"
+            autocomplete="username"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="usernameControl.touched && usernameControl.invalid">
+            Enter a valid email address or username.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="password-wrapper">
+
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢"
+              autocomplete="current-password"
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+          <small
+            class="field-error"
+            *ngIf="passwordControl.touched && passwordControl.invalid">
+            Password is required.
+          </small>
+        </div>
+
+        <div class="form-options">
+
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember device</span>
+          </label>
+
+          <a
+            href="#"
+            class="forgot-link"
+            (click)="onForgotPassword($event)">
+            Forgot password?
+          </a>
+
+        </div>
+
+        <button
+  type="submit"
+  class="submit-btn"
+  [disabled]="isLoading">
+
+  <span class="submit-btn-text">
+    {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace' }}
+  </span>
+
+  <span class="demo-arrow" aria-hidden="true">→</span>
+</button>
+
+      </form>
+
+      <div class="card-footer">
+        Your connection is protected by secure server-side authentication.
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

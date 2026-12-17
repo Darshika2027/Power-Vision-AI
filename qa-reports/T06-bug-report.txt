@@ -1,0 +1,7 @@
+﻿BUG: Angular unit test suite failed. See angular-test-output.txt.
+
+OPEN QA LIMITATIONS:
+- PostgreSQL TCP reachability does not prove application database authentication.
+- Backend runtime API checks require the application to be running.
+- Authorization behavior requires explicit role-based API tests.
+- Product and Supplier API testing is deferred until teammate implementation.

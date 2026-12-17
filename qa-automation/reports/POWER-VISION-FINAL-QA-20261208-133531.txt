@@ -1,0 +1,224 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208133531
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 10596
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POWER-VISION-FINAL-QA-20261208-133531.txt
+
+==================================================
+ POWER VISION AI - FINAL QA EXECUTION
+==================================================
+
+[1/11] ENVIRONMENT
+java : java version "25.0.1" 2025-10-21 LTS
+At line:42 char:1
++ java -version 2>&1
++ ~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (java version "25.0.1" 2025-10-21 LTS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+Java(TM) SE Runtime Environment (build 25.0.1+8-LTS-27)
+Java HotSpot(TM) 64-Bit Server VM (build 25.0.1+8-LTS-27, mixed mode, sharing)
+
+
+
+
+
+[2/11] MAVEN BACKEND TESTS
+
+[PASS] Maven clean test - Exit code 0
+
+[3/11] JACOCO COVERAGE
+
+[PASS] JaCoCo report - C:\Users\gowry\Desktop\PowerAI\backend\target\site\jacoco\index.html
+
+[4/11] FRONTEND SERVER
+Starting Angular frontend...
+[PASS] Frontend server - Port 4200 reachable
+
+[5/11] ANGULAR BUILD
+
+[PASS] Angular production build - Build successful
+
+[6/11] API SECURITY TESTS
+[PASS] Backend availability - Port 8080 reachable
+[FAIL] API: Empty login - HTTP 401; expected 400
+[PASS] API: Invalid login - HTTP 401
+[PASS] API: Unauthenticated /me - HTTP 401
+[FAIL] API: Empty registration - HTTP 401; expected 400
+
+[7/11] POSTMAN / NEWMAN
+newman
+
+Power Vision AI - Backend API Tests
+
+ΓåÆ 01 - Register new user
+  POST http://localhost:8080/api/auth/register [201 Created, 558B, 733ms]
+  1Γáä SyntaxError in test-script
+
+ΓåÆ 02 - Login with registered user
+  POST http://localhost:8080/api/auth/login [200 OK, 840B, 619ms]
+  2Γáä SyntaxError in test-script
+
+ΓåÆ 03 - Get current user with JWT
+  GET http://localhost:8080/api/auth/me [401 Unauthorized, 485B, 7ms]
+  3. Current user returns 200 OK
+  4. Username matches registered user
+
+ΓåÆ 04 - Login with incorrect password
+  POST http://localhost:8080/api/auth/login [401 Unauthorized, 482B, 549ms]
+  ΓêÜ  Wrong password returns 401
+
+ΓåÆ 05 - Protected endpoint without JWT
+  GET http://localhost:8080/api/auth/me [401 Unauthorized, 392B, 7ms]
+  ΓêÜ  Missing token returns 401
+
+ΓåÆ 06 - Protected endpoint with invalid JWT
+  GET http://localhost:8080/api/auth/me [401 Unauthorized, 485B, 7ms]
+  ΓêÜ  Invalid JWT returns 401
+
+ΓåÆ 07 - Duplicate registration
+  POST http://localhost:8080/api/auth/register [409 Conflict, 473B, 11ms]
+  ΓêÜ  Duplicate registration returns 409
+
+ΓåÆ 08 - Invalid registration data
+  POST http://localhost:8080/api/auth/register [401 Unauthorized, 392B, 9ms]
+  5. Invalid registration returns 400
+
+ΓöîΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÉ
+Γöé                         Γöé           executed Γöé            failed Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              iterations Γöé                  1 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé                requests Γöé                  8 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé            test-scripts Γöé                  8 Γöé                 2 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé      prerequest-scripts Γöé                  8 Γöé                 0 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö╝ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé              assertions Γöé                  7 Γöé                 3 Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total run duration: 2.6s                                         Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé total data received: 732B (approx)                               Γöé
+Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+Γöé average response time: 242ms [min: 7ms, max: 733ms, s.d.: 306ms] Γöé
+ΓööΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÿ
+
+[31m  # [39m[31m failure        [39m[31m detail                                                     [39m
+[90m    [39m[90m                [39m[90m                                                            [39m
+ 1.  SyntaxError
+                     Identifier 'data' has already been declared
+                     at test-script
+                     inside "01 - Register new user"
+[90m    [39m[90m                [39m[90m                                                            [39m
+ 2.  SyntaxError
+                     Identifier 'data' has already been declared
+                     at test-script
+                     inside "02 - Login with registered user"
+[90m    [39m[90m                [39m[90m                                                            [39m
+ 3.  AssertionError  Current user returns 200 OK
+                     expected response to have status code 200 but got 401
+                     at assertion:0 in test-script
+                     inside "03 - Get current user with JWT"
+[90m    [39m[90m                [39m[90m                                                            [39m
+ 4.  AssertionError  Username matches registered user
+                     expected undefined to deeply equal 'qa_user_1796717231090'
+                     at assertion:1 in test-script
+                     inside "03 - Get current user with JWT"
+[90m    [39m[90m                [39m[90m                                                            [39m
+ 5.  AssertionError  Invalid registration returns 400
+                     expected response to have status code 400 but got 401
+                     at assertion:0 in test-script
+                     inside "08 - Invalid registration data"
+[FAIL] Newman collection - Exit code 1; see C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\NEWMAN-FINAL-20261208-133531.txt
+
+[8/11] PLAYWRIGHT INSTALLATION
+
+
+
+[PASS] Playwright installation - Playwright and Chromium installed
+
+[9/11] PLAYWRIGHT UI TEST
+PAGE_STATUS=200
+PAGE_TITLE=Frontend
+INPUT_COUNT=3
+RESPONSIVE_320=PASS
+RESPONSIVE_390=PASS
+RESPONSIVE_768=PASS
+RESPONSIVE_1365=PASS
+BROWSER_ERRORS=[]
+FAILED_SERVER_RESPONSES=[]
+PLAYWRIGHT_RESULT=PASS
+[PASS] Playwright UI tests - See C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PLAYWRIGHT-FINAL-20261208-133531.txt
+
+[10/11] SELENIUM INSTALLATION AND TEST
+
+
+
+PAGE_TITLE=Frontend
+PAGE_URL=http://localhost:4200/login
+INPUT_COUNT=3
+RESPONSIVE_320=PASS
+RESPONSIVE_390=PASS
+RESPONSIVE_768=PASS
+RESPONSIVE_1365=PASS
+SELENIUM_RESULT=PASS
+[PASS] Selenium UI tests - See C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\SELENIUM-FINAL-20261208-133531.txt
+
+[11/11] FINAL QA SUMMARY
+
+Test                     Status Details
+----                     ------ -------
+Maven clean test         PASS   Exit code 0
+JaCoCo report            PASS   C:\Users\gowry\Desktop\PowerAI\backend\target\site\jacoco\index.html
+Frontend server          PASS   Port 4200 reachable
+Angular production build PASS   Build successful
+Backend availability     PASS   Port 8080 reachable
+API: Empty login         FAIL   HTTP 401; expected 400
+API: Invalid login       PASS   HTTP 401
+API: Unauthenticated /me PASS   HTTP 401
+API: Empty registration  FAIL   HTTP 401; expected 400
+Newman collection        FAIL   Exit code 1; see C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\NEWMAN-FINAL-20261208-133531.txt
+Playwright installation  PASS   Playwright and Chromium installed
+Playwright UI tests      PASS   See C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PLAYWRIGHT-FINAL-20261208-133531.txt
+Selenium UI tests        PASS   See C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\SELENIUM-FINAL-20261208-133531.txt
+
+
+PS>TerminatingError(Out-File): "The process cannot access the file 'C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POWER-VISION-FINAL-QA-20261208-133531.txt' because it is being used by another process."
+Out-File : The process cannot access the file 
+'C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POWER-VISION-FINAL-QA-20261208-133531.txt' because it is being 
+used by another process.
+At line:399 char:6
++ "@ | Out-File -FilePath $Report -Append -Encoding UTF8
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Out-File], IOException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.OutFileCommand
+Out-File : The process cannot access the file
+'C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POWER-VISION-FINAL-QA-20261208-133531.txt' because it is being used by another process.
+At line:399 char:6
++ "@ | Out-File -FilePath $Report -Append -Encoding UTF8
++      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OpenError: (:) [Out-File], IOException
+    + FullyQualifiedErrorId : FileOpenFailure,Microsoft.PowerShell.Commands.OutFileCommand
+
+
+===== GIT STATUS - READ ONLY =====
+
+**********************
+Windows PowerShell transcript end
+End time: 20261208133911
+**********************

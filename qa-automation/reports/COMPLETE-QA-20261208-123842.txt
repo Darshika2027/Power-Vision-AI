@@ -1,0 +1,32 @@
+﻿POWER VISION AI - COMPLETE QA REPORT
+Generated: 12/08/2026 12:43:23
+Project: C:\Users\gowry\Desktop\PowerAI
+Branch: develop
+
+SUMMARY
+Passed: 7
+Failed: 1
+Skipped: 0
+
+DETAILED RESULTS
+[PASSED] Maven clean test - Maven Wrapper exit code 0
+[PASSED] Surefire unit/integration tests - 28/28 passed; 0 skipped
+[PASSED] JaCoCo coverage report - C:\Users\gowry\Desktop\PowerAI\backend\target\site\jacoco\index.html
+[PASSED] Backend availability - Port 8080 is open
+[PASSED] Frontend availability - Port 4200 is open
+[FAILED] Newman API collection - Newman exit code 1
+[PASSED] Playwright UI test - Login page smoke test passed
+[PASSED] Selenium UI test - Chrome login page smoke test passed
+
+MAVEN TEST COUNTS
+Total: 28
+Passed: 28
+Failures: 0
+Errors: 0
+Skipped: 0
+
+MAVEN LOG: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\MAVEN-20261208-123842.log
+JACOCO REPORT: C:\Users\gowry\Desktop\PowerAI\backend\target\site\jacoco\index.html
+NEWMAN JSON: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\NEWMAN-20261208-123842.json
+PLAYWRIGHT LOG: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PLAYWRIGHT-20261208-123842.log
+SELENIUM LOG: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\SELENIUM-20261208-123842.log

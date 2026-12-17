@@ -1,0 +1,241 @@
+
+> frontend@0.0.0 start
+> ng serve --host 127.0.0.1 --port 4200
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names           |  Raw size
+main.js             | main            |  53.09 kB | 
+styles.css          | styles          | 243 bytes | 
+
+                    | Initial total   |  53.34 kB
+
+Lazy chunk files    | Names           |  Raw size
+chunk-5UYEND2C.js   | login-component |  41.35 kB | 
+
+Application bundle generation complete. [3.340 seconds] - 2026-12-11T14:13:00.864Z
+
+Watch mode enabled. Watching for file changes...
+NOTE: Raw file sizes do not reflect development server per-request transformations.
+  [32m➜[39m  [1mLocal[22m:   [36mhttp://127.0.0.1:[1m4200[22m/[39m
+[2m[32m  ➜[39m[22m[2m  press [22m[1mh + enter[22m[2m to show help[22m
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names | Raw size
+main.js             | main  | 59.86 kB | 
+
+Application bundle generation complete. [3.391 seconds] - 2026-12-11T14:38:27.654Z
+
+Page reload sent to client(s).
+[2m8:08:29 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [optimizer] bundling dependencies...
+[2m8:08:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32mdependency optimized: [33mrxjs[32m[39m
+[2m8:08:34 PM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32moptimized dependencies changed. reloading[39m
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [4.150 seconds] - 2026-12-11T17:38:22.904Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mCould not resolve "./login/login.component"[0m
+
+    src/app/app.routes.ts:13:13:
+[37m      13 │       import([32m'./login/login.component'[37m)
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2307: Cannot find module './login/login.component' or its corresponding type declarations.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/app.routes.ts:13:13:
+[37m      13 │       import([32m'./login/login.component'[37m)
+         ╵              [32m~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2307: Cannot find module './tool-scene/tool-scene.component' or its corresponding type declarations.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/features/auth/login/login.component.ts:15:35:
+[37m      15 │ ...t { ToolSceneComponent } from [32m'./tool-scene/tool-scene.component'[37m;
+         ╵                                  [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG1010: 'imports' must be an array of components, directives, pipes, or NgModules.
+  Value could not be determined statically.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/features/auth/login/login.component.ts:40:4:
+[37m      40 │     [32mToolSceneComponent[37m
+         ╵     [32m~~~~~~~~~~~~~~~~~~[0m
+
+  Unknown reference.
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/features/auth/login/login.component.ts:40:4:
+[37m      40 │     [32mToolSceneComponent[37m
+         ╵     [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names           |  Raw size
+main.js             | main            |  58.52 kB | 
+chunk-Y72OWFBT.js   | -               |   1.85 kB | 
+styles.css          | styles          | 243 bytes | 
+
+                    | Initial total   |  60.61 kB
+
+Lazy chunk files    | Names           |  Raw size
+chunk-TJ2BQHIS.js   | login-component |  34.92 kB | 
+
+Application bundle generation complete. [1.176 seconds] - 2026-12-11T17:38:24.131Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names           | Raw size
+main.js             | main            |  2.83 kB | 
+
+Lazy chunk files    | Names           | Raw size
+chunk-GTHAU5E3.js   | login-component | 36.79 kB | 
+
+Application bundle generation complete. [1.002 seconds] - 2026-12-11T17:50:01.573Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names           | Raw size
+main.js             | main            | 58.52 kB | 
+chunk-Y72OWFBT.js   | -               |  1.85 kB | 
+
+Lazy chunk files    | Names           | Raw size
+chunk-TJ2BQHIS.js   | login-component | 34.92 kB | 
+
+Application bundle generation complete. [2.500 seconds] - 2026-12-11T17:50:58.719Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [3.258 seconds] - 2026-12-12T02:55:55.528Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2300: Duplicate identifier 'SuppliersComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/app.routes.ts:1:9:
+[37m      1 │ import { [32mSuppliersComponent[37m } from './suppliers/suppliers.component';
+        ╵          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mTS2300: Duplicate identifier 'SuppliersComponent'.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/app.routes.ts:3:9:
+[37m      3 │ import { [32mSuppliersComponent[37m } from './suppliers/suppliers.component';
+        ╵          [32m~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names           |  Raw size
+main.js             | main            | 112.45 kB | 
+chunk-Y72OWFBT.js   | -               |   1.85 kB | 
+styles.css          | styles          | 243 bytes | 
+
+                    | Initial total   | 114.54 kB
+
+Lazy chunk files    | Names           |  Raw size
+chunk-TJ2BQHIS.js   | login-component |  34.92 kB | 
+
+Application bundle generation complete. [0.493 seconds] - 2026-12-12T02:57:07.170Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Application bundle generation failed. [3.517 seconds] - 2026-12-12T03:10:19.522Z
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG3004: Unable to import directive NgClass.
+  The module '@angular/common' could not be found.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/suppliers/suppliers.component.ts:23:13:
+[37m      23 │ export class [32mSuppliersComponent[37m {
+         ╵              [32m~~~~~~~~~~~~~~~~~~[0m
+
+  The directive is declared here.
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/node_modules/@angular/common/types/_common_module-chunk.d.ts:381:0:
+[37m      381 │ [32mdeclare class NgClass implements DoCheck {[37m
+          ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG3004: Unable to import directive NgClass.
+  The module '@angular/common' could not be found.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/products/products.component.ts:15:13:
+[37m      15 │ export class [32mProductsComponent[37m implements OnInit {
+         ╵              [32m~~~~~~~~~~~~~~~~~[0m
+
+  The directive is declared here.
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/node_modules/@angular/common/types/_common_module-chunk.d.ts:381:0:
+[37m      381 │ [32mdeclare class NgClass implements DoCheck {[37m
+          ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+[31mX [41;31m[[41;97mERROR[41;31m][0m [1mNG3004: Unable to import directive NgClass.
+  The module '@angular/common' could not be found.[0m [1m[35m[plugin angular-compiler][0m
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/src/app/features/auth/login/login.component.ts:25:13:
+[37m      25 │ export class [32mLoginComponent[37m {
+         ╵              [32m~~~~~~~~~~~~~~[0m
+
+  The directive is declared here.
+
+    C:/Users/gowry/Desktop/PowerAI/frontend/node_modules/@angular/common/types/_common_module-chunk.d.ts:381:0:
+[37m      381 │ [32mdeclare class NgClass implements DoCheck {[37m
+          ╵ [32m~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~[0m
+
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names           |  Raw size
+main.js             | main            | 112.45 kB | 
+chunk-Y72OWFBT.js   | -               |   1.85 kB | 
+styles.css          | styles          | 243 bytes | 
+
+                    | Initial total   | 114.54 kB
+
+Lazy chunk files    | Names           |  Raw size
+chunk-TJ2BQHIS.js   | login-component |  34.92 kB | 
+
+Application bundle generation complete. [4.240 seconds] - 2026-12-12T03:10:23.821Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names           |  Raw size
+main.js             | main            | 112.45 kB | 
+chunk-Y72OWFBT.js   | -               |   1.85 kB | 
+styles.css          | styles          | 243 bytes | 
+
+                    | Initial total   | 114.54 kB
+
+Lazy chunk files    | Names           |  Raw size
+chunk-TJ2BQHIS.js   | login-component |  34.92 kB | 
+
+Application bundle generation complete. [1.749 seconds] - 2026-12-12T03:10:29.701Z
+
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 135.47 kB | 
+
+Application bundle generation complete. [9.514 seconds] - 2026-12-12T04:21:11.150Z
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 135.63 kB | 
+
+Application bundle generation complete. [6.863 seconds] - 2026-12-12T05:01:29.442Z
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 135.77 kB | 
+
+Application bundle generation complete. [9.401 seconds] - 2026-12-12T05:29:03.051Z
+
+Page reload sent to client(s).

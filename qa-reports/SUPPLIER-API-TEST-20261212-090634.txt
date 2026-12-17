@@ -1,0 +1,16 @@
+========================================
+ POWER VISION AI - SUPPLIER API TEST
+========================================
+[PASS] Login successful
+[PASS] JWT token received
+Username: Darshika Rathnadivakara
+Token type: Bearer
+Expires in: 900 seconds
+[PASS] JWT authentication verified
+Authenticated user: Darshika Rathnadivakara
+[PASS] Supplier GET API successful
+Supplier count: 0
+
+========================================
+ API TEST COMPLETED
+========================================

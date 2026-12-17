@@ -1,0 +1,699 @@
+﻿POWER VISION AI - LOGIN SOURCE REPORT
+Generated: 12/05/2026 23:29:05
+
+===== LOGIN HTML =====
+
+<div class="login-page">
+
+  <section class="hero-section">
+
+    <div class="industrial-art" aria-hidden="true">
+      <app-tool-scene></app-tool-scene>
+    </div>
+
+    <div class="hero-content">
+      <span class="eyebrow">
+        INTRODUCING THE NEW BUSINESS OPERATING SYSTEM
+      </span>
+
+      <h1 class="hero-title">
+        One platform.<br />
+        <span class="gradient-text">Infinite clarity.</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Smarter sales, inventory visibility, predictive insights and an AI assistant
+        built for Power Vision Engineering.
+      </p>
+
+      <div class="badge-row">
+        <span class="pill-badge badge-purple">Secure Staff Access</span>
+        <span class="pill-badge badge-blue">Local Shop Network</span>
+        <span class="pill-badge badge-green">AI-assisted Operations</span>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="form-section">
+
+    <div class="login-card">
+  <svg class="login-electric-border"
+       viewBox="0 0 100 100"
+       preserveAspectRatio="none"
+       aria-hidden="true">
+    <rect class="electric-track"
+          x="1" y="1" width="98" height="98"
+          rx="4" ry="4"
+          pathLength="400" />
+    <rect class="electric-streak"
+          x="1" y="1" width="98" height="98"
+          rx="4" ry="4"
+          pathLength="400" />
+  </svg>
+
+      <!-- Animated signal effect on the right side -->
+<div class="card-badge">
+        <span class="lock-icon">Ã°Å¸â€â€™</span>
+        STAFF SIGN IN
+      </div>
+
+      <h2 class="card-title">Welcome back</h2>
+
+      <p class="card-subtitle">
+        Access your shop's intelligent command centre.
+      </p>
+
+      <div
+        *ngIf="statusMessage"
+        class="auth-banner"
+        [class.success]="statusType === 'success'"
+        [class.error]="statusType === 'error'"
+        role="status"
+        aria-live="polite">
+        {{ statusMessage }}
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <div class="form-group">
+          <label for="username">Work Email / Username</label>
+
+          <input
+            id="username"
+            type="text"
+            formControlName="username"
+            placeholder="name@company.com"
+            autocomplete="username"
+          />
+
+          <small
+            class="field-error"
+            *ngIf="usernameControl.touched && usernameControl.invalid">
+            Enter a valid email address or username.
+          </small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+
+          <div class="password-wrapper">
+
+            <input
+              id="password"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢"
+              autocomplete="current-password"
+            />
+
+            <button
+              type="button"
+              class="toggle-password"
+              (click)="togglePassword()">
+              {{ showPassword ? 'Hide' : 'Show' }}
+            </button>
+
+          </div>
+
+          <small
+            class="field-error"
+            *ngIf="passwordControl.touched && passwordControl.invalid">
+            Password is required.
+          </small>
+        </div>
+
+        <div class="form-options">
+
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe" />
+            <span>Remember device</span>
+          </label>
+
+          <a
+            href="#"
+            class="forgot-link"
+            (click)="onForgotPassword($event)">
+            Forgot password?
+          </a>
+
+        </div>
+
+        <button
+          type="submit"
+          class="submit-btn"
+          [disabled]="isLoading">
+
+          {{ isLoading ? 'Authenticating...' : 'Enter Demo Workspace Ã¢â€ â€™' }}
+
+        </button>
+
+      </form>
+
+      <div class="card-footer">
+        Your connection is protected by secure server-side authentication.
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
+
+
+===== LOGIN SCSS =====
+
+:host {
+  display: block;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 35%, #13112b 0%, #070812 65%, #05060d 100%);
+  color: #ffffff;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.login-page {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  min-height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Left Hero Section */
+.hero-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 4.5rem;
+  overflow: hidden;
+}
+
+/* Centered 3D Power Tool Composition */
+.industrial-art {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(560px, 85%);
+  height: min(560px, 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    circle at center,
+    rgba(99, 77, 224, 0.22) 0%,
+    rgba(56, 130, 246, 0.08) 45%,
+    transparent 72%
+  );
+
+  app-tool-scene {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 580px;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #7c6df2;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 4.2vw, 3.85rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 1.25rem;
+  color: #f8fafc;
+
+  .gradient-text {
+    background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 48%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: #94a3b8;
+  max-width: 470px;
+  margin: 0 0 2rem;
+}
+
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.pill-badge {
+  padding: 0.52rem 1rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  backdrop-filter: blur(6px);
+
+  &.badge-purple {
+    background: rgba(30, 27, 75, 0.7);
+    border-color: rgba(129, 140, 248, 0.25);
+    color: #e2e8f0;
+  }
+
+  &.badge-blue {
+    background: rgba(15, 36, 68, 0.7);
+    border-color: rgba(56, 189, 248, 0.25);
+    color: #93c5fd;
+  }
+
+  &.badge-green {
+    background: rgba(11, 46, 40, 0.7);
+    border-color: rgba(52, 211, 153, 0.25);
+    color: #6ee7b7;
+  }
+}
+
+/* Right Form Section */
+.form-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem;
+  z-index: 2;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 540px;
+  min-height: 620px;
+  background: #0e132b;
+  border: 1px solid rgba(99, 102, 241, 0.18);
+  border-radius: 20px;
+  padding: 3rem 2.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.card-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 8px;
+  background: rgba(30, 39, 82, 0.75);
+  border: 1px solid rgba(129, 140, 248, 0.25);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #cbd5e1;
+  margin-bottom: 1.5rem;
+}
+
+.card-title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+  color: #ffffff;
+}
+
+.card-subtitle {
+  font-size: 0.9rem;
+  color: #94a3b8;
+  margin: 0 0 1.5rem;
+}
+
+.auth-banner {
+  background: rgba(45, 38, 32, 0.75);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  color: #fde68a;
+  font-size: 0.8rem;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  margin-bottom: 1.25rem;
+
+  &.success {
+    background: rgba(11, 46, 40, 0.75);
+    border-color: rgba(52, 211, 153, 0.3);
+    color: #6ee7b7;
+  }
+
+  &.error {
+    background: rgba(69, 24, 37, 0.75);
+    border-color: rgba(248, 113, 113, 0.3);
+    color: #fca5a5;
+  }
+}
+
+.form-group {
+  margin-bottom: 1.2rem;
+
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.5rem;
+  }
+
+  input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 1rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: #eef2ff;
+    color: #0f172a;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    &:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+    }
+  }
+
+  .field-error {
+    display: block;
+    margin-top: 7px;
+    color: #fca5a5;
+    font-size: 0.75rem;
+  }
+}
+
+.password-wrapper {
+  position: relative;
+
+  input {
+    background: #090d20;
+    color: #f8fafc;
+    padding-right: 4rem;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
+}
+
+.form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 1rem 0 1.5rem;
+  font-size: 0.8rem;
+
+  .checkbox-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+
+    input[type='checkbox'] {
+      accent-color: #7c5dfa;
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  .forgot-link {
+    color: #818cf8;
+    text-decoration: none;
+    font-weight: 500;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #7c5dfa 0%, #5b7cfa 100%);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.35);
+  transition: transform 0.15s ease, opacity 0.2s ease;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+}
+
+.card-footer {
+  margin-top: 1.5rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  text-align: center;
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+/* Tablet & Mobile Responsive */
+@media (max-width: 1024px) {
+  .login-page {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-section {
+    padding: 3.5rem 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-inline: auto;
+  }
+
+  .badge-row {
+    justify-content: center;
+  }
+
+  .industrial-art {
+    width: min(440px, 90%);
+    height: min(440px, 90%);
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-section {
+    padding: 2.5rem 1.25rem 1rem;
+  }
+
+  .form-section {
+    padding: 1.25rem;
+  }
+
+  .login-card {
+    min-height: auto;
+    padding: 2rem 1.5rem;
+  }
+
+  .form-options {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+/* Desktop login form horizontal positioning */
+@media (min-width: 1025px) {
+  .login-card {
+    transform: translateX(-1.5in);
+  }
+}
+/* ==========================================
+
+/* /* T06-LOGIN-SIGNAL-ANIMATION */
+/* One single electric light travels around the complete card border */
+
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* One moving light segment */
+.login-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: 10;
+  padding: 2px;
+  border-radius: inherit;
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 330deg,
+    rgba(0, 140, 255, 0.25) 337deg,
+    #00aaff 343deg,
+    #ffffff 347deg,
+    #00d9ff 351deg,
+    transparent 358deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  filter:
+    drop-shadow(0 0 3px #00bfff)
+    drop-shadow(0 0 7px rgba(0, 170, 255, 0.8));
+
+  animation: single-electric-line 3s linear infinite;
+}
+
+/* Remove extra signal effects */
+.login-card::after {
+  content: none;
+}
+
+.login-card .signal-emitter {
+  display: none;
+}
+
+@keyframes single-electric-line {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card::before {
+    animation: none;
+  }
+}
+
+/* SINGLE ELECTRIC SNAKE-LIKE SIGNAL - FINAL UPDATE */
+
+.login-card {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* Disable previous rotating conic-gradient effects */
+.login-card::before,
+.login-card::after {
+  content: none !important;
+  animation: none !important;
+}
+
+/* Transparent track around the login form */
+.login-card > .login-electric-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Permanent subtle transparent track */
+.login-card .electric-track {
+  fill: none;
+  stroke: rgba(0, 174, 255, 0.22);
+  stroke-width: 0.45;
+  vector-effect: non-scaling-stroke;
+}
+
+/* One single moving electric light */
+.login-card .electric-streak {
+  fill: none;
+  stroke: url(#unused-electric-gradient);
+  stroke: #65eaff;
+  stroke-width: 1.35;
+  stroke-linecap: round;
+  stroke-dasharray: 48 352;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+
+  filter:
+    drop-shadow(0 0 2px #ffffff)
+    drop-shadow(0 0 5px #00c8ff)
+    drop-shadow(0 0 9px rgba(0, 145, 255, 0.8));
+
+  animation: electric-snake-travel 3.5s linear infinite;
+}
+
+/* The light travels along the actual rounded rectangle path */
+@keyframes electric-snake-travel {
+  from {
+    stroke-dashoffset: 0;
+  }
+
+  to {
+    stroke-dashoffset: -400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-card .electric-streak {
+    animation: none;
+  }
+}
+
+
+===== GIT STATUS =====
+
+## develop...origin/develop ?? application-startup-report.txt ?? frontend/src/app/app.spec.ts.backup-20261205-214152 ?? frontend/src/app/app.spec.ts.backup-final-20261205-214720 ?? frontend/src/app/features/auth/login/login.component.html.backup-electric-20261205-231439 ?? frontend/src/app/features/auth/login/login.component.html.backup-signal-20261205-225142 ?? frontend/src/app/features/auth/login/login.component.html.backup-whitespace-20261205-231843 ?? frontend/src/app/features/auth/login/login.component.scss.backup-electric-20261205-230036 ?? frontend/src/app/features/auth/login/login.component.scss.backup-electric-20261205-231439 ?? frontend/src/app/features/auth/login/login.component.scss.backup-signal-20261205-225142 ?? frontend/src/app/features/auth/login/login.component.scss.backup-single-line-20261205-230836 ?? frontend/src/app/features/auth/login/login.component.scss.backup-whitespace-20261205-231843 ?? qa-reports/T06-API-SECURITY-INVENTORY.txt ?? qa-reports/T06-BUG-REPORT.md ?? qa-reports/T06-CLEAN-VERIFICATION-REPORT.txt ?? qa-reports/T06-ERROR-ANALYSIS-EVIDENCE.txt ?? qa-reports/T06-FINAL-DELIVERY-20261205-224121/ ?? qa-reports/T06-FINAL-REGRESSION-LOG.txt ?? qa-reports/T06-FINAL-REGRESSION-REPORT.txt ?? qa-reports/T06-FINAL-REPORT.txt ?? qa-reports/T06-REQUIREMENT-TRACEABILITY-MATRIX.md ?? qa-reports/T06-SECURITY-API-EVIDENCE.txt ?? qa-reports/T06-SECURITY-API-FINAL-EVIDENCE.txt ?? qa-reports/T06-TEST-CASES.md ?? qa-reports/T06-TEST-EXECUTION-REPORT.md ?? qa-reports/T06-TEST-PLAN.md ?? qa-reports/T06-backend-final-verification.txt ?? qa-reports/T06-backend-postgresql-final-report.txt ?? qa-reports/T06-backend-startup-diagnostic-report.txt ?? qa-reports/T06-bug-report.txt ?? qa-reports/T06-current-implementation-report.txt ?? qa-reports/T06-final-QA-report.txt ?? qa-reports/T06-final-current-modules-QA-report.txt ?? qa-reports/T06-integration-database-test-report.txt ?? qa-reports/T06-security-RBAC-report.txt ?? qa-reports/T06-security-and-test-source-report.txt ?? qa-reports/angular-build-output.txt ?? qa-reports/angular-test-output.txt ?? qa-reports/backend-runtime-error.txt ?? qa-reports/backend-runtime-output.txt ?? qa-reports/backend-test-output.txt ?? remaining-setup-report.txt ?? setup-verification-report.txt
+
+===== END =====

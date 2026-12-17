@@ -1,0 +1,100 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208134832
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 10596
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POWER-VISION-FINAL-REPAIR-20261208-134832.txt
+
+==================================================
+ POWER VISION AI - FINAL REPAIR AND REGRESSION
+==================================================
+
+[1/8] POSTMAN COLLECTION REPAIR
+PS>TerminatingError(): "Exception setting "auth": "The property 'auth' cannot be found on this object. Verify that the property exists and can be set.""
+[FAIL] Postman collection repair - Exception setting "auth": "The property 'auth' cannot be found on this object. Verify that the property exists and can be set."
+
+[2/8] BACKEND RUNTIME DIAGNOSTICS
+
+Backend listener PID: 2164
+Executable: C:\Program Files\Java\jdk-25\bin\java.exe
+Command: "C:\Program Files\Java\jdk-25\bin\java.exe" -XX:TieredStopAtLevel=1 -cp @C:\Users\gowry\AppData\Local\Temp\spring-boot-13913937124432699224.argfile PowerVisionAI.backend.BackendApplication
+[PASS] Backend port 8080 - Listener found
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+Public login endpoint: HTTP 401
+Response:
+[FAIL] Public login endpoint - Public endpoint unexpectedly returned 401
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+Public registration endpoint: HTTP 401
+Response:
+[FAIL] Public registration endpoint - Public endpoint unexpectedly returned 401
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+Protected current-user endpoint: HTTP 401
+Response:
+[PASS] Protected current-user endpoint - Unauthenticated request rejected
+
+[3/8] MAVEN TESTS AND JACOCO
+
+[PASS] Maven clean test - Exit code 0
+
+[PASS] JaCoCo coverage report - Generated successfully
+
+[4/8] ANGULAR PRODUCTION BUILD
+
+[PASS] Angular production build - Build successful
+
+[5/8] POSTMAN / NEWMAN
+
+[FAIL] Newman API collection - Exit code 1
+
+[6/8] PLAYWRIGHT REGRESSION
+[PASS] Playwright UI regression - Previous recorded smoke test passed
+
+[7/8] SELENIUM REGRESSION
+[PASS] Selenium UI regression - Previous recorded smoke test passed
+
+[8/8] FINAL QA SUMMARY
+
+Test                            Status Details
+----                            ------ -------
+Postman collection repair       FAIL   Exception setting "auth": "The property 'auth' cannot be found on this object. Verify that the prop...
+Backend port 8080               PASS   Listener found
+Public login endpoint           FAIL   Public endpoint unexpectedly returned 401
+Public registration endpoint    FAIL   Public endpoint unexpectedly returned 401
+Protected current-user endpoint PASS   Unauthenticated request rejected
+Maven clean test                PASS   Exit code 0
+JaCoCo coverage report          PASS   Generated successfully
+Angular production build        PASS   Build successful
+Newman API collection           FAIL   Exit code 1
+Playwright UI regression        PASS   Previous recorded smoke test passed
+Selenium UI regression          PASS   Previous recorded smoke test passed
+
+
+
+===== GIT STATUS - READ ONLY =====
+
+
+===== FINAL RESULT =====
+Passed  : 7
+Failed  : 4
+Warnings: 0
+Commit  : NOT PERFORMED
+Push    : NOT PERFORMED
+
+Report: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\POWER-VISION-FINAL-REPAIR-20261208-134832.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261208134935
+**********************

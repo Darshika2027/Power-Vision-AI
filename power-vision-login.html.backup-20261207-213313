@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Vision Engineering | Staff Login</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #050a18;
+    --panel: #101a33;
+    --cyan: #26ebd1;
+    --purple: #9874ff;
+    --text: #f4f7ff;
+    --muted: #929db9;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 15% 45%, rgba(24,90,160,.20), transparent 48%),
+        radial-gradient(ellipse at 85% 50%, rgba(110,65,190,.15), transparent 45%),
+        var(--bg);
+    color: var(--text);
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    max-width: 1500px;
+    margin: auto;
+    padding: 55px 7%;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 55px;
+}
+
+/* ANIMATION SIDE */
+
+.animation-section {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.brand {
+    align-self: flex-start;
+    margin-bottom: 12px;
+}
+
+.brand-label {
+    color: var(--cyan);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .23em;
+    margin-bottom: 12px;
+}
+
+.brand-heading {
+    font-size: clamp(34px, 4vw, 58px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.055em;
+}
+
+.brand-heading span {
+    display: block;
+    background: linear-gradient(100deg, #26ebd1, #6c9dff, #a77bff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.animation-box {
+    position: relative;
+    width: 100%;
+    height: min(540px, 58vh);
+    min-height: 340px;
+    margin-top: 10px;
+    border: 1px solid rgba(110,150,230,.13);
+    border-radius: 25px;
+    background:
+        radial-gradient(ellipse at center, rgba(27,67,120,.16), transparent 68%),
+        rgba(10,19,40,.35);
+    overflow: hidden;
+    box-shadow: inset 0 0 60px rgba(40,90,160,.06);
+}
+
+#animation-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.animation-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 30px;
+    text-align: center;
+    z-index: 2;
+    color: #b9d5f4;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(38,235,209,.4);
+    transition: opacity .5s;
+}
+
+.animation-footer {
+    align-self: flex-start;
+    margin-top: 18px;
+    color: #7585a7;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+/* LOGIN SIDE */
+
+.login-card {
+    width: 100%;
+    max-width: 470px;
+    justify-self: center;
+    padding: 42px 38px;
+    border-radius: 23px;
+    border: 1px solid rgba(105,145,255,.23);
+    background: linear-gradient(
+        145deg,
+        rgba(27,44,86,.88),
+        rgba(12,19,43,.96)
+    );
+    box-shadow:
+        0 30px 100px rgba(0,0,0,.35),
+        0 0 55px rgba(64,103,220,.08),
+        inset 0 1px 0 rgba(255,255,255,.06);
+    backdrop-filter: blur(24px);
+}
+
+.card-topline {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 28px;
+    color: #b29aff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .18em;
+}
+
+.lock-icon {
+    width: 37px;
+    height: 37px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    background: rgba(151,116,255,.14);
+    border: 1px solid rgba(151,116,255,.25);
+    font-size: 17px;
+}
+
+.card-heading {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -.045em;
+    margin-bottom: 9px;
+}
+
+.card-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    color: #dce5ff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.form-group input {
+    width: 100%;
+    height: 53px;
+    padding: 0 16px;
+    outline: none;
+    border-radius: 11px;
+    border: 1px solid rgba(129,151,207,.2);
+    background: rgba(3,9,26,.55);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    transition: border .2s, box-shadow .2s;
+}
+
+.form-group input::placeholder {
+    color: #65718e;
+}
+
+.form-group input:focus {
+    border-color: #8e79ff;
+    box-shadow: 0 0 0 3px rgba(142,121,255,.12);
+}
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 27px;
+    font-size: 11px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #aab5d0;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: #9874ff;
+    width: 14px;
+    height: 14px;
+}
+
+.forgot-link {
+    color: #a995ff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.forgot-link:hover {
+    color: #c5b6ff;
+}
+
+.login-button {
+    width: 100%;
+    min-height: 54px;
+    border: 0;
+    border-radius: 11px;
+    cursor: pointer;
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(105deg, #8060ed, #5979f7 55%, #28cfc7);
+    box-shadow: 0 10px 30px rgba(105,99,242,.24);
+    transition: transform .25s, box-shadow .25s;
+}
+
+.login-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgba(105,99,242,.35);
+}
+
+.info-box {
+    margin-top: 24px;
+    padding: 14px 15px;
+    border-radius: 10px;
+    border: 1px solid rgba(85,147,255,.16);
+    background: rgba(54,102,186,.08);
+    color: #91a6cc;
+    font-size: 10px;
+    line-height: 1.75;
+}
+
+.info-box strong {
+    color: #c5d5f5;
+}
+
+.card-footer {
+    text-align: center;
+    margin-top: 25px;
+    color: #65718e;
+    font-size: 10px;
+    letter-spacing: .05em;
+}
+
+.replay-button {
+    margin-top: 15px;
+    padding: 10px 17px;
+    border-radius: 30px;
+    border: 1px solid rgba(116,143,220,.28);
+    color: #d7e2ff;
+    background: rgba(13,22,49,.82);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .25s;
+}
+
+.replay-button:hover {
+    background: rgba(80,92,180,.4);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .page {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 45px 6%;
+    }
+
+    .animation-section {
+        width: 100%;
+    }
+
+    .brand {
+        align-self: center;
+        text-align: center;
+    }
+
+    .animation-box {
+        height: 420px;
+        max-width: 650px;
+    }
+
+    .animation-footer {
+        align-self: center;
+    }
+
+    .login-card {
+        max-width: 520px;
+    }
+}
+
+@media(max-width: 520px) {
+    .page {
+        padding: 35px 18px 55px;
+    }
+
+    .brand-heading {
+        font-size: 38px;
+    }
+
+    .animation-box {
+        height: 340px;
+        min-height: 300px;
+    }
+
+    .login-card {
+        padding: 30px 22px;
+    }
+
+    .card-heading {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+    <!-- LEFT: ANIMATION -->
+    <section class="animation-section">
+
+        <div class="brand">
+            <div class="brand-label">POWER VISION ENGINEERING</div>
+            <h1 class="brand-heading">
+                One platform.
+                <span>Infinite clarity.</span>
+            </h1>
+        </div>
+
+        <div class="animation-box">
+            <canvas id="animation-canvas"></canvas>
+            <div class="animation-caption" id="animation-caption">
+                Connecting the world
+            </div>
+        </div>
+
+        <div class="animation-footer">
+            INTELLIGENT RETAIL OPERATIONS · AI-POWERED INSIGHTS
+        </div>
+
+        <button class="replay-button" id="replay-button" type="button">
+            ↻ Replay animation
+        </button>
+
+    </section>
+
+    <!-- RIGHT: LOGIN FORM -->
+    <section class="login-card">
+
+        <div class="card-topline">
+            <div class="lock-icon">🔒</div>
+            <span>STAFF SIGN IN</span>
+        </div>
+
+        <h2 class="card-heading">Welcome back</h2>
+
+        <p class="card-subtitle">
+            Access your shop's intelligent command centre.
+        </p>
+
+        <form id="login-form">
+
+            <div class="form-group">
+                <label for="username">Work Email / Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <div class="form-options">
+                <label class="remember-option">
+                    <input type="checkbox" checked>
+                    <span>Remember device</span>
+                </label>
+
+                <a href="#" class="forgot-link" id="forgot-link">
+                    Forgot password?
+                </a>
+            </div>
+
+            <button type="submit" class="login-button">
+                Sign In →
+            </button>
+
+        </form>
+
+        <div class="info-box">
+            <strong>Demo interface:</strong>
+            This standalone page is a UI prototype.
+            Backend authentication will be connected separately.
+        </div>
+
+        <div class="card-footer">
+            POWER VISION ENGINEERING · STAFF PORTAL
+        </div>
+
+    </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+(() => {
+    "use strict";
+
+    const canvas = document.getElementById("animation-canvas");
+    const caption = document.getElementById("animation-caption");
+    const replay = document.getElementById("replay-button");
+
+    if (!window.THREE) {
+        caption.textContent = "3D animation unavailable";
+        return;
+    }
+
+    let renderer;
+
+    try {
+        renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            alpha: true,
+            antialias: true
+        });
+    } catch (error) {
+        console.warn("WebGL unavailable:", error);
+        caption.textContent = "3D animation unavailable";
+        return;
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setClearColor(0x000000, 0);
+
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(42, 1, .1, 100);
+    camera.position.set(0, 0, 7.5);
+
+    const earthGroup = new THREE.Group();
+    const bulbGroup = new THREE.Group();
+
+    scene.add(earthGroup);
+    scene.add(bulbGroup);
+
+    const PARTICLES = 9000;
+    const EARTH_RADIUS = 1.55;
+
+    let animationFrame = null;
+    let startTime = null;
+    let completed = false;
+
+    const clamp = (v, min = 0, max = 1) =>
+        Math.max(min, Math.min(max, v));
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    const smooth = t => {
+        t = clamp(t);
+        return t * t * (3 - 2 * t);
+    };
+
+    const easeOut = t => 1 - Math.pow(1 - clamp(t), 3);
+
+    const random = (min, max) =>
+        min + Math.random() * (max - min);
+
+    function resizeRenderer() {
+        const width = canvas.clientWidth;
+        const height = canvas.clientHeight;
+
+        if (!width || !height) return;
+
+        renderer.setSize(width, height, false);
+
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+    }
+
+    const resizeObserver = new ResizeObserver(resizeRenderer);
+    resizeObserver.observe(canvas.parentElement);
+    resizeRenderer();
+
+    // Approximate continent shapes
+    const continents = [
+        [[-168,70],[-145,72],[-125,65],[-115,55],[-130,48],[-124,38],[-117,30],[-105,25],[-97,18],[-83,9],[-78,25],[-65,45],[-55,52],[-75,60],[-95,72],[-120,75]],
+        [[-53,84],[-20,82],[-18,68],[-40,59],[-60,65],[-67,75]],
+        [[-81,12],[-70,12],[-50,5],[-35,-8],[-43,-23],[-50,-34],[-66,-56],[-75,-45],[-78,-20]],
+        [[-10,36],[5,44],[20,55],[35,60],[50,55],[65,60],[85,70],[110,73],[140,65],[160,60],[180,55],[165,45],[145,42],[135,34],[120,25],[110,20],[95,8],[80,8],[70,20],[60,25],[50,30],[40,37],[30,35],[20,38],[10,36]],
+        [[-17,36],[10,37],[32,31],[43,12],[50,-12],[35,-35],[20,-35],[5,-30],[-5,-10],[-17,10]],
+        [[113,-11],[130,-10],[145,-15],[154,-28],[145,-39],[130,-44],[115,-34],[112,-22]]
+    ];
+
+    function insidePolygon(lon, lat, polygon) {
+        let inside = false;
+
+        for (
+            let i = 0, j = polygon.length - 1;
+            i < polygon.length;
+            j = i++
+        ) {
+            const [xi, yi] = polygon[i];
+            const [xj, yj] = polygon[j];
+
+            if (
+                ((yi > lat) !== (yj > lat)) &&
+                lon < ((xj - xi) * (lat - yi)) / (yj - yi) + xi
+            ) {
+                inside = !inside;
+            }
+        }
+
+        return inside;
+    }
+
+    function isLand(lon, lat) {
+        return continents.some(polygon =>
+            insidePolygon(lon, lat, polygon)
+        );
+    }
+
+    function randomSphere(min, max) {
+        const theta = Math.random() * Math.PI * 2;
+        const y = random(-1, 1);
+        const radius = random(min, max);
+        const ring = Math.sqrt(1 - y * y);
+
+        return new THREE.Vector3(
+            radius * ring * Math.cos(theta),
+            radius * y,
+            radius * ring * Math.sin(theta)
+        );
+    }
+
+    function makeParticles(targets, scatterPositions, colors) {
+        const positions = new Float32Array(PARTICLES * 3);
+        const targetArray = new Float32Array(PARTICLES * 3);
+        const scatterArray = new Float32Array(PARTICLES * 3);
+        const colorArray = new Float32Array(PARTICLES * 3);
+        const delays = new Float32Array(PARTICLES);
+        const phases = new Float32Array(PARTICLES);
+
+        for (let i = 0; i < PARTICLES; i++) {
+            const k = i * 3;
+
+            const target = targets[i];
+            const scatter = scatterPositions[i];
+            const color = colors[i];
+
+            positions[k] = scatter.x;
+            positions[k + 1] = scatter.y;
+            positions[k + 2] = scatter.z;
+
+            targetArray[k] = target.x;
+            targetArray[k + 1] = target.y;
+            targetArray[k + 2] = target.z;
+
+            scatterArray[k] = scatter.x;
+            scatterArray[k + 1] = scatter.y;
+            scatterArray[k + 2] = scatter.z;
+
+            colorArray[k] = color.r;
+            colorArray[k + 1] = color.g;
+            colorArray[k + 2] = color.b;
+
+            delays[i] = Math.random() * .28;
+            phases[i] = Math.random() * Math.PI * 2;
+        }
+
+        const geometry = new THREE.BufferGeometry();
+
+        geometry.setAttribute(
+            "position",
+            new THREE.BufferAttribute(positions, 3)
+        );
+
+        geometry.setAttribute(
+            "color",
+            new THREE.BufferAttribute(colorArray, 3)
+        );
+
+        const material = new THREE.PointsMaterial({
+            size: .025,
+            vertexColors: true,
+            transparent: true,
+            opacity: 1,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            sizeAttenuation: true
+        });
+
+        const points = new THREE.Points(geometry, material);
+
+        return {
+            points,
+            geometry,
+            material,
+            positions,
+            targets: targetArray,
+            scatters: scatterArray,
+            colors: colorArray,
+            baseColors: new Float32Array(colorArray),
+            delays,
+            phases
+        };
+    }
+
+    // EARTH PARTICLES
+    const earthTargets = [];
+    const earthScatters = [];
+    const earthColors = [];
+
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+
+    const oceanColor = new THREE.Color("#0A3380");
+    const landColor = new THREE.Color("#26EBD1");
+
+    for (let i = 0; i < PARTICLES; i++) {
+        const y = 1 - (i / (PARTICLES - 1)) * 2;
+        const ring = Math.sqrt(1 - y * y);
+        const theta = goldenAngle * i;
+
+        const x = Math.cos(theta) * ring;
+        const z = Math.sin(theta) * ring;
+
+        const latitude = Math.asin(y) * 180 / Math.PI;
+        const longitude = Math.atan2(z, x) * 180 / Math.PI;
+
+        earthTargets.push(
+            new THREE.Vector3(
+                x * EARTH_RADIUS,
+                y * EARTH_RADIUS,
+                z * EARTH_RADIUS
+            )
+        );
+
+        earthScatters.push(randomSphere(2.8, 5.2));
+
+        const color = (
+            isLand(longitude, latitude)
+                ? landColor
+                : oceanColor
+        ).clone();
+
+        color.multiplyScalar(random(.85, 1.18));
+        earthColors.push(color);
+    }
+
+    const earth = makeParticles(
+        earthTargets,
+        earthScatters,
+        earthColors
+    );
+
+    earthGroup.add(earth.points);
+
+    const earthCore = new THREE.Mesh(
+        new THREE.SphereGeometry(1.48, 40, 40),
+        new THREE.MeshBasicMaterial({
+            color: 0x061d53,
+            transparent: true,
+            opacity: 1
+        })
+    );
+
+    earthGroup.add(earthCore);
+
+    // LIGHT BULB PARTICLES - INDEPENDENT NEW PARTICLES
+    const bulbTargets = [];
+    const bulbScatters = [];
+    const bulbColors = [];
+
+    const cyan = new THREE.Color("#26EBD1");
+    const purple = new THREE.Color("#A46BFF");
+    const warm = new THREE.Color("#FFE7A8");
+
+    function bulbRadius(y) {
+        if (y >= .15 && y <= 1.25) {
+            const n = (y - .72) / .85;
+            return .83 * Math.sqrt(Math.max(.025, 1 - n * n));
+        }
+
+        if (y > -.15 && y < .15) {
+            return lerp(.43, .25, (y + .15) / .3);
+        }
+
+        if (y >= -.78 && y <= -.15) {
+            return .25 + .035 * Math.sin((y + .78) * 38);
+        }
+
+        return .19;
+    }
+
+    for (let i = 0; i < PARTICLES; i++) {
+        const y = random(-.8, 1.5);
+        const radius = bulbRadius(y);
+        const angle = Math.random() * Math.PI * 2;
+
+        bulbTargets.push(
+            new THREE.Vector3(
+                Math.cos(angle) * radius,
+                y,
+                Math.sin(angle) * radius
+            )
+        );
+
+        // New scatter positions for the bulb
+        bulbScatters.push(
+            new THREE.Vector3(
+                random(-5.5, 5.5),
+                random(-4.5, 4.5),
+                random(-3.5, 3.5)
+            )
+        );
+
+        const color = cyan.clone().lerp(
+            purple,
+            clamp((y + .8) / 2.3)
+        );
+
+        color.multiplyScalar(random(.85, 1.15));
+        bulbColors.push(color);
+    }
+
+    const bulb = makeParticles(
+        bulbTargets,
+        bulbScatters,
+        bulbColors
+    );
+
+    bulbGroup.add(bulb.points);
+
+    function updateAssembly(system, progress, time, swirl = false) {
+        for (let i = 0; i < PARTICLES; i++) {
+            const k = i * 3;
+
+            const local = clamp(
+                (progress - system.delays[i] * .55) / .85
+            );
+
+            const e = easeOut(local);
+
+            let x = lerp(
+                system.scatters[k],
+                system.targets[k],
+                e
+            );
+
+            let y = lerp(
+                system.scatters[k + 1],
+                system.targets[k + 1],
+                e
+            );
+
+            let z = lerp(
+                system.scatters[k + 2],
+                system.targets[k + 2],
+                e
+            );
+
+            if (swirl) {
+                const angle = system.phases[i] + time * 1.5;
+                const strength = (1 - e) * .5;
+
+                const a = angle * strength;
+
+                const nx = x * Math.cos(a) - z * Math.sin(a);
+                const nz = x * Math.sin(a) + z * Math.cos(a);
+
+                x = nx;
+                z = nz;
+            }
+
+            system.positions[k] = x;
+            system.positions[k + 1] = y;
+            system.positions[k + 2] = z;
+        }
+
+        system.geometry.attributes.position.needsUpdate = true;
+    }
+
+    function scatterEarth(progress) {
+        const amount = smooth(progress);
+
+        for (let i = 0; i < PARTICLES; i++) {
+            const k = i * 3;
+
+            earth.positions[k] = lerp(
+                earth.targets[k],
+                earth.scatters[k],
+                amount
+            );
+
+            earth.positions[k + 1] = lerp(
+                earth.targets[k + 1],
+                earth.scatters[k + 1],
+                amount
+            );
+
+            earth.positions[k + 2] = lerp(
+                earth.targets[k + 2],
+                earth.scatters[k + 2],
+                amount
+            );
+        }
+
+        earth.geometry.attributes.position.needsUpdate = true;
+        earth.material.opacity = 1 - amount;
+        earthCore.material.opacity = 1 - amount;
+    }
+
+    function updateBulbWarmth(amount) {
+        for (let i = 0; i < PARTICLES; i++) {
+            const k = i * 3;
+
+            bulb.colors[k] = lerp(
+                bulb.baseColors[k],
+                warm.r,
+                amount
+            );
+
+            bulb.colors[k + 1] = lerp(
+                bulb.baseColors[k + 1],
+                warm.g,
+                amount
+            );
+
+            bulb.colors[k + 2] = lerp(
+                bulb.baseColors[k + 2],
+                warm.b,
+                amount
+            );
+        }
+
+        bulb.geometry.attributes.color.needsUpdate = true;
+    }
+
+    function resetParticleSystem(system) {
+        for (let i = 0; i < PARTICLES; i++) {
+            const k = i * 3;
+
+            system.positions[k] = system.scatters[k];
+            system.positions[k + 1] = system.scatters[k + 1];
+            system.positions[k + 2] = system.scatters[k + 2];
+        }
+
+        system.geometry.attributes.position.needsUpdate = true;
+        system.material.opacity = 1;
+        system.material.size = .025;
+    }
+
+    function update(elapsed) {
+        earthGroup.visible = false;
+        bulbGroup.visible = false;
+
+        // EARTH: 0 - 4.6 seconds
+        if (elapsed < 2.4) {
+            earthGroup.visible = true;
+
+            updateAssembly(
+                earth,
+                elapsed / 2.4,
+                elapsed
+            );
+
+            earthCore.material.opacity = 1;
+            earth.material.opacity = 1;
+
+            earthGroup.rotation.y = -.3 + elapsed * .12;
+
+            caption.textContent = "Connecting the world";
+            caption.style.opacity = "1";
+        }
+
+        // EARTH ROTATION: 2.4 - 4.6 seconds
+        else if (elapsed < 4.6) {
+            earthGroup.visible = true;
+
+            const p = elapsed - 2.4;
+
+            earthGroup.rotation.y = -.3 + p * .65;
+            earthGroup.rotation.x = .12 + Math.sin(elapsed) * .04;
+
+            caption.textContent = "A world of possibilities";
+            caption.style.opacity = "1";
+        }
+
+        // EARTH PARTICLES DISAPPEAR: 4.6 - 6.4
+        else if (elapsed < 6.4) {
+            earthGroup.visible = true;
+
+            scatterEarth((elapsed - 4.6) / 1.8);
+
+            caption.textContent = "Transforming possibilities";
+            caption.style.opacity = String(
+                1 - smooth((elapsed - 5.7) / .7)
+            );
+        }
+
+        // BLANK TRANSITION: 6.4 - 6.8
+        else if (elapsed < 6.8) {
+            caption.style.opacity = "0";
+        }
+
+        // BRAND NEW BULB FORMS: 6.8 - 9.2
+        else if (elapsed < 9.2) {
+            bulbGroup.visible = true;
+
+            const bulbTime = elapsed - 6.8;
+
+            updateAssembly(
+                bulb,
+                bulbTime / 2.4,
+                elapsed,
+                true
+            );
+
+            bulbGroup.rotation.y = bulbTime * .35;
+            bulbGroup.rotation.x = .08;
+
+            caption.textContent = "Powering new possibilities";
+            caption.style.opacity = "1";
+        }
+
+        // BULB LIGHTS UP: 9.2 - 10.4
+        else if (elapsed < 10.4) {
+            bulbGroup.visible = true;
+
+            updateAssembly(bulb, 1, elapsed, false);
+
+            const amount = smooth((elapsed - 9.2) / 1.2);
+
+            updateBulbWarmth(amount);
+
+            bulbGroup.rotation.y = .84 + (elapsed - 9.2) * .2;
+
+            caption.textContent = "Power Vision Engineering";
+            caption.style.opacity = "1";
+
+            const glow = document.querySelector(".animation-box");
+
+            glow.style.boxShadow =
+                `inset 0 0 ${30 + amount * 50}px rgba(255,210,110,${amount * .18})`;
+        }
+
+        // BULB GLOW AND FINISH
+        else if (elapsed < 12) {
+            bulbGroup.visible = true;
+
+            const t = elapsed - 10.4;
+            const fade = smooth(t / 1.6);
+
+            bulbGroup.rotation.y += .001;
+
+            bulb.material.opacity = 1 - fade * .2;
+            bulb.material.size = .025 + Math.exp(-t * 2) * .012;
+
+            caption.textContent = "Power Vision Engineering";
+            caption.style.opacity = "1";
+        }
+
+        else {
+            bulbGroup.visible = true;
+            caption.textContent = "Power Vision Engineering";
+            caption.style.opacity = "1";
+            completed = true;
+        }
+    }
+
+    function render(timestamp) {
+        if (startTime === null) {
+            startTime = timestamp;
+        }
+
+        const elapsed = (timestamp - startTime) / 1000;
+
+        update(elapsed);
+
+        renderer.render(scene, camera);
+
+        if (!completed) {
+            animationFrame = requestAnimationFrame(render);
+        }
+    }
+
+    function replayAnimation() {
+        if (animationFrame !== null) {
+            cancelAnimationFrame(animationFrame);
+        }
+
+        completed = false;
+        startTime = null;
+
+        resetParticleSystem(earth);
+        resetParticleSystem(bulb);
+
+        bulb.colors.set(bulb.baseColors);
+        bulb.geometry.attributes.color.needsUpdate = true;
+
+        earthCore.material.opacity = 1;
+
+        earthGroup.rotation.set(0, -.3, 0);
+        bulbGroup.rotation.set(0, 0, 0);
+
+        document.querySelector(".animation-box").style.boxShadow = "";
+
+        animationFrame = requestAnimationFrame(render);
+    }
+
+    replay.addEventListener("click", replayAnimation);
+
+    document.getElementById("login-form").addEventListener("submit", event => {
+        event.preventDefault();
+
+        alert(
+            "This is a UI prototype. Backend authentication will be connected separately."
+        );
+    });
+
+    document.getElementById("forgot-link").addEventListener("click", event => {
+        event.preventDefault();
+
+        alert("Password recovery will be implemented with the backend API.");
+    });
+
+    // Login form is visible immediately.
+    // Animation starts independently on the left side.
+    replayAnimation();
+
+})();
+</script>
+
+</body>
+</html>

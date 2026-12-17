@@ -1,0 +1,93 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261208123144
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 4952
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\backend-qa-20261208-123144.txt
+
+============================================
+ POWER VISION AI - BACKEND QA AUTOMATION
+============================================
+
+[1] JAVA AND MAVEN CHECK
+
+
+
+[2] BACKUP MAVEN CONFIGURATION
+Backup: C:\Users\gowry\AppData\Local\Temp\PowerVision-Backend-Backups\pom-20261208-123144.xml
+
+[3] VERIFY TEST DEPENDENCIES
+Mockito JUnit dependency added.
+
+[4] CONFIGURE JACOCO COVERAGE
+JaCoCo plugin added.
+POM XML validation: PASSED
+
+[5] CREATE REGISTRATION UNIT TEST
+Registration unit tests created.
+
+[6] CREATE LOGIN UNIT TEST
+Login unit tests created.
+
+[7] CREATE POSTMAN COLLECTION
+Postman collection JSON: PASSED
+Postman environment JSON: PASSED
+
+[8] RUN MAVEN AUTOMATED TESTS
+
+MAVEN TESTS: FAILED
+
+[9] GENERATE JACOCO REPORT
+Skipped coverage because Maven tests failed.
+
+[10] TEST RESULTS
+TOTAL   : 17
+PASSED  : 17
+FAILED  : 0
+ERRORS  : 0
+SKIPPED : 0
+
+[11] POSTMAN / NEWMAN
+Newman is not installed.
+Collection is ready for Postman import.
+Newman can be configured after confirming Node/npm.
+
+[12] REPORT FILES
+POSTMAN COLLECTION: C:\Users\gowry\Desktop\PowerAI\qa-automation\postman\PowerVision-Backend.postman_collection.json
+POSTMAN ENVIRONMENT: C:\Users\gowry\Desktop\PowerAI\qa-automation\postman\PowerVision-Local.postman_environment.json
+QA LOG: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\backend-qa-20261208-123144.txt
+
+[13] GIT STATUS
+
+
+
+============================================
+ FINAL BACKEND QA SUMMARY
+============================================
+MAVEN EXIT CODE : 1
+TOTAL TESTS     : 17
+PASSED          : 17
+FAILURES        : 0
+ERRORS          : 0
+SKIPPED         : 0
+
+BACKEND AUTOMATED TESTS: FAILED
+
+NO GIT COMMIT OR PUSH PERFORMED.
+**********************
+Windows PowerShell transcript end
+End time: 20261208123209
+**********************

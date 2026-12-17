@@ -1,0 +1,225 @@
+﻿<div class="supplier-page">
+
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">POWER VISION ENGINEERING · BUSINESS MANAGEMENT</div>
+      <h1>Supplier Directory</h1>
+      <p>Maintain contacts, product relationships and purchasing records.</p>
+    </div>
+
+    <button class="add-button" (click)="openAddModal()">
+      <span>＋</span> Add Supplier
+    </button>
+  </div>
+
+  <!-- SUMMARY CARDS -->
+  <section class="stats-grid">
+
+    <div class="stat-card cyan-card">
+      <div class="stat-icon">▣</div>
+      <div>
+        <span>Supplier Directory</span>
+        <h2>~100</h2>
+        <small>Client estimate</small>
+      </div>
+    </div>
+
+    <div class="stat-card purple-card">
+      <div class="stat-icon">♙</div>
+      <div>
+        <span>Active Suppliers</span>
+        <h2>{{ activeCount }} <small>sample</small></h2>
+        <small>Prototype records</small>
+      </div>
+    </div>
+
+    <div class="stat-card orange-card">
+      <div class="stat-icon">▤</div>
+      <div>
+        <span>Pending Receipts</span>
+        <h2>3</h2>
+        <small>Illustrative</small>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- SUPPLIER TABLE -->
+  <section class="supplier-panel">
+
+    <div class="panel-heading">
+      <h2>Supplier Records</h2>
+      <span>{{ filteredSuppliers.length }} records</span>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search supplier name or location..."
+          [(ngModel)]="searchTerm">
+      </div>
+
+      <select [(ngModel)]="selectedStatus">
+        <option>All Status</option>
+        <option>Active</option>
+        <option>Inactive</option>
+      </select>
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>SUPPLIER</th>
+            <th>LOCATION</th>
+            <th>TELEPHONE</th>
+            <th>ASSOCIATED PRODUCTS</th>
+            <th>STATUS</th>
+            <th>ACTION</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let supplier of filteredSuppliers">
+            <td>
+              <div class="supplier-name">{{ supplier.name }}</div>
+            </td>
+            <td>{{ supplier.location }}</td>
+            <td>{{ supplier.telephone }}</td>
+            <td>{{ supplier.products }}</td>
+            <td>
+              <span
+                class="status"
+                [class.inactive]="supplier.status === 'Inactive'">
+                {{ supplier.status }}
+              </span>
+            </td>
+            <td>
+              <button class="view-button" (click)="viewSupplier(supplier)">
+                View
+              </button>
+            </td>
+          </tr>
+
+          <tr *ngIf="filteredSuppliers.length === 0">
+            <td colspan="6" class="empty-state">
+              No suppliers found.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </section>
+
+  <footer class="page-footer">
+    <span>© Power Vision Engineering · PowerVision AI UI System</span>
+    <span>Design prototype · No live database connection</span>
+  </footer>
+
+  <!-- ADD SUPPLIER MODAL -->
+  <div class="modal-overlay" *ngIf="showAddModal" (click)="closeAddModal()">
+    <div class="modal-card" (click)="$event.stopPropagation()">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">SUPPLIER MANAGEMENT</span>
+          <h2>Add New Supplier</h2>
+        </div>
+        <button class="close-button" (click)="closeAddModal()">×</button>
+      </div>
+
+      <form (ngSubmit)="addSupplier()">
+
+        <label>Supplier Name *</label>
+        <input name="name" [(ngModel)]="newSupplier.name"
+          placeholder="Enter supplier name" required>
+
+        <label>Location *</label>
+        <input name="location" [(ngModel)]="newSupplier.location"
+          placeholder="Enter city" required>
+
+        <label>Telephone *</label>
+        <input name="telephone" [(ngModel)]="newSupplier.telephone"
+          placeholder="Enter telephone number" required>
+
+        <label>Email Address</label>
+        <input name="email" type="email" [(ngModel)]="newSupplier.email"
+          placeholder="Enter email address">
+
+        <label>Business Address</label>
+        <input name="address" [(ngModel)]="newSupplier.address"
+          placeholder="Enter address">
+
+        <label>Associated Products</label>
+        <input name="products" type="number" min="0"
+          [(ngModel)]="newSupplier.products">
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-button"
+            (click)="closeAddModal()">Cancel</button>
+          <button type="submit" class="save-button">Save Supplier</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW SUPPLIER MODAL -->
+  <div class="modal-overlay" *ngIf="showViewModal" (click)="closeViewModal()">
+    <div class="modal-card view-modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-heading">
+        <div>
+          <span class="eyebrow">SUPPLIER INFORMATION</span>
+          <h2>Supplier Details</h2>
+        </div>
+        <button class="close-button" (click)="closeViewModal()">×</button>
+      </div>
+
+      <div *ngIf="selectedSupplier" class="details-grid">
+        <div>
+          <span>Supplier Name</span>
+          <strong>{{ selectedSupplier.name }}</strong>
+        </div>
+        <div>
+          <span>Location</span>
+          <strong>{{ selectedSupplier.location }}</strong>
+        </div>
+        <div>
+          <span>Telephone</span>
+          <strong>{{ selectedSupplier.telephone }}</strong>
+        </div>
+        <div>
+          <span>Email</span>
+          <strong>{{ selectedSupplier.email || 'Not provided' }}</strong>
+        </div>
+        <div>
+          <span>Associated Products</span>
+          <strong>{{ selectedSupplier.products }}</strong>
+        </div>
+        <div>
+          <span>Status</span>
+          <strong>{{ selectedSupplier.status }}</strong>
+        </div>
+        <div class="full-width">
+          <span>Address</span>
+          <strong>{{ selectedSupplier.address || 'Not provided' }}</strong>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button class="cancel-button" (click)="closeViewModal()">Close</button>
+        <button class="save-button"
+          *ngIf="selectedSupplier"
+          (click)="toggleStatus(selectedSupplier)">
+          Change Status
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+</div>

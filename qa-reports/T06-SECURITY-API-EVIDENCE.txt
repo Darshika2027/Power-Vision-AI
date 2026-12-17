@@ -1,0 +1,7 @@
+﻿backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java : import org.springframework.security.web.SecurityFilterChain;
+backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java : public SecurityFilterChain securityFilterChain(
+backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java : @RequestMapping("/api/auth")
+backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java : @PostMapping("/register")
+backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java : @PostMapping("/login")
+backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java : @RequestMapping("/api/auth")
+backend\src\main\java\PowerVisionAI\backend\controller\AuthenticatedUserController.java : @GetMapping("/me")

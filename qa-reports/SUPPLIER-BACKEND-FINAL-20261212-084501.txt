@@ -1,0 +1,16 @@
+﻿POWER VISION AI - SUPPLIER BACKEND VERIFICATION
+Date: 12/12/2026 08:45:56
+Maven exit code: 0
+Java files: 6
+
+Supplier endpoint source:
+GET /api/suppliers
+GET /api/suppliers/{id}
+POST /api/suppliers
+PUT /api/suppliers/{id}
+PATCH /api/suppliers/{id}/status
+DELETE /api/suppliers/{id}
+
+IMPORTANT:
+A successful Maven build does not prove live PostgreSQL integration,
+JWT authorization, or frontend integration.

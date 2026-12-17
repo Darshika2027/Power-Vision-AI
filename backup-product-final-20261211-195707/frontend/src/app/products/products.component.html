@@ -1,0 +1,208 @@
+﻿<div class="dashboard">
+
+  <aside class="sidebar">
+
+    <div class="brand">
+      <div class="brand-logo">P<span>✦</span></div>
+      <div>
+        <h2>POWER<span>VISION</span><br>AI</h2>
+        <small>ENGINEERING · INTELLIGENT BMS</small>
+      </div>
+    </div>
+
+    <nav class="side-navigation">
+
+      <p class="nav-heading">COMMAND CENTRE</p>
+      <a class="nav-link"><span>▦</span> Dashboard</a>
+
+      <p class="nav-heading">SALES & BILLING</p>
+      <a class="nav-link"><span>🛒</span> Point of Sale (POS)</a>
+      <a class="nav-link"><span>▤</span> Invoices & Receipts</a>
+
+      <p class="nav-heading">PRODUCT CATALOGUE</p>
+      <a class="nav-link active"><span>⬡</span> Products</a>
+      <a class="nav-link"><span>▱</span> Categories</a>
+      <a class="nav-link"><span>▥</span> Barcodes & Labels</a>
+      <a class="nav-link"><span>✧</span> AI Smart Search <small>AI</small></a>
+
+      <p class="nav-heading">INVENTORY & PURCHASING</p>
+      <a class="nav-link"><span>♙</span> Inventory & Racks</a>
+      <a class="nav-link"><span>▣</span> Goods Receiving</a>
+      <a class="nav-link"><span>↕</span> Stock Movements</a>
+      <a class="nav-link"><span>⚠</span> Low Stock Alerts</a>
+      <a class="nav-link"><span>♧</span> Suppliers</a>
+      <a class="nav-link"><span>⇧</span> Excel Import</a>
+      <a class="nav-link"><span>◉</span> AI Document Intelligence <small>AI</small></a>
+
+      <p class="nav-heading">CUSTOMERS & SERVICES</p>
+      <a class="nav-link"><span>♙</span> Customers</a>
+
+    </nav>
+  </aside>
+
+  <main class="main-area">
+
+    <header class="topbar">
+      <button class="menu-button">☰</button>
+
+      <div class="top-brand">
+        <strong>PowerVision AI <span>✦</span></strong>
+        <small>Intelligent retail command centre · UI prototype</small>
+      </div>
+
+      <div class="global-search">
+        <span>⌕</span>
+        <input placeholder="Search products, SKU, invoice, customer...">
+        <kbd>Ctrl K</kbd>
+      </div>
+
+      <button class="notification">♧<span>3</span></button>
+
+      <div class="manager">
+        <div class="manager-avatar">✦</div>
+        <strong>Manager ▾</strong>
+      </div>
+    </header>
+
+    <section class="content">
+
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">POWER VISION ENGINEERING · BUSINESS MANAGEMENT</p>
+          <h1>Product Catalogue</h1>
+          <p class="subtitle">Manage electrical products, categories, pricing and identifiers.</p>
+        </div>
+
+        <button class="add-button" (click)="addProduct()">
+          <span>＋</span> Add New Product
+        </button>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <h2>{{ products.length.toLocaleString() }}</h2>
+          <p>Catalogue items · demo</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ activeCount.toLocaleString() }}</h2>
+          <p>Active products</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ inactiveCount.toLocaleString() }}</h2>
+          <p>Inactive products</p>
+        </div>
+
+        <div class="stat-card">
+          <h2>{{ categoryCount }}</h2>
+          <p>Sample categories</p>
+        </div>
+
+      </div>
+
+      <section class="catalogue-card">
+
+        <h3>Product Catalogue</h3>
+
+        <div class="filters">
+
+          <input
+            type="text"
+            class="search-input"
+            placeholder="Search by name, SKU or category..."
+            [(ngModel)]="searchText">
+
+          <select [(ngModel)]="categoryFilter">
+            <option>All Categories</option>
+            <option *ngFor="let category of categories">{{ category }}</option>
+          </select>
+
+          <select [(ngModel)]="statusFilter">
+            <option>All Status</option>
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+
+          <button class="ai-button" (click)="searchText = searchText.trim()">
+            ✧ &nbsp; AI Search
+          </button>
+
+        </div>
+
+        <div class="table-wrapper">
+
+          <table>
+            <thead>
+              <tr>
+                <th>PRODUCT / SKU</th>
+                <th>CATEGORY</th>
+                <th>COST</th>
+                <th>SELLING</th>
+                <th>STOCK</th>
+                <th>STATUS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+
+            <tbody>
+
+              <tr *ngFor="let product of filteredProducts">
+
+                <td>
+                  <div class="product-info">
+                    <div class="product-icon">{{ product.icon }}</div>
+                    <div>
+                      <strong>{{ product.name }}</strong>
+                      <small>{{ product.sku }}</small>
+                    </div>
+                  </div>
+                </td>
+
+                <td>{{ product.category }}</td>
+                <td>{{ formatPrice(product.cost) }}</td>
+                <td>{{ formatPrice(product.selling) }}</td>
+                <td>{{ product.stock }}</td>
+
+                <td>
+                  <span class="status" [class.inactive]="!product.active">
+                    {{ product.active ? 'Active' : 'Inactive' }}
+                  </span>
+                </td>
+
+                <td>
+                  <div class="actions">
+                    <button (click)="editProduct(product)">Edit</button>
+                    <button (click)="locateProduct(product)">Locate</button>
+                  </div>
+                </td>
+
+              </tr>
+
+              <tr *ngIf="filteredProducts.length === 0">
+                <td colspan="7" class="empty-state">
+                  No products found.
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+
+        </div>
+
+        <div class="table-footer">
+          Showing {{ filteredProducts.length }} of {{ products.length }} products
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        POWER VISION AI · PRODUCT MANAGEMENT
+        <span>System UI Prototype</span>
+      </footer>
+
+    </section>
+  </main>
+
+</div>

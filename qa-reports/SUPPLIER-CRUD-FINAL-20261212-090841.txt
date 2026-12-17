@@ -1,0 +1,21 @@
+﻿========================================
+ POWER VISION AI - SUPPLIER CRUD REPORT
+========================================
+Date: 12/12/2026 09:08:57
+Supplier Test ID: 1
+
+TEST RESULTS
+----------------------------------------
+[PASS] Login and JWT generation - JWT received
+[PASS] GET Supplier by ID - Test supplier ID 1 verified
+[PASS] PUT Supplier Update - Supplier details updated
+[PASS] PATCH Supplier Status - Status changed to Inactive
+[PASS] GET Updated Supplier Verification - Updated values verified
+[PASS] DELETE Test Supplier - Our test record deleted
+[FAIL] GET After Delete - Unexpected HTTP status: 401
+
+----------------------------------------
+TOTAL TESTS : 7
+PASSED      : 6
+FAILED      : 1
+----------------------------------------

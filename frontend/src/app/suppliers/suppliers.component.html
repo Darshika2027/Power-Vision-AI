@@ -1,0 +1,158 @@
+﻿<div class="supplier-page">
+  <div class="page-heading">
+    <div>
+      <div class="eyebrow">POWER VISION ENGINEERING · BUSINESS MANAGEMENT</div>
+      <h1>Supplier Directory</h1>
+      <p>Maintain contacts, product relationships and purchasing records.</p>
+    </div>
+    <button class="add-button" type="button" (click)="openAddModal()">
+      <span>＋</span> Add Supplier
+    </button>
+  </div>
+
+  <div class="feedback success-message" *ngIf="successMessage" role="status">
+    {{ successMessage }}
+    <button type="button" aria-label="Dismiss" (click)="clearMessages()">×</button>
+  </div>
+  <div class="feedback error-message" *ngIf="errorMessage" role="alert">
+    {{ errorMessage }}
+    <button type="button" aria-label="Dismiss" (click)="clearMessages()">×</button>
+  </div>
+
+  <section class="stats-grid">
+    <div class="stat-card cyan-card">
+      <div class="stat-icon">▣</div>
+      <div><span>Total Suppliers</span><h2>{{ suppliers.length }}</h2><small>Live database records</small></div>
+    </div>
+    <div class="stat-card purple-card">
+      <div class="stat-icon">♙</div>
+      <div><span>Active Suppliers</span><h2>{{ activeCount }}</h2><small>Currently active</small></div>
+    </div>
+    <div class="stat-card orange-card">
+      <div class="stat-icon">▤</div>
+      <div><span>Inactive Suppliers</span><h2>{{ inactiveCount }}</h2><small>Currently inactive</small></div>
+    </div>
+  </section>
+
+  <section class="supplier-panel">
+    <div class="panel-heading">
+      <h2>Supplier Records</h2>
+      <span>{{ filteredSuppliers.length }} records</span>
+    </div>
+
+    <div class="filters">
+      <div class="search-box">
+        <span>⌕</span>
+        <input type="search" placeholder="Search supplier, location, telephone or email..."
+          [(ngModel)]="searchTerm" (ngModelChange)="onSearchChange()">
+      </div>
+      <select aria-label="Filter supplier status" [(ngModel)]="selectedStatus" (ngModelChange)="loadSuppliers()">
+        <option value="All Status">All Status</option>
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+      <button class="refresh-button" type="button" (click)="loadSuppliers()" [disabled]="loading">Refresh</button>
+    </div>
+
+    <div class="loading-state" *ngIf="loading">Loading supplier records...</div>
+    <div class="table-wrapper" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>SUPPLIER</th><th>LOCATION</th><th>TELEPHONE</th>
+            <th>ASSOCIATED PRODUCTS</th><th>STATUS</th><th>ACTION</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let supplier of filteredSuppliers">
+            <td><div class="supplier-name">{{ supplier.name }}</div><small class="supplier-email">{{ supplier.email || 'No email' }}</small></td>
+            <td>{{ supplier.location }}</td>
+            <td>{{ supplier.telephone }}</td>
+            <td>{{ supplier.products }}</td>
+            <td><span class="status" [class.inactive]="supplier.status === 'Inactive'">{{ supplier.status }}</span></td>
+            <td class="actions-cell">
+              <button class="view-button" type="button" (click)="viewSupplier(supplier)">View</button>
+              <button class="edit-button" type="button" (click)="openEditModal(supplier)">Edit</button>
+              <button class="delete-button" type="button" (click)="deleteSupplier(supplier)" [disabled]="deletingId === supplier.id">
+                {{ deletingId === supplier.id ? 'Deleting...' : 'Delete' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredSuppliers.length === 0">
+            <td colspan="6" class="empty-state">
+              {{ searchTerm ? 'No suppliers match your search.' : 'No suppliers found. Add your first supplier.' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="page-footer">
+    <span>© Power Vision Engineering · PowerVision AI UI System</span>
+    <span>Live supplier records · Connected to database</span>
+  </footer>
+
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-overlay" *ngIf="showFormModal" (click)="closeFormModal()">
+    <div class="modal-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="modal-heading">
+        <div><span class="eyebrow">SUPPLIER MANAGEMENT</span><h2>{{ isEditMode ? 'Edit Supplier' : 'Add New Supplier' }}</h2></div>
+        <button class="close-button" type="button" (click)="closeFormModal()" [disabled]="saving">×</button>
+      </div>
+
+      <form #supplierForm="ngForm" (ngSubmit)="saveSupplier()" novalidate>
+        <label for="supplierName">Supplier Name *</label>
+        <input id="supplierName" name="name" [(ngModel)]="newSupplier.name" maxlength="150" required placeholder="Enter supplier name">
+        <label for="supplierLocation">Location *</label>
+        <input id="supplierLocation" name="location" [(ngModel)]="newSupplier.location" maxlength="100" required placeholder="Enter city">
+        <label for="supplierTelephone">Telephone *</label>
+        <input id="supplierTelephone" name="telephone" [(ngModel)]="newSupplier.telephone" maxlength="30" required placeholder="Enter telephone number">
+        <label for="supplierEmail">Email Address</label>
+        <input id="supplierEmail" name="email" type="email" [(ngModel)]="newSupplier.email" maxlength="150" email placeholder="Enter email address">
+        <label for="supplierAddress">Business Address</label>
+        <textarea id="supplierAddress" name="address" [(ngModel)]="newSupplier.address" maxlength="500" rows="2" placeholder="Enter business address"></textarea>
+        <label for="supplierProducts">Associated Products</label>
+        <input id="supplierProducts" name="products" type="number" min="0" step="1" [(ngModel)]="newSupplier.products">
+        <label for="supplierStatus">Status</label>
+        <select id="supplierStatus" name="status" [(ngModel)]="newSupplier.status">
+          <option value="Active">Active</option><option value="Inactive">Inactive</option>
+        </select>
+
+        <div class="form-error" *ngIf="errorMessage">{{ errorMessage }}</div>
+        <div class="modal-actions">
+          <button type="button" class="cancel-button" (click)="closeFormModal()" [disabled]="saving">Cancel</button>
+          <button type="submit" class="save-button" [disabled]="saving || supplierForm.invalid">
+            {{ saving ? 'Saving...' : (isEditMode ? 'Update Supplier' : 'Save Supplier') }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW MODAL -->
+  <div class="modal-overlay" *ngIf="showViewModal" (click)="closeViewModal()">
+    <div class="modal-card view-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <div class="modal-heading">
+        <div><span class="eyebrow">SUPPLIER INFORMATION</span><h2>Supplier Details</h2></div>
+        <button class="close-button" type="button" (click)="closeViewModal()">×</button>
+      </div>
+      <div *ngIf="selectedSupplier" class="details-grid">
+        <div><span>Supplier Name</span><strong>{{ selectedSupplier.name }}</strong></div>
+        <div><span>Location</span><strong>{{ selectedSupplier.location }}</strong></div>
+        <div><span>Telephone</span><strong>{{ selectedSupplier.telephone }}</strong></div>
+        <div><span>Email</span><strong>{{ selectedSupplier.email || 'Not provided' }}</strong></div>
+        <div><span>Associated Products</span><strong>{{ selectedSupplier.products }}</strong></div>
+        <div><span>Status</span><strong>{{ selectedSupplier.status }}</strong></div>
+        <div class="full-width"><span>Address</span><strong>{{ selectedSupplier.address || 'Not provided' }}</strong></div>
+      </div>
+      <div class="modal-actions">
+        <button class="cancel-button" type="button" (click)="closeViewModal()">Close</button>
+        <button class="cancel-button" type="button" *ngIf="selectedSupplier" (click)="toggleStatus(selectedSupplier)">
+          Set {{ selectedSupplier.status === 'Active' ? 'Inactive' : 'Active' }}
+        </button>
+        <button class="save-button" type="button" *ngIf="selectedSupplier" (click)="editSelectedSupplier()">Edit Supplier</button>
+      </div>
+    </div>
+  </div>
+</div>

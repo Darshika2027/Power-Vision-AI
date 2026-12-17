@@ -1,0 +1,613 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261211222546
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 23680
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-401-FULL-DIAGNOSTIC.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n========== 1. SECURITY CONFIG ==========" -ForegroundColor Cyan
+
+========== 1. SECURITY CONFIG ==========
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Get-Content ".\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java"
+package PowerVisionAI.backend.config;
+
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+
+import PowerVisionAI.backend.security.JwtAuthenticationFilter;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
+
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(
+        JwtAuthenticationFilter jwtAuthenticationFilter
+    ) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+    @Bean
+    public FilterRegistrationBean<JwtAuthenticationFilter> jwtAuthenticationFilterRegistration(
+        JwtAuthenticationFilter filter
+    ) {
+        FilterRegistrationBean<JwtAuthenticationFilter> registration =
+            new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+        return registration;
+    }
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+
+        CorsConfiguration configuration = new CorsConfiguration();
+
+        configuration.setAllowedOrigins(List.of(
+            "http://localhost:4200",
+            "http://127.0.0.1:4200"
+        ));
+
+        configuration.setAllowedMethods(List.of(
+            "GET",
+            "POST",
+            "PUT",
+            "DELETE",
+            "OPTIONS"
+        ));
+
+        configuration.setAllowedHeaders(List.of(
+            "Authorization",
+            "Content-Type",
+            "Accept"
+        ));
+
+        configuration.setAllowCredentials(false);
+        configuration.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+        source.registerCorsConfiguration("/**", configuration);
+
+        return source;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+        HttpSecurity http
+    ) throws Exception {
+
+        http
+            .cors(Customizer.withDefaults())
+            .csrf(csrf -> csrf.disable())
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable())
+            .sessionManagement(session ->
+                session.sessionCreationPolicy(
+                    SessionCreationPolicy.STATELESS
+                )
+            )
+            .exceptionHandling(exception -> exception
+                .authenticationEntryPoint(
+                    new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)
+                )
+            )
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/login",
+                    "/api/auth/register"
+                ).permitAll()
+                .requestMatchers(
+                    HttpMethod.GET,
+                    "/api/auth/me"
+                ).authenticated()
+                .requestMatchers("/api/products/**").authenticated()
+                .anyRequest().denyAll()
+            )
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n========== 2. JWT FILTER ==========" -ForegroundColor Cyan
+
+========== 2. JWT FILTER ==========
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Get-Content ".\src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java"
+package PowerVisionAI.backend.security;
+
+import PowerVisionAI.backend.entity.User;
+import PowerVisionAI.backend.repository.UserRepository;
+import PowerVisionAI.backend.service.JwtService;
+
+import io.jsonwebtoken.JwtException;
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final UserRepository userRepository;
+
+    public JwtAuthenticationFilter(
+        JwtService jwtService,
+        UserRepository userRepository
+    ) {
+        this.jwtService = jwtService;
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    protected void doFilterInternal(
+        HttpServletRequest request,
+        HttpServletResponse response,
+        FilterChain filterChain
+    ) throws ServletException, IOException {
+
+        String authorizationHeader =
+            request.getHeader(HttpHeaders.AUTHORIZATION);
+
+        if (authorizationHeader == null
+                || !authorizationHeader.startsWith("Bearer ")) {
+            filterChain.doFilter(request, response);
+            return;
+        }
+
+        String token = authorizationHeader.substring(7).trim();
+
+        try {
+
+            if (token.isBlank()) {
+                unauthorized(response);
+                return;
+            }
+
+            String username = jwtService.extractUsername(token);
+
+            if (username == null || username.isBlank()) {
+                unauthorized(response);
+                return;
+            }
+
+            User user = userRepository
+                .findByUsernameIgnoreCase(username)
+                .filter(User::isEnabled)
+                .orElse(null);
+
+            if (user == null
+                    || !jwtService.isTokenValid(
+                        token,
+                        user.getUsername()
+                    )) {
+                unauthorized(response);
+                return;
+            }
+
+            if (SecurityContextHolder.getContext()
+                    .getAuthentication() == null) {
+
+                UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                        user.getUsername(),
+                        null,
+                        List.of()
+                    );
+
+                SecurityContextHolder.getContext()
+                    .setAuthentication(authentication);
+            }
+
+            filterChain.doFilter(request, response);
+
+        } catch (JwtException | IllegalArgumentException exception) {
+
+            unauthorized(response);
+        }
+    }
+
+    private void unauthorized(HttpServletResponse response)
+        throws IOException {
+
+        SecurityContextHolder.clearContext();
+
+        response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+        response.setContentType("application/json");
+        response.setCharacterEncoding("UTF-8");
+
+        response.getWriter().write(
+            "{\"message\":\"Invalid or expired bearer token.\"}"
+        );
+    }
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n========== 3. PRODUCT CONTROLLER ==========" -ForegroundColor Cyan
+
+========== 3. PRODUCT CONTROLLER ==========
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Get-ChildItem ".\src\main\java" -Recurse -Filter "ProductController.java" |
+ForEach-Object {
+    Write-Host "`nFILE: $($_.FullName)"
+    Get-Content $_.FullName
+}
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\controller\ProductController.java
+package PowerVisionAI.backend.product.controller;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.service.ProductService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<ProductResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String category,
+        @RequestParam(required = false) Boolean active
+    ) {
+        return service.getAll(search, category, active);
+    }
+
+    @GetMapping("/{id}")
+    public ProductResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponse create(
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n========== 4. PRODUCT SERVICE ==========" -ForegroundColor Cyan
+
+========== 4. PRODUCT SERVICE ==========
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Get-ChildItem ".\src\main\java" -Recurse -Filter "ProductService.java" |
+ForEach-Object {
+    Write-Host "`nFILE: $($_.FullName)"
+    Get-Content $_.FullName
+}
+
+FILE: C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\product\service\ProductService.java
+package PowerVisionAI.backend.product.service;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.entity.Product;
+import PowerVisionAI.backend.product.repository.ProductRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+@Transactional
+public class ProductService {
+
+    private final ProductRepository repository;
+
+    public ProductService(ProductRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProductResponse> getAll(
+        String search,
+        String category,
+        Boolean active
+    ) {
+        String cleanSearch =
+            search == null || search.isBlank() ? null : search.trim();
+
+        String cleanCategory =
+            category == null || category.isBlank()
+                || category.equalsIgnoreCase("All Categories")
+                ? null : category.trim();
+
+        return repository.searchProducts(
+            cleanSearch,
+            cleanCategory,
+            active
+        ).stream().map(ProductResponse::from).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ProductResponse getById(Long id) {
+        return ProductResponse.from(findProduct(id));
+    }
+
+    public ProductResponse create(ProductRequest request) {
+        validateSku(request.sku(), null);
+
+        Product product = new Product();
+        apply(product, request);
+
+        return ProductResponse.from(repository.save(product));
+    }
+
+    public ProductResponse update(Long id, ProductRequest request) {
+        Product product = findProduct(id);
+        validateSku(request.sku(), id);
+        apply(product, request);
+
+        return ProductResponse.from(repository.save(product));
+    }
+
+    public void delete(Long id) {
+        Product product = findProduct(id);
+        repository.delete(product);
+    }
+
+    private Product findProduct(Long id) {
+        return repository.findById(id)
+            .orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Product not found."
+            ));
+    }
+
+    private void validateSku(String sku, Long id) {
+        boolean exists = id == null
+            ? repository.existsBySkuIgnoreCase(sku)
+            : repository.existsBySkuIgnoreCaseAndIdNot(sku, id);
+
+        if (exists) {
+            throw new ResponseStatusException(
+                HttpStatus.CONFLICT,
+                "A product with this SKU already exists."
+            );
+        }
+    }
+
+    private void apply(Product product, ProductRequest request) {
+        product.setName(request.name().trim());
+        product.setSku(request.sku().trim());
+        product.setCategory(request.category().trim());
+        product.setCost(request.cost());
+        product.setSelling(request.selling());
+        product.setStock(request.stock());
+        product.setActive(request.active() == null || request.active());
+        product.setIcon(request.icon());
+    }
+}
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n========== 5. SECURITY ANNOTATIONS ==========" -ForegroundColor Cyan
+
+========== 5. SECURITY ANNOTATIONS ==========
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Get-ChildItem ".\src\main\java" -Recurse -Filter "*.java" |
+Select-String -Pattern "@PreAuthorize|@Secured|@RolesAllowed|@EnableMethodSecurity|SecurityFilterChain|requestMatchers" |
+ForEach-Object {
+    "$($_.Path):$($_.LineNumber): $($_.Line.Trim())"
+}
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:22: import org.springframework.security.web.SecurityFilterChain;
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:84: public SecurityFilterChain securityFilterChain(
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:104: .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:105: .requestMatchers(
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:110: .requestMatchers(
+C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\config\SecurityConfig.java:114: .requestMatchers("/api/products/**").authenticated()
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n========== 6. BACKEND STARTUP LOG ==========" -ForegroundColor Cyan
+
+========== 6. BACKEND STARTUP LOG ==========
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>$Log = Get-ChildItem "C:\Users\gowry\Desktop\PowerAI\qa-automation\reports" `
+    -Filter "BACKEND-START-*.log" |
+    Sort-Object LastWriteTime -Descending |
+    Select-Object -First 1
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>if ($Log) {
+    Write-Host "Log: $($Log.FullName)"
+    Get-Content $Log.FullName -Tail 100
+}
+Log: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\BACKEND-START-20261211-221511.log
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:133) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:371) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:130) ~[spring-tx-7.1.0.jar:7.1.0]
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:179) ~[spring-aop-7.1.0.jar:7.1.0]
+	at org.springframework.aop.framework.CglibAopProxy$DynamicAdvisedInterceptor.intercept(CglibAopProxy.java:738) ~[spring-aop-7.1.0.jar:7.1.0]
+	at PowerVisionAI.backend.product.service.ProductService$$SpringCGLIB$$0.getAll(<generated>) ~[classes/:na]
+	at PowerVisionAI.backend.product.controller.ProductController.getAll(ProductController.java:30) ~[classes/:na]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:565) ~[na:na]
+	at org.springframework.web.method.support.InvocableHandlerMethod.doInvoke(InvocableHandlerMethod.java:252) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.method.support.InvocableHandlerMethod.invokeForRequest(InvocableHandlerMethod.java:184) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.mvc.method.annotation.ServletInvocableHandlerMethod.invokeAndHandle(ServletInvocableHandlerMethod.java:117) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.invokeHandlerMethod(RequestMappingHandlerAdapter.java:938) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter.handleInternal(RequestMappingHandlerAdapter.java:857) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.mvc.method.AbstractHandlerMethodAdapter.handle(AbstractHandlerMethodAdapter.java:86) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:963) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:866) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1001) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at org.springframework.web.servlet.FrameworkServlet.doGet(FrameworkServlet.java:890) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:622) ~[tomcat-embed-core-11.0.27.jar:6.1]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:872) ~[spring-webmvc-7.1.0.jar:7.1.0]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:710) ~[tomcat-embed-core-11.0.27.jar:6.1]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:132) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:59) ~[tomcat-embed-websocket-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:131) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$2(FilterChainProxy.java:235) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:378) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:101) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:132) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.session.SessionManagementFilter.doFilter(SessionManagementFilter.java:86) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:101) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:181) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at PowerVisionAI.backend.security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:97) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:110) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:96) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.web.filter.CorsFilter.doFilterInternal(CorsFilter.java:91) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:91) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:76) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:387) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:237) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:195) ~[spring-security-web-7.2.0.jar:7.2.0]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.ServletRequestPathFilter.doFilter(ServletRequestPathFilter.java:52) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.CompositeFilter$VirtualFilterChain.doFilter(CompositeFilter.java:136) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.CompositeFilter.doFilter(CompositeFilter.java:74) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.security.config.annotation.web.configuration.WebSecurityConfiguration$CompositeFilterChainProxy.doFilter(WebSecurityConfiguration.java:317) ~[spring-security-config-7.2.0.jar:7.2.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:355) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:272) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.RequestContextFilter.doFilterInternal(RequestContextFilter.java:100) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.FormContentFilter.doFilterInternal(FormContentFilter.java:93) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:199) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-7.1.0.jar:7.1.0]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:111) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:164) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:77) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:540) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:86) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:71) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:347) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:411) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:71) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1308) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:2202) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:74) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:947) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:481) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:74) ~[tomcat-embed-core-11.0.27.jar:11.0.27]
+	at java.base/java.lang.Thread.run(Thread.java:1474) ~[na:na]
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;a9f9ecda-bd49-4eec-8330-fed7c6c92204PS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261211222547
+**********************

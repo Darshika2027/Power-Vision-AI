@@ -1,0 +1,8 @@
+===== PRODUCT API 401 DIAGNOSTIC =====
+
+===== C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\PRODUCT-401-LOGS.txt =====
+
+> qa-automation\reports\PRODUCT-401-LOGS.txt:1:===== PRODUCT API 401 DIAGNOSTIC =====
+
+
+

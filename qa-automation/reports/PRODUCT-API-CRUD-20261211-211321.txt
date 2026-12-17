@@ -1,0 +1,10 @@
+PRODUCT API CRUD AUTOMATED TEST
+Date: 12/11/2026 21:13:21
+Backend: http://localhost:8080/api
+----------------------------------------
+[PASS] Login API : JWT access token received.
+[FAIL] CRUD Workflow : The remote server returned an error: (401) Unauthorized.
+----------------------------------------
+Passed: 1
+Failed: 1
+Completed: 12/11/2026 21:13:59
