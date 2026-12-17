@@ -1,5 +1,6 @@
 ﻿<div class="dashboard">
 
+  <!-- SIDEBAR -->
   <aside class="sidebar">
 
     <div class="brand">
@@ -26,7 +27,7 @@
       <a class="nav-link"><span>✧</span> AI Smart Search <small>AI</small></a>
 
       <p class="nav-heading">INVENTORY & PURCHASING</p>
-      <a class="nav-link"><span>♙</span> Inventory & Racks</a>
+      <a class="nav-link"><span>▤</span> Inventory & Racks</a>
       <a class="nav-link"><span>▣</span> Goods Receiving</a>
       <a class="nav-link"><span>↕</span> Stock Movements</a>
       <a class="nav-link"><span>⚠</span> Low Stock Alerts</a>
@@ -38,102 +39,217 @@
       <a class="nav-link"><span>♙</span> Customers</a>
 
     </nav>
+
+    <div class="sidebar-footer">
+      <span class="online-dot"></span>
+      System Online
+    </div>
+
   </aside>
 
+  <!-- MAIN AREA -->
   <main class="main-area">
 
     <header class="topbar">
-      <button class="menu-button">☰</button>
+
+      <button class="menu-button" type="button">☰</button>
 
       <div class="top-brand">
         <strong>PowerVision AI <span>✦</span></strong>
-        <small>Intelligent retail command centre · UI prototype</small>
+        <small>Intelligent retail command centre</small>
       </div>
 
       <div class="global-search">
         <span>⌕</span>
-        <input placeholder="Search products, SKU, invoice, customer...">
+        <input
+          type="text"
+          placeholder="Search products, SKU, invoice, customer..."
+          aria-label="Global search">
         <kbd>Ctrl K</kbd>
       </div>
 
-      <button class="notification">♧<span>3</span></button>
+      <button class="notification" type="button" aria-label="Notifications">
+        ♧<span>3</span>
+      </button>
 
       <div class="manager">
         <div class="manager-avatar">✦</div>
         <strong>Manager ▾</strong>
       </div>
+
     </header>
 
     <section class="content">
 
+      <!-- PAGE HEADING -->
       <div class="page-heading">
+
         <div>
-          <p class="eyebrow">POWER VISION ENGINEERING · BUSINESS MANAGEMENT</p>
+          <p class="eyebrow">
+            POWER VISION ENGINEERING · BUSINESS MANAGEMENT
+          </p>
+
           <h1>Product Catalogue</h1>
-          <p class="subtitle">Manage electrical products, categories, pricing and identifiers.</p>
+
+          <p class="subtitle">
+            Manage electrical products, categories, pricing and identifiers.
+          </p>
         </div>
 
-        <button class="add-button" (click)="addProduct()">
+        <button
+          class="add-button"
+          type="button"
+          [disabled]="isSaving"
+          (click)="addProduct()">
+
           <span>＋</span> Add New Product
+
         </button>
+
       </div>
 
+      <!-- STATISTICS -->
       <div class="stats-grid">
 
         <div class="stat-card">
-          <h2>{{ products.length.toLocaleString() }}</h2>
-          <p>Catalogue items · demo</p>
+          <div class="stat-icon purple">▦</div>
+          <div>
+            <h2>{{ products.length.toLocaleString() }}</h2>
+            <p>Catalogue items</p>
+          </div>
         </div>
 
         <div class="stat-card">
-          <h2>{{ activeCount.toLocaleString() }}</h2>
-          <p>Active products</p>
+          <div class="stat-icon green">✓</div>
+          <div>
+            <h2>{{ activeCount.toLocaleString() }}</h2>
+            <p>Active products</p>
+          </div>
         </div>
 
         <div class="stat-card">
-          <h2>{{ inactiveCount.toLocaleString() }}</h2>
-          <p>Inactive products</p>
+          <div class="stat-icon orange">◉</div>
+          <div>
+            <h2>{{ inactiveCount.toLocaleString() }}</h2>
+            <p>Inactive products</p>
+          </div>
         </div>
 
         <div class="stat-card">
-          <h2>{{ categoryCount }}</h2>
-          <p>Sample categories</p>
+          <div class="stat-icon blue">◇</div>
+          <div>
+            <h2>{{ categoryCount }}</h2>
+            <p>Product categories</p>
+          </div>
         </div>
 
       </div>
 
+      <!-- SUCCESS MESSAGE -->
+      <div class="message success-message" *ngIf="successMessage">
+        <span>✓</span> {{ successMessage }}
+      </div>
+
+      <!-- ERROR MESSAGE -->
+      <div class="message error-message" *ngIf="errorMessage">
+        <span>⚠</span> {{ errorMessage }}
+      </div>
+
+      <!-- CATALOGUE -->
       <section class="catalogue-card">
 
-        <h3>Product Catalogue</h3>
+        <div class="catalogue-header">
 
+          <div>
+            <h3>Product Catalogue</h3>
+            <p>Search and manage your registered products.</p>
+          </div>
+
+          <span class="live-indicator">
+            <span></span> Live Catalogue
+          </span>
+
+        </div>
+
+        <!-- FILTERS -->
         <div class="filters">
 
-          <input
-            type="text"
-            class="search-input"
-            placeholder="Search by name, SKU or category..."
-            [(ngModel)]="searchText">
+          <div class="search-box">
+            <span>⌕</span>
 
-          <select [(ngModel)]="categoryFilter">
+            <input
+              type="text"
+              [(ngModel)]="searchText"
+              placeholder="Search by product name, SKU or category..."
+              aria-label="Search products">
+
+            <button
+              *ngIf="searchText"
+              type="button"
+              (click)="searchText = ''"
+              aria-label="Clear search">
+              ✕
+            </button>
+          </div>
+
+          <select
+            [(ngModel)]="categoryFilter"
+            aria-label="Filter by category">
+
             <option>All Categories</option>
-            <option *ngFor="let category of categories">{{ category }}</option>
+
+            <option *ngFor="let category of categories">
+              {{ category }}
+            </option>
+
           </select>
 
-          <select [(ngModel)]="statusFilter">
+          <select
+            [(ngModel)]="statusFilter"
+            aria-label="Filter by status">
+
             <option>All Status</option>
             <option>Active</option>
             <option>Inactive</option>
+
           </select>
 
-          <button class="ai-button" (click)="searchText = searchText.trim()">
-            ✧ &nbsp; AI Search
+          <button
+            class="clear-button"
+            type="button"
+            (click)="searchText = ''; categoryFilter = 'All Categories'; statusFilter = 'All Status'">
+
+            Clear Filters
+
           </button>
 
         </div>
 
-        <div class="table-wrapper">
+        <!-- RESULTS INFO -->
+        <div class="results-info">
+
+          <span>
+            Showing <strong>{{ filteredProducts.length }}</strong>
+            of <strong>{{ products.length }}</strong> products
+          </span>
+
+          <span *ngIf="isLoading" class="loading-label">
+            Loading products...
+          </span>
+
+        </div>
+
+        <!-- LOADING STATE -->
+        <div class="loading-state" *ngIf="isLoading">
+          <div class="loader"></div>
+          <p>Loading product catalogue...</p>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-wrapper" *ngIf="!isLoading">
 
           <table>
+
             <thead>
               <tr>
                 <th>PRODUCT / SKU</th>
@@ -152,57 +268,163 @@
 
                 <td>
                   <div class="product-info">
-                    <div class="product-icon">{{ product.icon }}</div>
+
+                    <div class="product-icon">
+                      {{ product.icon || '📦' }}
+                    </div>
+
                     <div>
                       <strong>{{ product.name }}</strong>
                       <small>{{ product.sku }}</small>
                     </div>
+
                   </div>
                 </td>
 
-                <td>{{ product.category }}</td>
+                <td>
+                  <span class="category-badge">
+                    {{ product.category }}
+                  </span>
+                </td>
+
                 <td>{{ formatPrice(product.cost) }}</td>
-                <td>{{ formatPrice(product.selling) }}</td>
-                <td>{{ product.stock }}</td>
+
+                <td class="selling-price">
+                  {{ formatPrice(product.selling) }}
+                </td>
 
                 <td>
-                  <span class="status" [class.inactive]="!product.active">
+                  <span
+                    class="stock-value"
+                    [class.low-stock]="product.stock <= 5"
+                    [class.out-stock]="product.stock === 0">
+
+                    {{ product.stock }}
+
+                  </span>
+                </td>
+
+                <td>
+                  <span
+                    class="status"
+                    [class.active-status]="product.active"
+                    [class.inactive-status]="!product.active">
+
+                    <span class="status-dot"></span>
                     {{ product.active ? 'Active' : 'Inactive' }}
+
                   </span>
                 </td>
 
                 <td>
                   <div class="actions">
-                    <button (click)="editProduct(product)">Edit</button>
-                    <button (click)="locateProduct(product)">Locate</button>
+
+                    <button
+                      type="button"
+                      class="edit-button"
+                      [disabled]="isSaving"
+                      (click)="editProduct(product)">
+                      Edit
+                    </button>
+
+                    <button
+                      type="button"
+                      class="locate-button"
+                      (click)="locateProduct(product)">
+                      Locate
+                    </button>
+
+                    <button
+                      type="button"
+                      class="delete-button"
+                      [disabled]="isSaving"
+                      (click)="deleteProduct(product)">
+                      Delete
+                    </button>
+
                   </div>
                 </td>
 
               </tr>
 
-              <tr *ngIf="filteredProducts.length === 0">
-                <td colspan="7" class="empty-state">
-                  No products found.
+              <!-- EMPTY STATE -->
+              <tr *ngIf="filteredProducts.length === 0 && !errorMessage">
+
+                <td colspan="7">
+
+                  <div class="empty-state">
+                    <div class="empty-icon">⌕</div>
+                    <h3>No products found</h3>
+                    <p>
+                      No matching products were found.
+                      Try another product name, SKU or category.
+                    </p>
+
+                    <button
+                      type="button"
+                      (click)="searchText = ''; categoryFilter = 'All Categories'; statusFilter = 'All Status'">
+
+                      Clear Filters
+
+                    </button>
+                  </div>
+
                 </td>
+
+              </tr>
+
+              <!-- API ERROR EMPTY STATE -->
+              <tr *ngIf="products.length === 0 && errorMessage">
+
+                <td colspan="7">
+                  <div class="empty-state">
+                    <div class="empty-icon">⚠</div>
+                    <h3>Unable to display products</h3>
+                    <p>Check the backend connection and try again.</p>
+
+                    <button type="button" (click)="loadProducts()">
+                      Retry
+                    </button>
+                  </div>
+                </td>
+
               </tr>
 
             </tbody>
+
           </table>
 
         </div>
 
+        <!-- FOOTER -->
         <div class="table-footer">
-          Showing {{ filteredProducts.length }} of {{ products.length }} products
+
+          <span>
+            Showing {{ filteredProducts.length }} of
+            {{ products.length }} products
+          </span>
+
+          <button
+            type="button"
+            class="refresh-button"
+            [disabled]="isLoading"
+            (click)="loadProducts()">
+
+            ↻ Refresh
+
+          </button>
+
         </div>
 
       </section>
 
       <footer class="footer">
         POWER VISION AI · PRODUCT MANAGEMENT
-        <span>System UI Prototype</span>
+        <span>Product Catalogue</span>
       </footer>
 
     </section>
+
   </main>
 
 </div>
