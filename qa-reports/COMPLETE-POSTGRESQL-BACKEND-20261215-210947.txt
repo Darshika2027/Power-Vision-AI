@@ -1,0 +1,68 @@
+﻿
+========== POSTGRESQL 18 CLIENT ==========
+PSQL: psql (PostgreSQL) 18.6
+
+========== POSTGRESQL SERVICES ==========
+postgresql-x64-15 : Running
+postgresql-x64-18 : Running
+5432 PID: 6568
+5432 SERVICE: 
+
+========== DATABASE CONNECTION ==========
+powervision_ai_db|postgres|PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35229, 64-bit
+3
+DATABASE EXIT CODE: 0
+
+========== BACKEND CONFIGURATION ==========
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=<REDACTED>
+
+========== BACKEND PORT 8080 ==========
+Backend is not running on port 8080
+
+========== MAVEN REGRESSION TESTS ==========
+MAVEN EXIT CODE: 0
+
+========== GIT STATUS ==========
+BRANCH: sprint-1-qa-testing
+HEAD: 629ed53
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-ACTUAL-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/BACKEND-SECURITY-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-TRACE-STARTUP-20261215-153126.log.err
+?? qa-reports/DATABASE-BACKEND-DIAGNOSTIC-20261215-155141.txt
+?? qa-reports/FINAL-BACKEND-QA-20261215-194924.txt
+?? qa-reports/FINAL-BACKEND-TRACE-20261215-194924.err
+?? qa-reports/FINAL-BACKEND-TRACE-RUNNER-20261215-194924.cmd
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145740.txt
+?? qa-reports/POST-401-RECHECK-20261215-145314.txt
+?? qa-reports/POST-401-RESULT-20261215-145216.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POST401-CORRECT-RESULT-20261215-152907.txt
+?? qa-reports/POST401-CORRECT-RUNNER-20261215-152907.cmd
+?? qa-reports/POST401-DIAGNOSTIC-20261215-150112.txt
+?? qa-reports/POST401-NEXT-DIAGNOSTIC-20261215-184546.txt
+?? qa-reports/POST401-RUNTIME-LOG-CAPTURE-20261215-192822.txt
+?? qa-reports/POST401-SECURITY-DEEP-REVIEW-20261215-185122.txt
+?? qa-reports/POST401-TRACE-20261215-150353.log.err
+?? qa-reports/POST401-TRACE-RESULT-20261215-150353.txt
+?? qa-reports/POST401-TRACE-RESULT-20261215-152425.txt
+?? qa-reports/POST401-TRACE-RUNNER-20261215-152425.cmd
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+
+========== REPORT FILES ==========
+MAVEN LOG: C:\Users\gowry\Desktop\PowerAI\qa-reports\MAVEN-20261215-210947.log
+REPORT: C:\Users\gowry\Desktop\PowerAI\qa-reports\COMPLETE-POSTGRESQL-BACKEND-20261215-210947.txt

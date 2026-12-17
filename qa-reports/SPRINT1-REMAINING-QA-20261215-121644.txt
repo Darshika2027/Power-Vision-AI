@@ -1,0 +1,16 @@
+﻿POWER VISION AI - SPRINT 1 QA REPORT
+Date: 12/15/2026 12:20:31
+Branch: sprint-1-qa-testing
+
+Total tests: 6
+Passed: 5
+Failed: 1
+
+DETAILED RESULTS
+================
+[PASSED] Git branch - sprint-1-qa-testing
+[PASSED] Git source safety - Non-report changes: 0
+[PASSED] Maven clean test - Exit code: 0
+[PASSED] PostgreSQL port 5432 - localhost:5432
+[PASSED] Backend port 8080 - Spring Boot runtime availability
+[FAILED] Login API - HTTP 401; JWT extracted: False

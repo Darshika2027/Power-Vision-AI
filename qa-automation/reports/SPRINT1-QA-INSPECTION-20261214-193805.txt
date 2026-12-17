@@ -1,0 +1,598 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214193805
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 12720
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\SPRINT1-QA-INSPECTION-20261214-193805.txt
+
+===== 1. GIT BRANCH AND STATUS =====
+
+
+
+===== 2. BACKEND DTO FILES =====
+
+--- backend\src\main\java\PowerVisionAI\backend\product\dto\ProductRequest.java ---
+package PowerVisionAI.backend.product.dto;
+
+import jakarta.validation.constraints.*;
+import java.math.BigDecimal;
+
+public record ProductRequest(
+
+    @NotBlank
+    @Size(max = 150)
+    String name,
+
+    @NotBlank
+    @Size(max = 60)
+    String sku,
+
+    @NotBlank
+    @Size(max = 80)
+    String category,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal cost,
+
+    @NotNull
+    @DecimalMin("0.00")
+    @Digits(integer = 10, fraction = 2)
+    BigDecimal selling,
+
+    @NotNull
+    @Min(0)
+    Integer stock,
+
+    Boolean active,
+
+    @Size(max = 30)
+    String icon
+) {}
+
+--- backend\src\main\java\PowerVisionAI\backend\supplier\dto\SupplierRequest.java ---
+package PowerVisionAI.backend.supplier.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+public class SupplierRequest {
+
+    @NotBlank(message = "Supplier name is required")
+    @Size(max = 150)
+    private String name;
+
+    @NotBlank(message = "Location is required")
+    @Size(max = 100)
+    private String location;
+
+    @NotBlank(message = "Telephone is required")
+    @Size(max = 30)
+    private String telephone;
+
+    @Email(message = "Invalid email address")
+    @Size(max = 150)
+    private String email;
+
+    @Size(max = 500)
+    private String address;
+
+    @Min(value = 0, message = "Products cannot be negative")
+    private Integer products = 0;
+
+    @Pattern(regexp = "Active|Inactive",
+        message = "Status must be Active or Inactive")
+    private String status = "Active";
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getLocation() { return location; }
+    public void setLocation(String location) { this.location = location; }
+
+    public String getTelephone() { return telephone; }
+    public void setTelephone(String telephone) { this.telephone = telephone; }
+
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+
+    public String getAddress() { return address; }
+    public void setAddress(String address) { this.address = address; }
+
+    public Integer getProducts() { return products; }
+    public void setProducts(Integer products) { this.products = products; }
+
+    public String getStatus() { return status; }
+    public void setStatus(String status) { this.status = status; }
+}
+
+===== 3. LOGIN CONTROLLER AND REQUEST DTO =====
+
+--- C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\controller\AuthController.java ---
+package PowerVisionAI.backend.controller;
+
+import PowerVisionAI.backend.dto.auth.LoginRequest;
+import PowerVisionAI.backend.dto.auth.LoginResponse;
+import PowerVisionAI.backend.dto.auth.RegistrationRequest;
+import PowerVisionAI.backend.dto.auth.RegistrationResponse;
+import PowerVisionAI.backend.service.UserLoginService;
+import PowerVisionAI.backend.service.UserRegistrationService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final UserLoginService userLoginService;
+    private final UserRegistrationService userRegistrationService;
+
+    public AuthController(
+        UserLoginService userLoginService,
+        UserRegistrationService userRegistrationService
+    ) {
+        this.userLoginService = userLoginService;
+        this.userRegistrationService = userRegistrationService;
+    }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> register(
+        @Valid @RequestBody RegistrationRequest request
+    ) {
+        try {
+            RegistrationResponse response =
+                userRegistrationService.register(request);
+
+            return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(response);
+
+        } catch (IllegalArgumentException exception) {
+            return ResponseEntity
+                .status(HttpStatus.CONFLICT)
+                .body(Map.of("message", exception.getMessage()));
+        }
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(
+        @Valid @RequestBody LoginRequest request
+    ) {
+        try {
+            LoginResponse response = userLoginService.login(
+                request.username(),
+                request.password()
+            );
+
+            return ResponseEntity.ok(response);
+
+        } catch (BadCredentialsException exception) {
+            return ResponseEntity
+                .status(HttpStatus.UNAUTHORIZED)
+                .body(Map.of(
+                    "message",
+                    "Invalid username/email or password."
+                ));
+        }
+    }
+}
+
+--- C:\Users\gowry\Desktop\PowerAI\backend\src\main\java\PowerVisionAI\backend\dto\auth\LoginRequest.java ---
+package PowerVisionAI.backend.dto.auth;
+
+import jakarta.validation.constraints.NotBlank;
+
+public record LoginRequest(
+
+    @NotBlank(message = "Username or email is required.")
+    String username,
+
+    @NotBlank(message = "Password is required.")
+    String password
+
+) {
+}
+
+===== 4. API CONTROLLERS =====
+
+--- backend\src\main\java\PowerVisionAI\backend\product\controller\ProductController.java ---
+package PowerVisionAI.backend.product.controller;
+
+import PowerVisionAI.backend.product.dto.ProductRequest;
+import PowerVisionAI.backend.product.dto.ProductResponse;
+import PowerVisionAI.backend.product.service.ProductService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/products")
+public class ProductController {
+
+    private final ProductService service;
+
+    public ProductController(ProductService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<ProductResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String category,
+        @RequestParam(required = false) Boolean active
+    ) {
+        return service.getAll(search, category, active);
+    }
+
+    @GetMapping("/{id}")
+    public ProductResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductResponse create(
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public ProductResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody ProductRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+--- backend\src\main\java\PowerVisionAI\backend\supplier\controller\SupplierController.java ---
+package PowerVisionAI.backend.supplier.controller;
+
+import PowerVisionAI.backend.supplier.dto.SupplierRequest;
+import PowerVisionAI.backend.supplier.dto.SupplierResponse;
+import PowerVisionAI.backend.supplier.service.SupplierService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api/suppliers")
+public class SupplierController {
+
+    private final SupplierService service;
+
+    public SupplierController(SupplierService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public List<SupplierResponse> getAll(
+        @RequestParam(required = false) String search,
+        @RequestParam(required = false) String status
+    ) {
+        return service.getAll(search, status);
+    }
+
+    @GetMapping("/{id}")
+    public SupplierResponse getById(@PathVariable Long id) {
+        return service.getById(id);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public SupplierResponse create(
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.create(request);
+    }
+
+    @PutMapping("/{id}")
+    public SupplierResponse update(
+        @PathVariable Long id,
+        @Valid @RequestBody SupplierRequest request
+    ) {
+        return service.update(id, request);
+    }
+
+    @PatchMapping("/{id}/status")
+    public SupplierResponse changeStatus(
+        @PathVariable Long id,
+        @RequestBody Map<String, String> body
+    ) {
+        return service.changeStatus(id, body.get("status"));
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        service.delete(id);
+    }
+}
+
+===== 5. DATABASE CONFIGURATION (SECRETS MASKED) =====
+
+--- backend\src\main\resources\application.properties ---
+spring.application.name=powervision-ai
+
+spring.datasource.url=${DB_URL:jdbc:postgresql://localhost:5432/powervision_ai_db}
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password= [MASKED]
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.format_sql=true
+
+# JWT configuration
+app.jwt.secret= [MASKED]
+app.jwt.expiration-ms=${JWT_EXPIRATION_MS:900000}
+
+===== 6. FRONTEND CONFIGURATION =====
+
+--- frontend\src\app\products\product.service.ts ---
+import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { AuthService } from '../features/auth/services/auth.service';
+
+export interface Product {
+  id: number;
+  name: string;
+  sku: string;
+  category: string;
+  cost: number;
+  selling: number;
+  stock: number;
+  active: boolean;
+  icon: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface ProductRequest {
+  name: string;
+  sku: string;
+  category: string;
+  cost: number;
+  selling: number;
+  stock: number;
+  active: boolean;
+  icon: string;
+}
+
+@Injectable({ providedIn: 'root' })
+export class ProductService {
+  private readonly http = inject(HttpClient);
+  private readonly authService = inject(AuthService);
+  private readonly apiUrl = 'http://localhost:8080/api/products';
+
+  private getHeaders(): HttpHeaders | null {
+    const token = this.authService.getAccessToken();
+    if (!token) return null;
+
+    return new HttpHeaders({
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      Accept: 'application/json'
+    });
+  }
+
+  private authenticationError<T>(): Observable<T> {
+    return throwError(() => new Error('Please log in before accessing products.'));
+  }
+
+  getAll(search?: string, category?: string, active?: boolean): Observable<Product[]> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product[]>();
+
+    let params = new HttpParams();
+    if (search?.trim()) params = params.set('search', search.trim());
+    if (category?.trim()) params = params.set('category', category.trim());
+    if (active !== undefined) params = params.set('active', String(active));
+
+    return this.http.get<Product[]>(this.apiUrl, { headers, params });
+  }
+
+  getById(id: number): Observable<Product> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product>();
+    return this.http.get<Product>(`${this.apiUrl}/${id}`, { headers });
+  }
+
+  create(request: ProductRequest): Observable<Product> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product>();
+    return this.http.post<Product>(this.apiUrl, request, { headers });
+  }
+
+  update(id: number, request: ProductRequest): Observable<Product> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<Product>();
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, request, { headers });
+  }
+
+  delete(id: number): Observable<void> {
+    const headers = this.getHeaders();
+    if (!headers) return this.authenticationError<void>();
+    return this.http.delete<void>(`${this.apiUrl}/${id}`, { headers });
+  }
+}
+
+--- frontend\src\app\features\auth\services\auth.service.ts ---
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+export interface LoginRequest {
+  username: string;
+[Sensitive line omitted]
+}
+
+export interface LoginResponse {
+  id: number;
+  fullName: string;
+  username: string;
+  email: string;
+[Sensitive line omitted]
+[Sensitive line omitted]
+  expiresInSeconds: number;
+}
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+
+  private readonly http = inject(HttpClient);
+
+  private readonly apiUrl = 'http://localhost:8080/api/auth';
+
+  login(
+    credentials: LoginRequest,
+    rememberMe: boolean
+  ): Observable<LoginResponse> {
+
+    return this.http.post<LoginResponse>(
+      `${this.apiUrl}/login`,
+      credentials
+    ).pipe(
+      tap(response => {
+[Sensitive line omitted]
+[Sensitive line omitted]
+          rememberMe
+        );
+      })
+    );
+  }
+
+[Sensitive line omitted]
+[Sensitive line omitted]
+    rememberMe: boolean
+  ): void {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+[Sensitive line omitted]
+[Sensitive line omitted]
+
+    if (rememberMe) {
+[Sensitive line omitted]
+    } else {
+[Sensitive line omitted]
+    }
+  }
+
+[Sensitive line omitted]
+
+    if (typeof window === 'undefined') {
+      return null;
+    }
+
+[Sensitive line omitted]
+[Sensitive line omitted]
+  }
+
+  logout(): void {
+
+    if (typeof window === 'undefined') {
+      return;
+    }
+
+[Sensitive line omitted]
+[Sensitive line omitted]
+  }
+}
+
+--- frontend\package.json ---
+{
+  "name": "frontend",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@11.20.0",
+  "dependencies": {
+    "@angular/common": "^22.2.0",
+    "@angular/compiler": "^22.2.0",
+    "@angular/core": "^22.2.0",
+    "@angular/forms": "^22.2.0",
+    "@angular/platform-browser": "^22.2.0",
+    "@angular/router": "^22.2.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.2.6",
+    "@angular/cli": "^22.2.6",
+    "@angular/compiler-cli": "^22.2.0",
+    "jsdom": "^30.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "vitest": "^5.0.0"
+  }
+}
+
+===== 7. BACKEND TEST INVENTORY =====
+
+
+===== 8. RUNNING SERVICES =====
+Port 8080 : NOT LISTENING
+Port 4200 : RUNNING
+Port 5432 : RUNNING
+
+===== 9. DATABASE ENVIRONMENT STATUS =====
+DB_PASSWORD: NOT SET
+
+===== INSPECTION COMPLETED =====
+Report: C:\Users\gowry\Desktop\PowerAI\qa-automation\reports\SPRINT1-QA-INSPECTION-20261214-193805.txt
+**********************
+Windows PowerShell transcript end
+End time: 20261214193809
+**********************

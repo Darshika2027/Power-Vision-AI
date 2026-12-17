@@ -1,0 +1,167 @@
+============================================================
+ POWER VISION AI - COMPLETE QA EXECUTION
+ Date: 12/15/2026 21:56:19
+ Project: C:\Users\gowry\Desktop\PowerAI
+============================================================
+
+[01] PROJECT STRUCTURE
+[PASS] Project root 
+[PASS] Found: C:\Users\gowry\Desktop\PowerAI\backend 
+[PASS] Found: C:\Users\gowry\Desktop\PowerAI\frontend 
+[PASS] Found: C:\Users\gowry\Desktop\PowerAI\backend\pom.xml 
+[PASS] Found: C:\Users\gowry\Desktop\PowerAI\frontend\package.json 
+
+[02] GIT SAFETY
+[PASS] Git branch sprint-1-qa-testing
+
+--- EXISTING GIT CHANGES ---
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-ACTUAL-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/BACKEND-SECURITY-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-TRACE-STARTUP-20261215-153126.log.err
+?? qa-reports/COMPLETE-BACKEND-SOURCE-20261215-213317.txt
+?? qa-reports/COMPLETE-POSTGRESQL-BACKEND-20261215-210947.txt
+?? qa-reports/COMPLETE-QA-20261215-215617.txt
+?? qa-reports/DATABASE-BACKEND-DIAGNOSTIC-20261215-155141.txt
+?? qa-reports/DYNAMIC-SOURCE-REVIEW-20261215-212302.txt
+?? qa-reports/FINAL-BACKEND-QA-20261215-194924.txt
+?? qa-reports/FINAL-BACKEND-TRACE-20261215-194924.err
+?? qa-reports/FINAL-BACKEND-TRACE-RUNNER-20261215-194924.cmd
+?? qa-reports/FINAL-SOURCE-REVIEW-20261215-211454.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145740.txt
+?? qa-reports/POST-401-RECHECK-20261215-145314.txt
+?? qa-reports/POST-401-RESULT-20261215-145216.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POST401-CORRECT-RESULT-20261215-152907.txt
+?? qa-reports/POST401-CORRECT-RUNNER-20261215-152907.cmd
+?? qa-reports/POST401-DIAGNOSTIC-20261215-150112.txt
+?? qa-reports/POST401-NEXT-DIAGNOSTIC-20261215-184546.txt
+?? qa-reports/POST401-RUNTIME-LOG-CAPTURE-20261215-192822.txt
+?? qa-reports/POST401-SECURITY-DEEP-REVIEW-20261215-185122.txt
+?? qa-reports/POST401-TRACE-20261215-150353.log.err
+?? qa-reports/POST401-TRACE-RESULT-20261215-150353.txt
+?? qa-reports/POST401-TRACE-RESULT-20261215-152425.txt
+?? qa-reports/POST401-TRACE-RUNNER-20261215-152425.cmd
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+[PASS] Git status 
+
+[03] JAVA AND MAVEN
+java version "25.0.1" 2025-10-21 LTS
+Java(TM) SE Runtime Environment (build 25.0.1+8-LTS-27)
+Java HotSpot(TM) 64-Bit Server VM (build 25.0.1+8-LTS-27, mixed mode, sharing)
+[PASS] Java availability 
+
+Running Maven clean test...
+[PASS] Maven test lifecycle 
+
+[04] BACKEND SOURCE INSPECTION
+[PASS] Source exists: src\main\java\PowerVisionAI\backend\config\SecurityConfig.java 
+[PASS] Source exists: src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java 
+[PASS] Source exists: src\main\java\PowerVisionAI\backend\service\JwtService.java 
+[PASS] Source exists: src\main\java\PowerVisionAI\backend\product\controller\ProductController.java 
+[PASS] Source exists: src\main\java\PowerVisionAI\backend\supplier\controller\SupplierController.java 
+
+[05] BACKEND SERVER
+[FAIL] Backend HTTP availability Unable to connect to the remote server
+
+[06] AUTHENTICATION AND JWT
+
+[07] AUTHORIZATION
+
+[08] PRODUCT AND SUPPLIER GET TESTS
+
+[09] POST VALIDATION AND 401 INVESTIGATION
+
+[10] PRODUCT CRUD
+
+[11] SUPPLIER CRUD
+
+[12] CORS TEST
+[WARN] CORS preflight Unable to connect to the remote server
+
+[13] POSTGRESQL
+[PASS] PostgreSQL 18 service 
+[PASS] PostgreSQL client 
+Database connection check is not run automatically.
+No database password is read or stored by this script.
+
+[14] ANGULAR FRONTEND
+
+Node version:
+
+NPM version:
+
+Running npm build...
+[PASS] Angular production build 
+[WARN] Frontend E2E script No test:e2e script configured.
+
+[15] FRONTEND SERVER
+[WARN] Angular server Frontend server is not available on port 4200.
+
+[16] SELENIUM
+[PASS] Selenium project files 10 matching files found.
+
+[17] FINAL GIT STATUS
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-ACTUAL-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/BACKEND-SECURITY-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-TRACE-STARTUP-20261215-153126.log.err
+?? qa-reports/COMPLETE-BACKEND-SOURCE-20261215-213317.txt
+?? qa-reports/COMPLETE-POSTGRESQL-BACKEND-20261215-210947.txt
+?? qa-reports/COMPLETE-QA-20261215-215617.txt
+?? qa-reports/DATABASE-BACKEND-DIAGNOSTIC-20261215-155141.txt
+?? qa-reports/DYNAMIC-SOURCE-REVIEW-20261215-212302.txt
+?? qa-reports/FINAL-BACKEND-QA-20261215-194924.txt
+?? qa-reports/FINAL-BACKEND-TRACE-20261215-194924.err
+?? qa-reports/FINAL-BACKEND-TRACE-RUNNER-20261215-194924.cmd
+?? qa-reports/FINAL-SOURCE-REVIEW-20261215-211454.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145740.txt
+?? qa-reports/POST-401-RECHECK-20261215-145314.txt
+?? qa-reports/POST-401-RESULT-20261215-145216.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POST401-CORRECT-RESULT-20261215-152907.txt
+?? qa-reports/POST401-CORRECT-RUNNER-20261215-152907.cmd
+?? qa-reports/POST401-DIAGNOSTIC-20261215-150112.txt
+?? qa-reports/POST401-NEXT-DIAGNOSTIC-20261215-184546.txt
+?? qa-reports/POST401-RUNTIME-LOG-CAPTURE-20261215-192822.txt
+?? qa-reports/POST401-SECURITY-DEEP-REVIEW-20261215-185122.txt
+?? qa-reports/POST401-TRACE-20261215-150353.log.err
+?? qa-reports/POST401-TRACE-RESULT-20261215-150353.txt
+?? qa-reports/POST401-TRACE-RESULT-20261215-152425.txt
+?? qa-reports/POST401-TRACE-RUNNER-20261215-152425.cmd
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+[PASS] Final Git inspection 
+
+============================================================
+ FINAL QA SUMMARY
+============================================================
+PASSED   : 19
+FAILED   : 1
+WARNINGS : 3
+TOTAL    : 23
+REPORT: C:\Users\gowry\Desktop\PowerAI\qa-reports\COMPLETE-QA-20261215-215617.txt
+============================================================

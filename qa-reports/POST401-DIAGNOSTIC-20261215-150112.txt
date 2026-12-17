@@ -1,0 +1,239 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261215150112
+Username: RATHNADIVAKARA\gowry
+RunAs User: RATHNADIVAKARA\gowry
+Configuration Name: 
+Machine: RATHNADIVAKARA (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\System.Sav\Microsoft VS Code\c1c08d4bc3\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 24676
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-DIAGNOSTIC-20261215-150112.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "`n============================================" -ForegroundColor Cyan
+
+============================================
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host " POWER VISION AI - POST 401 FINAL DIAGNOSTIC"
+ POWER VISION AI - POST 401 FINAL DIAGNOSTIC
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Write-Host "============================================" -ForegroundColor Cyan
+============================================
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI\x5cbackend;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI\backend> ]633;B
+PS>Set-Location $Root
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n[1/6] CHECK JAVA AND MAVEN" -ForegroundColor Yellow
+
+[1/6] CHECK JAVA AND MAVEN
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>java -version
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if (Test-Path "$Backend\mvnw.cmd") {
+    Set-Location $Backend
+    .\mvnw.cmd clean test
+    $MavenExit = $LASTEXITCODE
+    Write-Host "MAVEN EXIT CODE: $MavenExit"
+    Set-Location $Root
+} else {
+    Write-Host "Maven wrapper not found."
+    $MavenExit = -1
+}
+
+MAVEN EXIT CODE: 0
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n[2/6] CHECK BACKEND PORT" -ForegroundColor Yellow
+
+[2/6] CHECK BACKEND PORT
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Listener = Get-NetTCPConnection -LocalPort 8080 -State Listen -ErrorAction SilentlyContinue
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>if ($Listener) {
+    Write-Host "Backend port 8080 is LISTENING."
+    $Listener | Select-Object LocalAddress, LocalPort, OwningProcess
+} else {
+    Write-Host "Backend port 8080 is NOT LISTENING."
+}
+Backend port 8080 is LISTENING.
+
+LocalAddress LocalPort OwningProcess
+------------ --------- -------------
+::                8080          5256
+
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n[3/6] CHECK GIT STATUS" -ForegroundColor Yellow
+
+[3/6] CHECK GIT STATUS
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>git status --short
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>git branch --show-current
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>git log -1 --oneline
+
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n[4/6] CHECK API WITHOUT EXPOSING TOKEN" -ForegroundColor Yellow
+
+[4/6] CHECK API WITHOUT EXPOSING TOKEN
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$BaseUrl = "http://localhost:8080"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$LoginUrl = "$BaseUrl/api/auth/login"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Email = Read-Host "Enter login email/username"
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$PasswordSecure = Read-Host "Enter password" -AsSecureString
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Password = [Runtime.InteropServices.Marshal]::PtrToStringAuto(
+    [Runtime.InteropServices.Marshal]::SecureStringToBSTR($PasswordSecure)
+)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>try {
+    $LoginBody = @{
+        email = $Email
+        username = $Email
+        password = $Password
+    } | ConvertTo-Json
+
+    $LoginResponse = Invoke-RestMethod `
+        -Uri $LoginUrl `
+        -Method POST `
+        -ContentType "application/json" `
+        -Body $LoginBody `
+        -ErrorAction Stop
+
+    $Token = $LoginResponse.token
+    if (-not $Token) { $Token = $LoginResponse.accessToken }
+
+    if ($Token) {
+        Write-Host "LOGIN: SUCCESS" -ForegroundColor Green
+        $Headers = @{ Authorization = "Bearer $Token" }
+
+        foreach ($Path in @(
+            "/api/auth/me",
+            "/api/products",
+            "/api/suppliers"
+        )) {
+            try {
+                $Response = Invoke-WebRequest `
+                    -Uri "$BaseUrl$Path" `
+                    -Headers $Headers `
+                    -Method GET `
+                    -UseBasicParsing `
+                    -ErrorAction Stop
+                Write-Host "GET $Path : $([int]$Response.StatusCode)"
+            } catch {
+                $Status = $_.Exception.Response.StatusCode.value__
+                Write-Host "GET $Path : $Status"
+            }
+        }
+
+        foreach ($Test in @(
+            @{ Path = "/api/products"; Body = "{}" },
+            @{ Path = "/api/suppliers"; Body = "{}" }
+        )) {
+            try {
+                $Response = Invoke-WebRequest `
+                    -Uri "$BaseUrl$($Test.Path)" `
+                    -Headers $Headers `
+                    -Method POST `
+                    -ContentType "application/json" `
+                    -Body $Test.Body `
+                    -UseBasicParsing `
+                    -ErrorAction Stop
+                Write-Host "POST $($Test.Path) : $([int]$Response.StatusCode)"
+            } catch {
+                $Status = $_.Exception.Response.StatusCode.value__
+                Write-Host "POST $($Test.Path) : $Status"
+                if ($_.ErrorDetails.Message) {
+                    Write-Host "Response: $($_.ErrorDetails.Message)"
+                }
+            }
+        }
+    } else {
+        Write-Host "LOGIN response did not contain a recognized token field."
+        $LoginResponse | ConvertTo-Json -Depth 5
+    }
+} catch {
+    Write-Host "LOGIN FAILED: $($_.Exception.Message)" -ForegroundColor Red
+} finally {
+    $Password = $null
+    $Token = $null
+    $Headers = $null
+}
+LOGIN: SUCCESS
+GET /api/auth/me : 200
+GET /api/products : 200
+GET /api/suppliers : 200
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+POST /api/products : 401
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (401) Unauthorized."
+POST /api/suppliers : 401
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n[5/6] SOURCE FILE CHECK" -ForegroundColor Yellow
+
+[5/6] SOURCE FILE CHECK
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>$Files = @(
+    "src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java",
+    "src\main\java\PowerVisionAI\backend\config\SecurityConfig.java",
+    "src\main\java\PowerVisionAI\backend\service\JwtService.java"
+)
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>foreach ($File in $Files) {
+    $FullPath = Join-Path $Backend $File
+    if (Test-Path $FullPath) {
+        Write-Host "FOUND: $File"
+    } else {
+        Write-Host "MISSING: $File"
+    }
+}
+FOUND: src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+FOUND: src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+FOUND: src\main\java\PowerVisionAI\backend\service\JwtService.java
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "`n[6/6] FINAL SUMMARY" -ForegroundColor Yellow
+
+[6/6] FINAL SUMMARY
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Maven exit code: $MavenExit"
+Maven exit code: 0
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "Report: $Report"
+Report: C:\Users\gowry\Desktop\PowerAI\qa-reports\POST401-DIAGNOSTIC-20261215-150112.txt
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No Java source files were modified."
+No Java source files were modified.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Write-Host "No Git commit or push was performed."
+No Git commit or push was performed.
+]633;D;0]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+]633;D]633;A]633;P;Cwd=C:\x5cUsers\x5cgowry\x5cDesktop\x5cPowerAI;8c2cb7d4-46dc-4f53-b812-b1b38d51a8fcPS C:\Users\gowry\Desktop\PowerAI> ]633;B
+PS>Stop-Transcript
+**********************
+Windows PowerShell transcript end
+End time: 20261215150219
+**********************

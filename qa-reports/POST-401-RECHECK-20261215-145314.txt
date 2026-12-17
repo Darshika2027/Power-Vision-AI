@@ -1,0 +1,46 @@
+POWER VISION AI - POST 401 RECHECK
+Generated: 12/15/2026 14:53:15
+JWT token itself is not recorded.
+
+TEST: GET Auth Me with JWT
+STATUS: 200
+RESPONSE: {"username":"Darshika Rathnadivakara"}
+
+TEST: GET Products with JWT
+STATUS: 200
+RESPONSE: []
+
+TEST: GET Suppliers with JWT
+STATUS: 200
+RESPONSE: [{"address":"Colombo, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test1@example.com","id":4,"location":"Colombo","name":"Test Electrical Supplier","products":25,"status":"Active","telephone":"0771234567","updatedAt":"2026-12-12T10:45:34.674948"},{"address":"Kandy, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test2@example.com","id":5,"location":"Kandy","name":"Test Power Tools Supplier","products":40,"status":"Active","telephone":"0712345678","updatedAt":"2026-12-12T10:45:34.674948"},{"address":"Matale, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test3@example.com","id":6,"location":"Matale","name":"Test Wiring Supplier","products":15,"status":"Inactive","telephone":"0761234567","updatedAt":"2026-12-12T10:45:34.674948"}]
+
+TEST: POST Products with JWT
+STATUS: 401
+RESPONSE: 
+
+TEST: POST Suppliers with JWT
+STATUS: 401
+RESPONSE: 
+
+TEST: POST Products without JWT
+STATUS: 401
+RESPONSE: 
+
+TEST: POST Suppliers without JWT
+STATUS: 401
+RESPONSE: 
+
+========== SUMMARY ==========
+
+Test                       Status
+----                       ------
+GET Auth Me with JWT          200
+GET Products with JWT         200
+GET Suppliers with JWT        200
+POST Products with JWT        401
+POST Suppliers with JWT       401
+POST Products without JWT     401
+POST Suppliers without JWT    401
+
+
+

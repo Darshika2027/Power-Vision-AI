@@ -1,0 +1,203 @@
+﻿=====================================================================
+POWER VISION AI - FINAL BACKEND QA REPORT
+=====================================================================
+
+Date: 12/15/2026 19:51:20
+Project: C:\Users\gowry\Desktop\PowerAI
+Branch: sprint-1-qa-testing
+Commit: 629ed53
+
+RESULT SUMMARY
+PASS: 15
+FAIL: 2
+WARN: 3
+
+MAVEN SUMMARY
+Total: 28
+Passed: 28
+Failures: 0
+Errors: 0
+Skipped: 0
+
+API / QA RESULTS
+PASS | Project validation | C:\Users\gowry\Desktop\PowerAI
+INFO | Git branch | sprint-1-qa-testing
+INFO | Git HEAD | 629ed53
+PASS | Existing backend process | Checked and stopped if necessary
+PASS | PostgreSQL service | Running
+PASS | Database environment | Configured for child backend process
+PASS | Backend launch | Runner PID 19696
+PASS | Backend startup | Port 8080 responding
+PASS | JWT login | Token received; hidden from report
+PASS | GET Auth Me | HTTP=200 Expected=200
+PASS | GET Products | HTTP=200 Expected=200
+PASS | GET Suppliers | HTTP=200 Expected=200
+FAIL | POST Empty Products | HTTP=401 Expected=400/422
+FAIL | POST Empty Suppliers | HTTP=401 Expected=400/422
+PASS | OPTIONS Products CORS | HTTP=200 Expected=200/204
+PASS | Source inspection | src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+PASS | Source inspection | src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+WARN | Source inspection | Missing src\main\java\PowerVisionAI\backend\security\JwtService.java
+WARN | Source inspection | Missing src\main\java\PowerVisionAI\backend\controller\ProductController.java
+WARN | Source inspection | Missing src\main\java\PowerVisionAI\backend\controller\SupplierController.java
+PASS | Security trace capture | 40 matching lines
+PASS | Maven regression tests | Exit code 0
+
+DETAILED INSPECTION
+TEST: GET Auth Me
+METHOD: GET
+PATH: /api/auth/me
+HTTP: 200
+RESPONSE: {"username":"Darshika Rathnadivakara"}
+
+TEST: GET Products
+METHOD: GET
+PATH: /api/products
+HTTP: 200
+RESPONSE: []
+
+TEST: GET Suppliers
+METHOD: GET
+PATH: /api/suppliers
+HTTP: 200
+RESPONSE: [{"address":"Colombo, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test1@example.com","id":4,"location":"Colombo","name":"Test Electrical Supplier","products":25,"status":"Active","telephone":"0771234567","updatedAt":"2026-12-12T10:45:34.674948"},{"address":"Kandy, Sri Lanka","createdAt":"2026-12-12T10:45:34.674948","email":"test2@example.com","id":5,"location":"Kandy","name":"Test
+
+TEST: POST Empty Products
+METHOD: POST
+PATH: /api/products
+HTTP: 401
+RESPONSE: 
+
+TEST: POST Empty Suppliers
+METHOD: POST
+PATH: /api/suppliers
+HTTP: 401
+RESPONSE: 
+
+TEST: OPTIONS Products CORS
+METHOD: OPTIONS
+PATH: /api/products
+HTTP: 200
+RESPONSE: 
+
+SOURCE FILE: src\main\java\PowerVisionAI\backend\config\SecurityConfig.java
+LINE 100: .authenticationEntryPoint(
+LINE 105: .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+LINE 106: .requestMatchers(
+LINE 110: ).permitAll()
+LINE 111: .requestMatchers(
+LINE 114: ).authenticated()
+LINE 115: .requestMatchers("/api/products/**").authenticated()
+LINE 116: .requestMatchers("/api/suppliers/**").authenticated()
+LINE 117: .anyRequest().denyAll()
+SOURCE FILE: src\main\java\PowerVisionAI\backend\security\JwtAuthenticationFilter.java
+LINE 46: protected void doFilterInternal(
+LINE 66: || !authorizationHeader.startsWith("Bearer ")) {
+LINE 69: "JWT SKIPPED | Method={} | URI={} | Reason=Missing bearer header",
+LINE 118: boolean valid = jwtService.isTokenValid(
+LINE 153: "JWT AUTHENTICATED | Method={} | URI={} | Authenticated={} | Authorities={}",
+LINE 156: authentication != null && authentication.isAuthenticated(),
+LINE 188: "{\"message\":\"Invalid or expired bearer token.\"}"
+SECURITY TRACE MATCHES:
+2026-12-15T19:49:57.698+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-1] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=false
+2026-12-15T19:49:57.711+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-1] o.s.s.w.a.ExceptionTranslationFilter     : Sending AnonymousAuthenticationToken [Principal=anonymousUser, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=0:0:0:0:0:0:0:1, SessionId=null], Granted Authorities=[ROLE_ANONYMOUS]] to authentication entry point since access is denied
+org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+2026-12-15T19:50:25.772+05:30 DEBUG 9228 --- [powervision-ai] [nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Securing POST /api/auth/login
+2026-12-15T19:50:25.776+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-2] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/auth/login | AuthorizationHeaderPresent=false
+2026-12-15T19:50:25.779+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-2] estMatcherDelegatingAuthorizationManager : Authorizing POST /api/auth/login
+2026-12-15T19:50:25.779+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-2] estMatcherDelegatingAuthorizationManager : Checking authorization on POST /api/auth/login using org.springframework.security.authorization.SingleResultAuthorizationManager@324a9772
+2026-12-15T19:50:25.780+05:30 DEBUG 9228 --- [powervision-ai] [nio-8080-exec-2] o.s.security.web.FilterChainProxy        : Secured POST /api/auth/login
+2026-12-15T19:50:26.643+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-6] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/auth/me | AuthorizationHeaderPresent=true
+2026-12-15T19:50:26.700+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-6] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=GET | URI=/api/auth/me
+2026-12-15T19:50:26.746+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-6] P.b.security.JwtAuthenticationFilter     : JWT VALIDATION | Method=GET | URI=/api/auth/me | UserFound=true | TokenValid=true
+2026-12-15T19:50:26.749+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-6] P.b.security.JwtAuthenticationFilter     : JWT AUTHENTICATED | Method=GET | URI=/api/auth/me | Authenticated=true | Authorities=0
+2026-12-15T19:50:26.831+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-4] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/products | AuthorizationHeaderPresent=true
+2026-12-15T19:50:26.833+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-4] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=GET | URI=/api/products
+2026-12-15T19:50:26.839+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-4] P.b.security.JwtAuthenticationFilter     : JWT VALIDATION | Method=GET | URI=/api/products | UserFound=true | TokenValid=true
+2026-12-15T19:50:26.841+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-4] P.b.security.JwtAuthenticationFilter     : JWT AUTHENTICATED | Method=GET | URI=/api/products | Authenticated=true | Authorities=0
+2026-12-15T19:50:26.900+05:30  INFO 9228 --- [powervision-ai] [io-8080-exec-10] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=GET | URI=/api/suppliers | AuthorizationHeaderPresent=true
+2026-12-15T19:50:26.901+05:30  INFO 9228 --- [powervision-ai] [io-8080-exec-10] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=GET | URI=/api/suppliers
+2026-12-15T19:50:26.910+05:30  INFO 9228 --- [powervision-ai] [io-8080-exec-10] P.b.security.JwtAuthenticationFilter     : JWT VALIDATION | Method=GET | URI=/api/suppliers | UserFound=true | TokenValid=true
+2026-12-15T19:50:26.912+05:30  INFO 9228 --- [powervision-ai] [io-8080-exec-10] P.b.security.JwtAuthenticationFilter     : JWT AUTHENTICATED | Method=GET | URI=/api/suppliers | Authenticated=true | Authorities=0
+2026-12-15T19:50:26.978+05:30 DEBUG 9228 --- [powervision-ai] [nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Securing POST /api/products
+2026-12-15T19:50:26.982+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-3] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/products | AuthorizationHeaderPresent=true
+2026-12-15T19:50:26.983+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-3] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=POST | URI=/api/products
+2026-12-15T19:50:26.989+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-3] P.b.security.JwtAuthenticationFilter     : JWT VALIDATION | Method=POST | URI=/api/products | UserFound=true | TokenValid=true
+2026-12-15T19:50:26.990+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-3] P.b.security.JwtAuthenticationFilter     : JWT AUTHENTICATED | Method=POST | URI=/api/products | Authenticated=true | Authorities=0
+2026-12-15T19:50:26.994+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-3] estMatcherDelegatingAuthorizationManager : Authorizing POST /api/products
+2026-12-15T19:50:26.994+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-3] estMatcherDelegatingAuthorizationManager : Checking authorization on POST /api/products using org.springframework.security.authorization.AuthenticatedAuthorizationManager@1a549726
+2026-12-15T19:50:26.995+05:30 DEBUG 9228 --- [powervision-ai] [nio-8080-exec-3] o.s.security.web.FilterChainProxy        : Secured POST /api/products
+2026-12-15T19:50:27.070+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-3] o.s.s.w.a.ExceptionTranslationFilter     : Sending AnonymousAuthenticationToken [Principal=anonymousUser, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=0:0:0:0:0:0:0:1, SessionId=null], Granted Authorities=[ROLE_ANONYMOUS]] to authentication entry point since access is denied
+org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+2026-12-15T19:50:27.089+05:30 DEBUG 9228 --- [powervision-ai] [nio-8080-exec-7] o.s.security.web.FilterChainProxy        : Securing POST /api/suppliers
+2026-12-15T19:50:27.092+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-7] P.b.security.JwtAuthenticationFilter     : JWT CHECK | Method=POST | URI=/api/suppliers | AuthorizationHeaderPresent=true
+2026-12-15T19:50:27.093+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-7] P.b.security.JwtAuthenticationFilter     : JWT SUBJECT EXTRACTED | Method=POST | URI=/api/suppliers
+2026-12-15T19:50:27.098+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-7] P.b.security.JwtAuthenticationFilter     : JWT VALIDATION | Method=POST | URI=/api/suppliers | UserFound=true | TokenValid=true
+2026-12-15T19:50:27.099+05:30  INFO 9228 --- [powervision-ai] [nio-8080-exec-7] P.b.security.JwtAuthenticationFilter     : JWT AUTHENTICATED | Method=POST | URI=/api/suppliers | Authenticated=true | Authorities=0
+2026-12-15T19:50:27.106+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-7] estMatcherDelegatingAuthorizationManager : Authorizing POST /api/suppliers
+2026-12-15T19:50:27.106+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-7] estMatcherDelegatingAuthorizationManager : Checking authorization on POST /api/suppliers using org.springframework.security.authorization.AuthenticatedAuthorizationManager@b073a76
+2026-12-15T19:50:27.107+05:30 DEBUG 9228 --- [powervision-ai] [nio-8080-exec-7] o.s.security.web.FilterChainProxy        : Secured POST /api/suppliers
+2026-12-15T19:50:27.137+05:30 TRACE 9228 --- [powervision-ai] [nio-8080-exec-7] o.s.s.w.a.ExceptionTranslationFilter     : Sending AnonymousAuthenticationToken [Principal=anonymousUser, Credentials=[PROTECTED], Authenticated=true, Details=WebAuthenticationDetails [RemoteIpAddress=0:0:0:0:0:0:0:1, SessionId=null], Granted Authorities=[ROLE_ANONYMOUS]] to authentication entry point since access is denied
+org.springframework.security.authorization.AuthorizationDeniedException: Access Denied
+SUREFIRE TOTAL: 28
+SUREFIRE PASSED: 28
+SUREFIRE FAILURES: 0
+SUREFIRE ERRORS: 0
+SUREFIRE SKIPPED: 0
+GIT BRANCH: sprint-1-qa-testing
+GIT HEAD: 629ed53
+GIT STATUS:
+ M backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java
+?? backend/src/main/java/PowerVisionAI/backend/security/JwtAuthenticationFilter.java.backup-POST401
+?? qa-automation/reports/SPRINT1-QA-INSPECTION-20261214-193805.txt
+?? qa-reports/BACKEND-ACTUAL-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-POST-401-LOGS.txt
+?? qa-reports/BACKEND-SECURITY-SOURCE-REVIEW.txt
+?? qa-reports/BACKEND-TRACE-STARTUP-20261215-153126.log.err
+?? qa-reports/DATABASE-BACKEND-DIAGNOSTIC-20261215-155141.txt
+?? qa-reports/FINAL-BACKEND-TRACE-20261215-194924.err
+?? qa-reports/FINAL-BACKEND-TRACE-RUNNER-20261215-194924.cmd
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135229.txt
+?? qa-reports/JWT-DIAGNOSTIC-20261215-135358.txt
+?? qa-reports/POST-401-FINAL-DIAGNOSTIC.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145607.txt
+?? qa-reports/POST-401-FULL-DIAGNOSTIC-20261215-145740.txt
+?? qa-reports/POST-401-RECHECK-20261215-145314.txt
+?? qa-reports/POST-401-RESULT-20261215-145216.txt
+?? qa-reports/POST-401-RUNTIME-FINAL.txt
+?? qa-reports/POST-401-SOURCE-INSPECTION.txt
+?? qa-reports/POST401-CORRECT-RESULT-20261215-152907.txt
+?? qa-reports/POST401-CORRECT-RUNNER-20261215-152907.cmd
+?? qa-reports/POST401-DIAGNOSTIC-20261215-150112.txt
+?? qa-reports/POST401-NEXT-DIAGNOSTIC-20261215-184546.txt
+?? qa-reports/POST401-RUNTIME-LOG-CAPTURE-20261215-192822.txt
+?? qa-reports/POST401-SECURITY-DEEP-REVIEW-20261215-185122.txt
+?? qa-reports/POST401-TRACE-20261215-150353.log.err
+?? qa-reports/POST401-TRACE-RESULT-20261215-150353.txt
+?? qa-reports/POST401-TRACE-RESULT-20261215-152425.txt
+?? qa-reports/POST401-TRACE-RUNNER-20261215-152425.cmd
+?? qa-reports/POWER-VISION-AI-COMPLETE-BACKEND-SOURCE.txt
+?? qa-reports/SPRINT1-COMPLETE-QA-20261215-115746.txt
+?? qa-reports/SPRINT1-FINAL-QA-20261215-124843.txt
+?? qa-reports/SPRINT1-REMAINING-QA-20261215-121644.txt
+?? qa-reports/SPRINT1-TRANSCRIPT-20261215-121644.txt
+
+LOG FILES
+Backend trace: C:\Users\gowry\Desktop\PowerAI\qa-reports\FINAL-BACKEND-TRACE-20261215-194924.log
+Backend error: C:\Users\gowry\Desktop\PowerAI\qa-reports\FINAL-BACKEND-TRACE-20261215-194924.err
+Maven tests: C:\Users\gowry\Desktop\PowerAI\qa-reports\FINAL-MAVEN-REGRESSION-20261215-194924.log
+
+SAFETY
+No Java source files modified.
+No intentional database record creation/update.
+No Git commit or push performed.
+No password or JWT token included.
+
+IMPORTANT
+A PASS for Maven tests does not automatically mean POST 401 is fixed.
+POST validation should return 400/422 for empty JSON after successful authentication.
+Root cause must be confirmed from security trace before any source-code fix.
+
+=====================================================================
+END OF REPORT
+=====================================================================
