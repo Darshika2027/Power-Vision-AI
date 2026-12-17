@@ -11,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
-import java.util.Locale;
 
 @Service
 @Transactional
@@ -28,15 +27,18 @@ public class SupplierService {
         String search,
         String status
     ) {
-        return repository.findAll().stream()
-            .filter(s -> search == null || search.isBlank()
-                || s.getName().toLowerCase(Locale.ROOT)
-                    .contains(search.trim().toLowerCase(Locale.ROOT))
-                || s.getLocation().toLowerCase(Locale.ROOT)
-                    .contains(search.trim().toLowerCase(Locale.ROOT)))
-            .filter(s -> status == null || status.isBlank()
+        String cleanSearch =
+            search == null || search.isBlank() ? "" : search.trim();
+
+        String cleanStatus =
+            status == null || status.isBlank()
                 || status.equalsIgnoreCase("All Status")
-                || s.getStatus().equalsIgnoreCase(status))
+                ? null : status.trim();
+
+        return repository.searchSuppliers(
+            cleanSearch,
+            cleanStatus
+        ).stream()
             .map(SupplierResponse::new)
             .toList();
     }
@@ -50,6 +52,7 @@ public class SupplierService {
         Supplier supplier = new Supplier();
         applyRequest(supplier, request);
         supplier.setStatus("Active");
+
         return new SupplierResponse(repository.save(supplier));
     }
 
@@ -74,6 +77,7 @@ public class SupplierService {
 
         Supplier supplier = findSupplier(id);
         supplier.setStatus(status);
+
         return new SupplierResponse(repository.save(supplier));
     }
 
@@ -90,12 +94,16 @@ public class SupplierService {
             ));
     }
 
-    private void applyRequest(Supplier supplier, SupplierRequest request) {
+    private void applyRequest(
+        Supplier supplier,
+        SupplierRequest request
+    ) {
         supplier.setName(request.getName().trim());
         supplier.setLocation(request.getLocation().trim());
         supplier.setTelephone(request.getTelephone().trim());
         supplier.setEmail(clean(request.getEmail()));
         supplier.setAddress(clean(request.getAddress()));
+
         supplier.setProducts(
             request.getProducts() == null ? 0 : request.getProducts()
         );
