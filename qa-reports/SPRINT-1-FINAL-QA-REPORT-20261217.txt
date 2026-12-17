@@ -1,0 +1,129 @@
+﻿POWER VISION AI
+SPRINT 1 - FINAL QUALITY ASSURANCE REPORT
+============================================================
+
+Project: Power Vision AI
+Sprint: Sprint 1
+Report Date: 17 December 2026
+QA Environment: Local Development Environment
+
+1. QA OBJECTIVE
+------------------------------------------------------------
+Validate the backend connectivity, authentication,
+JWT authorization, Product APIs and Supplier APIs.
+
+2. TESTING ENVIRONMENT
+------------------------------------------------------------
+Backend: Spring Boot
+Backend URL: http://localhost:8080
+Database: PostgreSQL 18
+Database Name: powervision_ai_db
+Frontend: Angular
+API Testing: PowerShell Invoke-WebRequest
+
+3. BACKEND CONNECTIVITY
+------------------------------------------------------------
+Test: Backend Port 8080
+Result: PASS
+Evidence: TCP connection successful.
+
+4. AUTHENTICATION AND AUTHORIZATION
+------------------------------------------------------------
+POST /api/auth/login
+Result: PASS - HTTP 200
+
+JWT Token Generation
+Result: PASS - Access token received
+
+GET /api/auth/me with valid JWT
+Result: PASS - HTTP 200
+
+GET /api/auth/me without token
+Result: PASS - HTTP 401 as expected.
+
+GET /api/products without token
+Result: PASS - HTTP 401 as expected.
+
+GET /api/suppliers without token
+Result: PASS - HTTP 401 as expected.
+
+GET /api/products with invalid JWT
+Result: PASS - HTTP 401 as expected.
+
+5. PRODUCT API TESTING
+------------------------------------------------------------
+GET /api/products
+Result: PASS - HTTP 200
+
+Product Search Filter
+Result: PASS - HTTP 200
+
+Product Category Filter
+Result: PASS - HTTP 200
+
+6. SUPPLIER API TESTING
+------------------------------------------------------------
+GET /api/suppliers
+Result: PASS - HTTP 200
+
+Supplier Search Filter
+Result: PASS - HTTP 200
+
+Supplier Status Filter
+Result: PASS - HTTP 200
+
+7. LIVE API TEST EXECUTION SUMMARY
+------------------------------------------------------------
+Total Tests: 14
+Passed: 14
+Failed: 0
+Skipped: 0
+
+Pass Rate: 100%
+
+Evidence File:
+LIVE-API-QA-FIXED-20261217-174936.txt
+
+8. ADDITIONAL PREVIOUSLY RECORDED QA EVIDENCE
+------------------------------------------------------------
+The previous QA execution recorded:
+- Maven test lifecycle: BUILD SUCCESS
+- Backend test count: 28
+- Angular production build: successful
+- Angular bundle budget warnings were reported.
+
+These are historical results from the previous QA execution,
+not a new execution performed by this report.
+
+9. SCOPE LIMITATIONS
+------------------------------------------------------------
+This live API execution tested read-only GET operations
+and the authentication login operation.
+
+It did not perform:
+- Product creation, update or deletion.
+- Supplier creation, update or deletion.
+- Full database CRUD verification.
+- Complete browser-based end-to-end testing.
+- Production deployment testing.
+
+HTTP 200 responses confirm endpoint availability.
+They do not independently prove that every returned
+business record or filter result is correct.
+
+10. FINAL QA CONCLUSION
+------------------------------------------------------------
+All 14 executed live backend API checks passed.
+
+No failures or skipped tests were recorded in this
+live API execution.
+
+Sprint 1 live backend API testing is PASSED based on
+the recorded execution evidence.
+
+Further CRUD and end-to-end testing should be conducted
+as separate test activities.
+
+============================================================
+END OF SPRINT 1 QA REPORT
+============================================================
