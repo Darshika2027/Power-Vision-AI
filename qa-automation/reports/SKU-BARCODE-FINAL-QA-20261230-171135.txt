@@ -1,0 +1,8 @@
+[PASS] Authentication
+[PASS] Initial product records Count=1
+[PASS] Temporary product creation ID=5
+[PASS] Real SKU lookup
+[PASS] Barcode lookup API
+[PASS] Temporary product cleanup
+[PASS] Existing product record count preserved Count=1
+[PASS] Angular production build

@@ -13,95 +13,75 @@ import { Product, ProductRequest, ProductService } from './product.service';
   styleUrl: './products.component.scss'
 })
 export class ProductsComponent implements OnInit {
-
-  private readonly productService = inject(ProductService);
+  private readonly service = inject(ProductService);
 
   searchText = '';
+  lookupCode = '';
   categoryFilter = 'All Categories';
   statusFilter = 'All Status';
-
   products: Product[] = [];
-
+  lookupProduct: Product | null = null;
   isLoading = false;
   isSaving = false;
-
   errorMessage = '';
   successMessage = '';
 
-  ngOnInit(): void {
-    this.loadProducts();
-  }
+  ngOnInit(): void { this.loadProducts(); }
 
   loadProducts(): void {
     this.isLoading = true;
-    this.errorMessage = '';
-
-    this.productService.getAll()
+    this.service.getAll()
       .pipe(finalize(() => this.isLoading = false))
       .subscribe({
-        next: products => {
-          this.products = products;
-        },
-        error: error => {
-          this.handleError(error, 'Unable to load products.');
-        }
+        next: data => this.products = data,
+        error: e => this.handleError(e, 'Unable to load products.')
       });
   }
 
+  lookup(): void {
+    if (!this.lookupCode.trim()) {
+      this.errorMessage = 'Enter a SKU or barcode.';
+      return;
+    }
+    this.errorMessage = '';
+    this.lookupProduct = null;
+    this.service.lookup(this.lookupCode)
+      .subscribe({
+        next: product => this.lookupProduct = product,
+        error: e => this.handleError(e, 'No matching product found.')
+      });
+  }
+
+  onBarcodeKey(event: KeyboardEvent): void {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      this.lookup();
+    }
+  }
+
   get categories(): string[] {
-    return [
-      ...new Set(
-        this.products
-          .map(product => product.category?.trim())
-          .filter((category): category is string => !!category)
-      )
-    ].sort((a, b) => a.localeCompare(b));
+    return [...new Set(this.products.map(p => p.category).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b));
   }
 
   get filteredProducts(): Product[] {
-    const search = this.searchText.trim().toLowerCase();
-
-    return this.products.filter(product => {
-
-      const matchesSearch =
-        !search ||
-        product.name.toLowerCase().includes(search) ||
-        product.sku.toLowerCase().includes(search) ||
-        product.category.toLowerCase().includes(search);
-
-      const matchesCategory =
-        this.categoryFilter === 'All Categories' ||
-        product.category === this.categoryFilter;
-
-      const matchesStatus =
-        this.statusFilter === 'All Status' ||
-        (this.statusFilter === 'Active' && product.active) ||
-        (this.statusFilter === 'Inactive' && !product.active);
-
-      return matchesSearch && matchesCategory && matchesStatus;
-    });
+    const q = this.searchText.trim().toLowerCase();
+    return this.products.filter(p =>
+      (!q || [p.name, p.sku, p.barcode ?? '', p.category]
+        .some(v => v.toLowerCase().includes(q))) &&
+      (this.categoryFilter === 'All Categories' || p.category === this.categoryFilter) &&
+      (this.statusFilter === 'All Status' ||
+        (this.statusFilter === 'Active' && p.active) ||
+        (this.statusFilter === 'Inactive' && !p.active))
+    );
   }
 
-  get activeCount(): number {
-    return this.products.filter(product => product.active).length;
-  }
-
-  get inactiveCount(): number {
-    return this.products.filter(product => !product.active).length;
-  }
-
-  get categoryCount(): number {
-    return this.categories.length;
-  }
-
+  get activeCount(): number { return this.products.filter(p => p.active).length; }
+  get inactiveCount(): number { return this.products.filter(p => !p.active).length; }
+  get categoryCount(): number { return this.categories.length; }
   get selectedCategoryCount(): number {
-    if (this.categoryFilter === 'All Categories') {
-      return this.products.length;
-    }
-
-    return this.products.filter(
-      product => product.category === this.categoryFilter
-    ).length;
+    return this.categoryFilter === 'All Categories' ? this.products.length :
+      this.products.filter(p => p.category === this.categoryFilter).length;
   }
 
   clearFilters(): void {
@@ -109,158 +89,93 @@ export class ProductsComponent implements OnInit {
     this.categoryFilter = 'All Categories';
     this.statusFilter = 'All Status';
   }
-
-  clearCategoryFilter(): void {
-    this.categoryFilter = 'All Categories';
-  }
+  clearCategoryFilter(): void { this.categoryFilter = 'All Categories'; }
 
   addProduct(): void {
-    const name = window.prompt('Enter product name:');
+    const name = window.prompt('Product name:');
     if (!name?.trim()) return;
-
-    const sku = window.prompt('Enter unique product SKU:');
+    const sku = window.prompt('Unique SKU:');
     if (!sku?.trim()) return;
-
-    const category = window.prompt('Enter category:', 'Accessories');
+    const barcode = window.prompt('Barcode (optional):') || '';
+    const category = window.prompt('Category:', 'Accessories');
     if (!category?.trim()) return;
-
-    const cost = Number(window.prompt('Enter cost price:', '0'));
-    const selling = Number(window.prompt('Enter selling price:', '0'));
-    const stock = Number(window.prompt('Enter stock quantity:', '0'));
-
-    if (
-      !Number.isFinite(cost) ||
-      !Number.isFinite(selling) ||
-      !Number.isInteger(stock) ||
-      cost < 0 ||
-      selling < 0 ||
-      stock < 0
-    ) {
+    const cost = Number(window.prompt('Cost price:', '0'));
+    const selling = Number(window.prompt('Selling price:', '0'));
+    const stock = Number(window.prompt('Stock quantity:', '0'));
+    if (![cost, selling, stock].every(Number.isFinite) ||
+        !Number.isInteger(stock) || cost < 0 || selling < 0 || stock < 0) {
       window.alert('Enter valid non-negative prices and stock.');
       return;
     }
-
     const request: ProductRequest = {
-      name: name.trim(),
-      sku: sku.trim(),
-      category: category.trim(),
-      cost,
-      selling,
-      stock,
-      active: true,
-      icon: '📦'
+      name: name.trim(), sku: sku.trim(), barcode: barcode.trim() || null,
+      category: category.trim(), cost, selling, stock,
+      active: true, icon: '📦'
     };
-
     this.isSaving = true;
-    this.errorMessage = '';
-    this.successMessage = '';
-
-    this.productService.create(request)
-      .pipe(finalize(() => this.isSaving = false))
+    this.service.create(request).pipe(finalize(() => this.isSaving = false))
       .subscribe({
-        next: product => {
-          this.products = [product, ...this.products];
+        next: p => {
+          this.products = [p, ...this.products];
           this.successMessage = 'Product created successfully.';
         },
-        error: error => {
-          this.handleError(error, 'Unable to create product.');
-        }
+        error: e => this.handleError(e, 'Unable to create product.')
       });
   }
 
-  editProduct(product: Product): void {
-    const newName = window.prompt(
-      'Edit product name:',
-      product.name
-    );
-
-    if (!newName?.trim()) return;
-
+  editProduct(p: Product): void {
+    const name = window.prompt('Edit product name:', p.name);
+    if (!name?.trim()) return;
+    const sku = window.prompt('Edit SKU:', p.sku);
+    if (!sku?.trim()) return;
+    const barcode = window.prompt('Edit barcode (optional):', p.barcode ?? '');
     const request: ProductRequest = {
-      name: newName.trim(),
-      sku: product.sku,
-      category: product.category,
-      cost: product.cost,
-      selling: product.selling,
-      stock: product.stock,
-      active: product.active,
-      icon: product.icon || '📦'
+      name: name.trim(), sku: sku.trim(), barcode: barcode?.trim() || null,
+      category: p.category, cost: p.cost, selling: p.selling,
+      stock: p.stock, active: p.active, icon: p.icon || '📦'
     };
-
     this.isSaving = true;
-    this.errorMessage = '';
-    this.successMessage = '';
-
-    this.productService.update(product.id, request)
-      .pipe(finalize(() => this.isSaving = false))
+    this.service.update(p.id, request).pipe(finalize(() => this.isSaving = false))
       .subscribe({
         next: updated => {
-          this.products = this.products.map(item =>
-            item.id === updated.id ? updated : item
-          );
-
+          this.products = this.products.map(x => x.id === updated.id ? updated : x);
           this.successMessage = 'Product updated successfully.';
         },
-        error: error => {
-          this.handleError(error, 'Unable to update product.');
-        }
+        error: e => this.handleError(e, 'Unable to update product.')
       });
   }
 
-  deleteProduct(product: Product): void {
-    if (!window.confirm(`Delete "${product.name}"?`)) return;
-
+  deleteProduct(p: Product): void {
+    if (!window.confirm(`Delete "${p.name}"?`)) return;
     this.isSaving = true;
-    this.errorMessage = '';
-    this.successMessage = '';
-
-    this.productService.delete(product.id)
-      .pipe(finalize(() => this.isSaving = false))
+    this.service.delete(p.id).pipe(finalize(() => this.isSaving = false))
       .subscribe({
         next: () => {
-          this.products = this.products.filter(
-            item => item.id !== product.id
-          );
-
+          this.products = this.products.filter(x => x.id !== p.id);
           this.successMessage = 'Product deleted successfully.';
         },
-        error: error => {
-          this.handleError(error, 'Unable to delete product.');
-        }
+        error: e => this.handleError(e, 'Unable to delete product.')
       });
   }
 
-  locateProduct(product: Product): void {
-    window.alert(
-      'Product: ' + product.name +
-      '\nSKU: ' + product.sku +
-      '\nCategory: ' + product.category +
-      '\nStock: ' + product.stock
-    );
+  locateProduct(p: Product): void {
+    window.alert(`Product: ${p.name}\nSKU: ${p.sku}\nBarcode: ${p.barcode ?? 'Not assigned'}\nCategory: ${p.category}\nStock: ${p.stock}`);
   }
 
-  formatPrice(value: number): string {
-    return 'LKR ' + Number(value).toLocaleString('en-US');
+  formatPrice(v: number): string {
+    return 'LKR ' + Number(v).toLocaleString('en-US');
   }
 
   private handleError(error: unknown, fallback: string): void {
     console.error('Product API error:', error);
-
     if (error instanceof HttpErrorResponse) {
-      if (error.status === 401 || error.status === 403) {
-        this.errorMessage = 'Authentication failed. Please log in again.';
-      } else if (error.status === 0) {
-        this.errorMessage = 'Cannot connect to backend. Check the server.';
-      } else {
-        this.errorMessage =
-          error.error?.message ||
-          error.error?.detail ||
-          fallback;
-      }
-      return;
+      this.errorMessage = error.status === 401 || error.status === 403
+        ? 'Authentication failed. Please log in again.'
+        : error.status === 0
+          ? 'Cannot connect to backend. Check the server.'
+          : error.error?.message || fallback;
+    } else {
+      this.errorMessage = error instanceof Error ? error.message : fallback;
     }
-
-    this.errorMessage =
-      error instanceof Error ? error.message : fallback;
   }
 }
