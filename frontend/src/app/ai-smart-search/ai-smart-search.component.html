@@ -1,0 +1,54 @@
+﻿<div class="ai-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P<span>✦</span></div><div class="brand-copy"><strong>POWERVISION <span>AI</span></strong><small>ENGINEERING · INTELLIGENT BMS</small></div></div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <div class="nav-label">COMMAND CENTRE</div><a class="nav-item" routerLink="/dashboard"><span>▦</span>Dashboard</a>
+      <div class="nav-label">SALES &amp; BILLING</div><a class="nav-item"><span>🛒</span>Point of Sale (POS)</a><a class="nav-item"><span>▤</span>Invoices &amp; Receipts</a>
+      <div class="nav-label">PRODUCT CATALOGUE</div><a class="nav-item" routerLink="/products"><span>⬡</span>Products</a><a class="nav-item"><span>◈</span>Categories</a><a class="nav-item"><span>▥</span>Barcodes &amp; Labels</a>
+      <a class="nav-item active" routerLink="/ai-smart-search"><span>✧</span>AI Smart Search <b>AI</b></a>
+      <div class="nav-label">INVENTORY &amp; PURCHASING</div><a class="nav-item"><span>♙</span>Inventory &amp; Racks</a><a class="nav-item"><span>▣</span>Goods Receiving</a><a class="nav-item"><span>↕</span>Stock Movements</a><a class="nav-item"><span>⚠</span>Low Stock Alerts</a><a class="nav-item"><span>♧</span>Suppliers</a><a class="nav-item"><span>⇧</span>Excel Import</a><a class="nav-item"><span>◉</span>AI Document Intelligence <b>AI</b></a>
+      <div class="nav-label">CUSTOMERS &amp; SERVICES</div><a class="nav-item"><span>♙</span>Customers</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span> System interface preview</div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="menu-button" type="button" aria-label="Menu">☰</button>
+      <div class="top-brand"><strong>PowerVision AI <span>✦</span></strong><small>Intelligent retail command centre · UI prototype</small></div>
+      <div class="global-search"><span>⌕</span><input aria-label="Global search" placeholder="Search products, SKU, invoice, customer..." /><kbd>Ctrl K</kbd></div>
+      <button class="notification" type="button" aria-label="Notifications">♧<i>3</i></button><div class="manager"><span>✦</span> Manager⌄</div>
+    </header>
+
+    <section class="content">
+      <div class="page-heading"><div><div class="eyebrow">POWER VISION ENGINEERING · AI LAB ✦</div><h1><span>AI</span> Smart Product Search</h1><p>Find products using natural language, descriptions and related terminology.</p></div><a class="back-button" routerLink="/products"><span>⬡</span> Back to Products</a></div>
+
+      <section class="search-panel">
+        <div class="search-title"><span class="sparkle">✧</span><h2>Search the way you think.</h2></div>
+        <p class="search-description">Describe an item, size, use case or substitute. Semantic retrieval is a planned AI capability.</p>
+        <form class="search-form" (ngSubmit)="search()">
+          <span class="input-sparkle">✦</span><input type="text" name="productQuery" [(ngModel)]="query" placeholder="Describe the product you are looking for..." aria-label="Product search query" />
+          <button type="submit" [disabled]="isSearching || !query.trim()"><span>⌕</span> {{ isSearching ? 'Searching...' : 'Find Matches' }}</button>
+        </form>
+        <div class="suggestions"><span>Try:</span><button type="button" *ngFor="let suggestion of suggestions" (click)="useSuggestion(suggestion)">{{ suggestion }}</button></div>
+        <div class="search-footnote"><span class="status-dot"></span> Demonstration uses simple local matching. AI embeddings are not connected.</div>
+      </section>
+
+      <div class="notice" *ngIf="message" role="status">{{ message }}</div>
+
+      <section class="results-area" *ngIf="results.length > 0">
+        <div class="results-heading"><div><h2>Suggested products</h2><p>Sample matches for “{{ activeQuery }}”</p></div><button class="clear-button" type="button" (click)="clearSearch()">Clear search</button></div>
+        <div class="product-grid">
+          <article class="product-card" *ngFor="let product of results; trackBy: trackById">
+            <div class="card-top"><div class="product-icon">{{ product.icon }}</div><span class="match-badge" [class.top-match]="product.matchLabel === 'Top sample match'">{{ product.matchLabel }}</span></div>
+            <h3>{{ product.name }}</h3><p class="metadata">Category: {{ product.category }} <span>·</span> SKU: {{ product.sku }}</p>
+            <div class="product-info"><span class="rack">Rack {{ product.rack }}</span><span class="stock" [class.low-stock]="product.stock < 10">{{ product.stock }} in stock</span></div>
+            <div class="card-footer"><strong>{{ formatPrice(product.price) }}</strong><button type="button" class="location-button" (click)="showLocation(product)">See Location →</button></div>
+          </article>
+        </div>
+      </section>
+      <section class="empty-state" *ngIf="searched && results.length === 0 && !message"><div>⌕</div><h3>No matching products found</h3><p>Try another product name, SKU, barcode or description.</p></section>
+      <footer class="page-footer"><span>© Power Vision Engineering · PowerVision AI UI System</span><span>Design prototype · No live data or backend connection</span></footer>
+    </section>
+  </main>
+</div>

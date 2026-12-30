@@ -3,6 +3,12 @@ import { ProductsComponent } from './products/products.component';
 import { Routes } from '@angular/router';
 
 export const routes: Routes = [
+  {
+    path: 'ai-smart-search',
+    loadComponent: () =>
+      import('./ai-smart-search/ai-smart-search.component')
+        .then(m => m.AiSmartSearchComponent)
+  },
   { path: 'suppliers', component: SuppliersComponent },
   {
     path: '',
@@ -20,4 +26,5 @@ export const routes: Routes = [
     redirectTo: 'login'
   }
 ];
+
 
