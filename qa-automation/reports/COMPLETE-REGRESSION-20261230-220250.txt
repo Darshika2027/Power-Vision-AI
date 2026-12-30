@@ -1,0 +1,51 @@
+POWER VISION AI - COMPLETE REGRESSION TEST REPORT
+=================================================
+Date: 2026-12-30 22:03:48
+Branch: feature/AI-Powered-Semantic-Product-Search
+
+SUMMARY
+-------
+Total: 5
+Passed: 2
+Failed: 1
+Skipped: 2
+
+DETAILED RESULTS
+----------------
+
+Test                     Status Details
+----                     ------ -------
+BACKEND MAVEN REGRESSION FAIL   WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+ANGULAR UNIT TESTS       PASS   Exit code 0
+ANGULAR PRODUCTION BUILD PASS   Exit code 0
+PLAYWRIGHT REGRESSION    SKIP   Playwright config not found in frontend root
+BACKEND HEALTH           SKIP   Health endpoint unavailable or not configured
+
+
+
+
+GIT STATUS BEFORE REPORT COMMIT
+-------------------------------
+?? backend/backup-product-404-20261230-214035/
+?? backend/backup-product-404-final-20261230-214253/
+?? backend/backup-product-404-test-20261230-214438/
+?? frontend/src/app/app.routes.ts.backup-20261230-203446
+?? qa-automation/reports/AI-SEMANTIC-SEARCH-BACKEND-20261230-210005.txt
+?? qa-automation/reports/AI-SEMANTIC-SEARCH-BACKEND-AUDIT-20261230-205545.txt
+?? qa-automation/reports/AI-SEMANTIC-SEARCH-BACKEND-FIX-20261230-210225.txt
+?? qa-automation/reports/AI-SMART-SEARCH-FRONTEND-QA-20261230-204552.txt
+?? qa-automation/reports/AI-SMART-SEARCH-FRONTEND-QA-20261230-204633.txt
+?? qa-automation/reports/API-401-DIAGNOSTIC-20261230-215103.txt
+?? qa-automation/reports/API-INTEGRATION-QA-46672d08d5.txt
+?? qa-automation/reports/BACKEND-API-QA-20261230-211142.txt
+?? qa-automation/reports/BACKEND-API-RETEST-20261230-211330.txt
+?? qa-automation/reports/BACKEND-DB-FIX-20261230-211951.txt
+?? qa-automation/reports/BACKEND-FINAL-QA-AUDIT-20261230-210830.txt
+?? qa-automation/reports/BACKEND-FIX-QA-20261230-212237.txt
+?? qa-automation/reports/BACKEND-LOGIN-FINAL-QA-20261230-212723.txt
+?? qa-automation/reports/BACKEND-ROOT-CAUSE-DIAGNOSTIC.txt
+?? qa-automation/reports/COMPLETE-BACKEND-QA-281afc6419.txt
+?? qa-automation/reports/COMPLETE-BACKEND-QA-9a71a59819.txt
+?? qa-automation/reports/COMPLETE-REGRESSION-20261230-220035.txt
+?? qa-automation/reports/LOGIN-ROOT-CAUSE-20261230-212535.txt
+?? qa-automation/reports/SEMANTIC-SEARCH-API-QA-cc850ed6f9.txt
