@@ -1,4 +1,4 @@
-﻿package PowerVisionAI.backend.config;
+package PowerVisionAI.backend.config;
 
 import PowerVisionAI.backend.security.JwtAuthenticationFilter;
 import org.springframework.context.annotation.Bean;

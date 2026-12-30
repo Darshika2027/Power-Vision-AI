@@ -578,7 +578,7 @@ export class ToolSceneComponent implements AfterViewInit, OnDestroy {
             ? object.material
             : [object.material];
 
-          materials.forEach(material => material.dispose());
+          materials.forEach((material: THREE.Material) => material.dispose());
         }
       });
     }
