@@ -1,0 +1,20 @@
+POWER VISION AI - FINAL API INTEGRATION QA
+Run ID: 4688a12823
+Date: 12/30/2026 21:54:02
+Total: 10
+Passed: 10
+Failed: 0
+
+
+Test                           Result Details
+----                           ------ -------
+Backend process listening      PASS   PID 21092
+Registration API               PASS   HTTP 201; {"id":60,"fullName":"QA Integration Tester","username":"qafinal_4688a12823","email":"qafin...
+Login and JWT                  PASS   HTTP 200; JWT received
+Unauthenticated product access PASS   HTTP 401
+Create product                 PASS   HTTP 201; ID 9
+Read created product           PASS   HTTP 200
+Semantic search API            PASS   HTTP 200
+Delete product                 PASS   HTTP 204
+GET after DELETE returns 404   PASS   HTTP 404
+Maven test lifecycle           PASS   Exit code 0

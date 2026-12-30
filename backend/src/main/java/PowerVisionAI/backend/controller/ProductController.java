@@ -2,6 +2,8 @@ package PowerVisionAI.backend.controller;
 
 import PowerVisionAI.backend.entity.Product;
 import PowerVisionAI.backend.service.ProductService;
+
+import PowerVisionAI.backend.service.ProductNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
@@ -50,6 +52,11 @@ public class ProductController {
         service.delete(id);
     }
 
+    @ExceptionHandler(ProductNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, String> handleProductNotFound(ProductNotFoundException ex) {
+        return Map.of("message", ex.getMessage());
+    }
     @ExceptionHandler(IllegalArgumentException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, String> handleInvalid(IllegalArgumentException ex) {

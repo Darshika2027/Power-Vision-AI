@@ -27,7 +27,7 @@ public class ProductService {
 
     public Product getById(Long id) {
         return repository.findById(id)
-            .orElseThrow(() -> new IllegalArgumentException("Product not found."));
+            .orElseThrow(() -> new ProductNotFoundException("Product not found."));
     }
 
     public Product lookup(String code) {
