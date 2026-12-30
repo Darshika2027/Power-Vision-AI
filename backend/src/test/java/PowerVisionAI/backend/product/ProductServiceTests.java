@@ -73,7 +73,7 @@ class ProductServiceTests {
     void shouldRejectUnknownProductId() {
         when(repository.findById(999L)).thenReturn(Optional.empty());
 
-        assertThrows(IllegalArgumentException.class,
+        assertThrows(PowerVisionAI.backend.service.ProductNotFoundException.class,
             () -> service.getById(999L));
     }
 
