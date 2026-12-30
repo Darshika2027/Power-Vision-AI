@@ -1,4 +1,4 @@
-﻿<div class="dashboard">
+<div class="dashboard">
 
   <aside class="sidebar">
 
@@ -118,7 +118,28 @@
           </div>
         </div>
 
-        <div class="filters">
+        <section class="barcode-lookup">
+  <div>
+    <h3>SKU / Barcode Lookup</h3>
+    <p>Scan a product barcode or enter its SKU.</p>
+  </div>
+  <div class="barcode-controls">
+    <input
+      type="text"
+      placeholder="Scan barcode or enter SKU..."
+      [(ngModel)]="lookupCode"
+      (keydown)="onBarcodeKey($event)"
+      aria-label="SKU or barcode lookup">
+    <button type="button" (click)="lookup()">Find Product</button>
+  </div>
+  <div class="lookup-result" *ngIf="lookupProduct">
+    <strong>{{ lookupProduct.name }}</strong>
+    <span>SKU: {{ lookupProduct.sku }}</span>
+    <span>Barcode: {{ lookupProduct.barcode || 'Not assigned' }}</span>
+    <span>Stock: {{ lookupProduct.stock }}</span>
+  </div>
+</section>
+<div class="filters">
 
           <input
             type="text"
@@ -188,7 +209,7 @@
 
             <thead>
               <tr>
-                <th>PRODUCT / SKU</th>
+                <th>PRODUCT / SKU / BARCODE</th>
                 <th>CATEGORY</th>
                 <th>COST</th>
                 <th>SELLING</th>
@@ -209,7 +230,7 @@
                     </div>
                     <div>
                       <strong>{{ product.name }}</strong>
-                      <small>{{ product.sku }}</small>
+                      <small>{{ product.sku }}</small><small>Barcode: {{ product.barcode || '—' }}</small>
                     </div>
                   </div>
                 </td>
