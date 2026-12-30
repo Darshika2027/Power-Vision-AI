@@ -35,72 +35,68 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(
+protected void doFilterInternal(
         HttpServletRequest request,
         HttpServletResponse response,
         FilterChain filterChain
-    ) throws ServletException, IOException {
+) throws ServletException, IOException {
 
-        String authorizationHeader =
+    String authorizationHeader =
             request.getHeader(HttpHeaders.AUTHORIZATION);
 
-        if (authorizationHeader == null
-                || !authorizationHeader.startsWith("Bearer ")) {
-            filterChain.doFilter(request, response);
+    if (authorizationHeader == null
+            || !authorizationHeader.startsWith("Bearer ")) {
+        filterChain.doFilter(request, response);
+        return;
+    }
+
+    String token = authorizationHeader.substring(7).trim();
+
+    try {
+        if (token.isBlank()) {
+            unauthorized(response);
             return;
         }
 
-        String token = authorizationHeader.substring(7).trim();
+        String username = jwtService.extractUsername(token);
 
-        try {
+        if (username == null || username.isBlank()) {
+            unauthorized(response);
+            return;
+        }
 
-            if (token.isBlank()) {
-                unauthorized(response);
-                return;
-            }
-
-            String username = jwtService.extractUsername(token);
-
-            if (username == null || username.isBlank()) {
-                unauthorized(response);
-                return;
-            }
-
-            User user = userRepository
+        User user = userRepository
                 .findByUsernameIgnoreCase(username)
                 .filter(User::isEnabled)
                 .orElse(null);
 
-            if (user == null
-                    || !jwtService.isTokenValid(
-                        token,
-                        user.getUsername()
-                    )) {
-                unauthorized(response);
-                return;
-            }
+        if (user == null ||
+                !jwtService.isTokenValid(token, user.getUsername())) {
+            unauthorized(response);
+            return;
+        }
 
-            if (SecurityContextHolder.getContext()
-                    .getAuthentication() == null) {
+        if (SecurityContextHolder.getContext()
+                .getAuthentication() == null) {
 
-                UsernamePasswordAuthenticationToken authentication =
+            UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(
-                        user.getUsername(),
-                        null,
-                        List.of()
+                            user.getUsername(),
+                            null,
+                            List.of()
                     );
 
-                SecurityContextHolder.getContext()
+            SecurityContextHolder.getContext()
                     .setAuthentication(authentication);
-            }
-
-            filterChain.doFilter(request, response);
-
-        } catch (JwtException | IllegalArgumentException exception) {
-
-            unauthorized(response);
         }
+
+    } catch (JwtException | IllegalArgumentException exception) {
+        unauthorized(response);
+        return;
     }
+
+    filterChain.doFilter(request, response);
+}
 
     private void unauthorized(HttpServletResponse response)
         throws IOException {
